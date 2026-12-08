@@ -271,6 +271,7 @@ rules:
   - GEOSITE,atlassian,💻 软件开发
   - GEOSITE,sourceforge,💻 软件开发
   - GEOSITE,category-dev,💻 软件开发
+  - DOMAIN-SUFFIX,linux.do,💻 软件开发
 
   # 05 人工智能
   - GEOSITE,category-ai-!cn,🤖 人工智能
