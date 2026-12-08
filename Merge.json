@@ -78,6 +78,7 @@
   "proxy-groups": [
     {
       "name": "🤖 人工智能",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/OpenAI.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -90,6 +91,7 @@
     },
     {
       "name": "💻 软件开发",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/GitHub.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -103,6 +105,7 @@
     },
     {
       "name": "💬 通信社交",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Telegram.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -116,6 +119,7 @@
     },
     {
       "name": "🎬 流媒体",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/YouTube.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -129,6 +133,7 @@
     },
     {
       "name": "📖 学术资源",
+      "icon": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4d6.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -143,6 +148,7 @@
     },
     {
       "name": "📚 科研工具",
+      "icon": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f52c.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -156,6 +162,7 @@
     },
     {
       "name": "🎮 游戏平台",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -170,6 +177,7 @@
     },
     {
       "name": "🌐 Google",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -183,6 +191,7 @@
     },
     {
       "name": "🍎 Apple",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Apple.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -197,6 +206,7 @@
     },
     {
       "name": "Ⓜ️ Microsoft",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Microsoft.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -211,6 +221,7 @@
     },
     {
       "name": "🐟 其他",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Stack.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -225,6 +236,7 @@
     },
     {
       "name": "🚀 节点选择",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg",
       "type": "select",
       "proxies": [
         "🔄 故障转移"
@@ -247,6 +259,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|低倍率|[|｜]\\s*0\\.\\d+|(?:^|[^\\d.])0\\.\\d+\\s*(?:倍(?:率)?|[x×])|(?:倍(?:率)?|[x×])\\s*[:：]?\\s*0\\.\\d+)",
       "name": "🇭🇰 香港",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg",
       "filter": "(?i)(香港|🇭🇰|\\bHK\\b|Hong ?Kong|HKT)"
     },
     {
@@ -263,6 +276,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|低倍率|[|｜]\\s*0\\.\\d+|(?:^|[^\\d.])0\\.\\d+\\s*(?:倍(?:率)?|[x×])|(?:倍(?:率)?|[x×])\\s*[:：]?\\s*0\\.\\d+)",
       "name": "🇨🇳 台湾",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/China.svg",
       "filter": "(?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\\bTW\\b|Taiwan|Taipei|Kaohsiung)"
     },
     {
@@ -279,6 +293,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|低倍率|[|｜]\\s*0\\.\\d+|(?:^|[^\\d.])0\\.\\d+\\s*(?:倍(?:率)?|[x×])|(?:倍(?:率)?|[x×])\\s*[:：]?\\s*0\\.\\d+)",
       "name": "🇯🇵 日本",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg",
       "filter": "(?i)(日本|🇯🇵|\\bJP\\b|Japan|Tokyo|Osaka|Saitama|Nagoya)"
     },
     {
@@ -295,6 +310,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|低倍率|[|｜]\\s*0\\.\\d+|(?:^|[^\\d.])0\\.\\d+\\s*(?:倍(?:率)?|[x×])|(?:倍(?:率)?|[x×])\\s*[:：]?\\s*0\\.\\d+)",
       "name": "🇸🇬 新加坡",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Singapore.svg",
       "filter": "(?i)(新加坡|狮城|獅城|🇸🇬|\\bSG\\b|Singapore)"
     },
     {
@@ -311,6 +327,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|低倍率|[|｜]\\s*0\\.\\d+|(?:^|[^\\d.])0\\.\\d+\\s*(?:倍(?:率)?|[x×])|(?:倍(?:率)?|[x×])\\s*[:：]?\\s*0\\.\\d+)",
       "name": "🇺🇸 美国",
+      "icon": "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg",
       "filter": "(?i)(美国|美國|🇺🇸|\\bUS\\b|\\bUSA\\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)"
     },
     {
