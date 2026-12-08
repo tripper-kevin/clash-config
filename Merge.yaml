@@ -1,12 +1,5 @@
-geodata-mode: true
-# MetaCubeX 完整规则库
-geox-url:
-  geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat
-  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
-  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
-  asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
-geo-auto-update: true
-geo-update-interval: 24
+# GeoSite 和 GeoIP 的分流通过 MRS 规则集加载。
+geo-auto-update: false
 ntp:
   enable: false
 sniffer:
@@ -25,6 +18,62 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml
     interval: 86400
+  # 按原 GeoSite 分类加载 MetaCubeX 的 MRS，每 24 小时更新。
+  domain-private: &domain-mrs
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
+  domain-youtube: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"}
+  domain-google: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"}
+  domain-wikimedia: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/wikimedia.mrs"}
+  domain-sci-hub: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sci-hub.mrs"}
+  domain-z-library: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/z-library.mrs"}
+  domain-category-scholar-cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-cn.mrs"}
+  domain-category-scholar-!cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs"}
+  domain-category-dev@cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev@cn.mrs"}
+  domain-github-copilot: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.mrs"}
+  domain-cursor: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.mrs"}
+  domain-github: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"}
+  domain-huggingface: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/huggingface.mrs"}
+  domain-atlassian: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/atlassian.mrs"}
+  domain-sourceforge: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sourceforge.mrs"}
+  domain-category-dev: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev.mrs"}
+  domain-category-ai-!cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"}
+  domain-category-games@cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs"}
+  domain-category-games-!cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-!cn.mrs"}
+  domain-netflix: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"}
+  domain-disney@cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney@cn.mrs"}
+  domain-disney: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs"}
+  domain-hbo: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs"}
+  domain-primevideo@cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo@cn.mrs"}
+  domain-primevideo: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs"}
+  domain-tiktok: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"}
+  domain-bahamut: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.mrs"}
+  domain-spotify: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"}
+  domain-twitch: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs"}
+  domain-reddit: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs"}
+  domain-pinterest: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pinterest.mrs"}
+  domain-snap: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/snap.mrs"}
+  domain-category-social-media-!cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs"}
+  domain-category-communication: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs"}
+  domain-microsoft: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
+  domain-apple: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
+  domain-cn: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
+  ip-private: &ip-mrs
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+  ip-telegram: {<<: *ip-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"}
+  ip-cn: {<<: *ip-mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
+  custom-direct: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/mrs/custom-direct.mrs"}
+  custom-google: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/mrs/custom-google.mrs"}
+  custom-development: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/mrs/custom-development.mrs"}
+  custom-games: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/mrs/custom-games.mrs"}
+  custom-communication: {<<: *domain-mrs, url: "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/mrs/custom-communication.mrs"}
 #DNS规则，适配清华校园网
 dns:
   enable: true
@@ -258,76 +307,73 @@ proxy-groups:
 
 rules:
   # 01 基础网络与广告拦截
-  - DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT
-  - DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
-  - DOMAIN-SUFFIX,msftncsi.com,DIRECT
-  - GEOSITE,private,DIRECT
-  - GEOIP,private,DIRECT,no-resolve
+  - RULE-SET,custom-direct,DIRECT
+  - RULE-SET,domain-private,DIRECT
+  - RULE-SET,ip-private,DIRECT,no-resolve
   - RULE-SET,anti-ad,REJECT
 
   # 02 特殊分流
-  - GEOSITE,youtube,🎬 流媒体
-  - GEOSITE,google,🌐 Google
-  - DOMAIN-SUFFIX,sheerid.com,🌐 Google
+  - RULE-SET,domain-youtube,🎬 流媒体
+  - RULE-SET,domain-google,🌐 Google
+  - RULE-SET,custom-google,🌐 Google
 
   # 03 学术
-  - GEOSITE,wikimedia,📚 科研工具
-  - GEOSITE,sci-hub,📚 科研工具
-  - GEOSITE,z-library,📚 科研工具
+  - RULE-SET,domain-wikimedia,📚 科研工具
+  - RULE-SET,domain-sci-hub,📚 科研工具
+  - RULE-SET,domain-z-library,📚 科研工具
   - RULE-SET,academic-tools,📚 科研工具
-  - GEOSITE,category-scholar-cn,DIRECT
-  - GEOSITE,category-scholar-!cn,📖 学术资源
+  - RULE-SET,domain-category-scholar-cn,DIRECT
+  - RULE-SET,domain-category-scholar-!cn,📖 学术资源
 
   # 04 软件开发
-  - GEOSITE,category-dev@cn,DIRECT
-  - DOMAIN-SUFFIX,workers.dev,💻 软件开发
-  - GEOSITE,github-copilot,💻 软件开发
-  - GEOSITE,cursor,💻 软件开发
-  - GEOSITE,github,💻 软件开发
-  - GEOSITE,huggingface,💻 软件开发
-  - GEOSITE,atlassian,💻 软件开发
-  - GEOSITE,sourceforge,💻 软件开发
-  - GEOSITE,category-dev,💻 软件开发
-  - DOMAIN-SUFFIX,linux.do,💻 软件开发
+  - RULE-SET,domain-category-dev@cn,DIRECT
+  - RULE-SET,custom-development,💻 软件开发
+  - RULE-SET,domain-github-copilot,💻 软件开发
+  - RULE-SET,domain-cursor,💻 软件开发
+  - RULE-SET,domain-github,💻 软件开发
+  - RULE-SET,domain-huggingface,💻 软件开发
+  - RULE-SET,domain-atlassian,💻 软件开发
+  - RULE-SET,domain-sourceforge,💻 软件开发
+  - RULE-SET,domain-category-dev,💻 软件开发
 
   # 05 人工智能
-  - GEOSITE,category-ai-!cn,🤖 人工智能
+  - RULE-SET,domain-category-ai-!cn,🤖 人工智能
 
   # 06 游戏平台
-  - GEOSITE,category-games@cn,DIRECT
-  - DOMAIN-SUFFIX,stardock.cachefly.net,🎮 游戏平台
-  - GEOSITE,category-games-!cn,🎮 游戏平台
+  - RULE-SET,domain-category-games@cn,DIRECT
+  - RULE-SET,custom-games,🎮 游戏平台
+  - RULE-SET,domain-category-games-!cn,🎮 游戏平台
 
   # 07 流媒体
-  - GEOSITE,netflix,🎬 流媒体
-  - GEOSITE,disney@cn,DIRECT
-  - GEOSITE,disney,🎬 流媒体
-  - GEOSITE,hbo,🎬 流媒体
-  - GEOSITE,primevideo@cn,DIRECT
-  - GEOSITE,primevideo,🎬 流媒体
-  - GEOSITE,tiktok,🎬 流媒体
-  - GEOSITE,bahamut,🎬 流媒体
-  - GEOSITE,spotify,🎬 流媒体
-  - GEOSITE,twitch,🎬 流媒体
+  - RULE-SET,domain-netflix,🎬 流媒体
+  - RULE-SET,domain-disney@cn,DIRECT
+  - RULE-SET,domain-disney,🎬 流媒体
+  - RULE-SET,domain-hbo,🎬 流媒体
+  - RULE-SET,domain-primevideo@cn,DIRECT
+  - RULE-SET,domain-primevideo,🎬 流媒体
+  - RULE-SET,domain-tiktok,🎬 流媒体
+  - RULE-SET,domain-bahamut,🎬 流媒体
+  - RULE-SET,domain-spotify,🎬 流媒体
+  - RULE-SET,domain-twitch,🎬 流媒体
 
   # 08 通信社交
-  - DOMAIN-SUFFIX,whatsapp.biz,💬 通信社交
-  - GEOSITE,reddit,💬 通信社交
-  - GEOSITE,pinterest,💬 通信社交
-  - GEOSITE,snap,💬 通信社交
-  - GEOSITE,category-social-media-!cn,💬 通信社交
-  - GEOSITE,category-communication,💬 通信社交
+  - RULE-SET,custom-communication,💬 通信社交
+  - RULE-SET,domain-reddit,💬 通信社交
+  - RULE-SET,domain-pinterest,💬 通信社交
+  - RULE-SET,domain-snap,💬 通信社交
+  - RULE-SET,domain-category-social-media-!cn,💬 通信社交
+  - RULE-SET,domain-category-communication,💬 通信社交
 
   # 09 品牌生态
-  - GEOSITE,microsoft,Ⓜ️ Microsoft
-  - GEOSITE,apple,🍎 Apple
+  - RULE-SET,domain-microsoft,Ⓜ️ Microsoft
+  - RULE-SET,domain-apple,🍎 Apple
 
   # 10 国内通用
-  - GEOSITE,cn,DIRECT
+  - RULE-SET,domain-cn,DIRECT
 
   # 11 IP规则
-  - GEOIP,telegram,💬 通信社交,no-resolve
-  - GEOIP,CN,DIRECT,no-resolve
+  - RULE-SET,ip-telegram,💬 通信社交,no-resolve
+  - RULE-SET,ip-cn,DIRECT,no-resolve
 
   # 12 最终兜底
   - MATCH,🐟 其他

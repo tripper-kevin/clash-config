@@ -19,6 +19,9 @@ REPO = os.environ.get('GITHUB_REPOSITORY', DEFAULT_REPO)
 SUPPORTED = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
 METACUBEX_REPO = 'MetaCubeX/meta-rules-dat'
 METACUBEX_META_HEAD = f'https://api.github.com/repos/{METACUBEX_REPO}/commits/meta'
+METACUBEX_MRS = f'{RAW}/{METACUBEX_REPO}/meta/geo'
+GEOSITE_CATEGORY = r'[a-zA-Z0-9][a-zA-Z0-9_!@-]*'
+LOCAL_DOMAINS = 'rules/LocalDomains.yaml'
 REGEX_TOKEN = re.compile(r'(\\\.|\\d|\[[a-z0-9-]+\]|[a-z0-9-])(\?)?')
 DOMAIN_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 REGEX_EXPANSION_LIMIT = 128
@@ -89,9 +92,30 @@ def group_line(group, notes):
 
 
 
+def upstream_mrs_rule(config, parts):
+    """Use the existing text mappings for MetaCubeX domain and IP MRS files."""
+    if parts[0] != 'RULE-SET':
+        return parts
+    provider = config.get('rule-providers', {}).get(parts[1])
+    if not isinstance(provider, dict) or (provider.get('type'), provider.get('format')) != ('http', 'mrs'):
+        return parts
+    category_type = {'domain': 'geosite', 'ipcidr': 'geoip'}.get(provider.get('behavior'))
+    url = provider.get('url')
+    if not category_type or not isinstance(url, str):
+        return parts
+    prefix = re.escape(f'{METACUBEX_MRS}/{category_type}/')
+    match = re.fullmatch(rf'{prefix}({GEOSITE_CATEGORY})\.mrs', url)
+    if not match:
+        return parts
+    name = match[1]
+    if category_type == 'geoip' and re.fullmatch('[a-z]{2}', name):
+        name = name.upper()
+    return [category_type.upper(), name, *parts[2:]]
+
+
 def geosite_categories(config):
-    return {parts[1].strip() for rule in config['rules']
-            if (parts := rule.split(','))[0].strip() == 'GEOSITE'}
+    return {parts[1] for rule in config['rules']
+            if (parts := upstream_mrs_rule(config, [p.strip() for p in rule.split(',')]))[0] == 'GEOSITE'}
 
 
 def load_geosite_sources(config, mapping):
@@ -99,7 +123,7 @@ def load_geosite_sources(config, mapping):
     if not categories:
         return {}
     for category in categories:
-        if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_!@-]*', category):
+        if not re.fullmatch(GEOSITE_CATEGORY, category):
             raise ValueError(f'Invalid GEOSITE category: {category!r}')
 
     revision = json.loads(fetch(METACUBEX_META_HEAD)).get('sha', '')
@@ -209,33 +233,35 @@ def anti_ad_format(provider):
 
 
 def local_classical_rules(name, provider, root):
-    """Read a same-repository classical provider from the checked-out revision."""
+    """Read a same-repository provider's text rules from the checked-out revision."""
     url = provider.get('url', '')
-    path = None
-    if (provider.get('type'), provider.get('behavior'), provider.get('format')) == ('http', 'classical', 'yaml'):
-        for repo in (REPO, DEFAULT_REPO):
-            prefix = f'{RAW}/{repo}/main/'
-            if url.startswith(prefix):
-                path = url[len(prefix):]
-                break
-    if not path or not re.fullmatch(r'rules/[A-Za-z0-9_-]+\.yaml', path):
+    prefixes = (f'{RAW}/{repo}/main/' for repo in (REPO, DEFAULT_REPO))
+    path = next((url[len(prefix):] for prefix in prefixes if url.startswith(prefix)), '')
+    schema = (provider.get('type'), provider.get('behavior'), provider.get('format'))
+    if schema == ('http', 'classical', 'yaml') and re.fullmatch(r'rules/[A-Za-z0-9_-]+\.yaml', path):
+        source_path, key, allowed = path, 'payload', SUPPORTED
+    elif schema == ('http', 'domain', 'mrs') and re.fullmatch(r'rules/mrs/custom-[a-z-]+\.mrs', path):
+        if Path(path).stem != name:
+            raise ValueError(f'Provider {name} does not match {path}')
+        source_path, key, allowed = LOCAL_DOMAINS, name, {'DOMAIN', 'DOMAIN-SUFFIX'}
+    else:
         raise ValueError(f'Unmapped rule provider: {name}')
 
-    source = (root / path).read_bytes()
+    source = (root / source_path).read_bytes()
     document = yaml.safe_load(source.decode('utf-8-sig'))
-    payload = document.get('payload') if isinstance(document, dict) else None
+    payload = document.get(key) if isinstance(document, dict) else None
     if not isinstance(payload, list) or not payload:
-        raise ValueError(f'{path}: expected a non-empty payload list')
+        raise ValueError(f'{source_path}: expected a non-empty rule list for {key}')
 
     rules = []
     for row in payload:
         if not isinstance(row, str):
-            raise ValueError(f'{path}: invalid classical rule: {row!r}')
+            raise ValueError(f'{source_path}: invalid classical rule: {row!r}')
         kind, sep, value = row.partition(',')
-        if kind not in SUPPORTED or not sep or not value or ',' in value or any(c.isspace() for c in value):
-            raise ValueError(f'{path}: unsupported classical rule: {row!r}')
+        if kind not in allowed or not sep or not value or ',' in value or any(c.isspace() for c in value):
+            raise ValueError(f'{source_path}: unsupported classical rule: {row!r}')
         rules.append(row)
-    return rules, path, hashlib.sha256(source).hexdigest()
+    return rules, source_path, hashlib.sha256(source).hexdigest()
 
 
 def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_sources=None):
@@ -268,7 +294,8 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_source
         report['rule_replacements'].append({'category': key, 'policy': policy, **item})
 
     parts_list = [[p.strip() for p in rule.split(',')] for rule in config['rules']]
-    for original, parts in zip(config['rules'], parts_list):
+    for original, original_parts in zip(config['rules'], parts_list):
+        parts = upstream_mrs_rule(config, original_parts)
         kind = parts[0]
         if kind == 'PROCESS-NAME':
             report['skipped_rules'].append({'rule': original, 'reason': 'Windows process rule does not apply to iPhone'})
@@ -318,7 +345,7 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_source
         elif kind == 'MATCH':
             emit(f'FINAL,{policy}')
         elif kind in SUPPORTED | {'GEOIP', 'IP-CIDR', 'IP-CIDR6'}:
-            emit(original)
+            emit(original if parts is original_parts else ','.join(parts))
         else:
             raise ValueError(f'Unsupported rule: {original}')
     if sum(p[0] == 'MATCH' for p in parts_list) != 1 or parts_list[-1][0] != 'MATCH':
@@ -335,9 +362,9 @@ def build():
     report = {'source_sha256': hashlib.sha256(source).hexdigest(),
               'skipped_rules': [], 'group_differences': [], 'rule_replacements': [], 'checked_sources': [],
               'notes': [
-                  'GEOSITE uses same-name MetaCubeX rules unless an explicit mapping exists.',
+                  'GEOSITE and MetaCubeX domain MRS use same-name text rules unless an explicit mapping exists.',
                   'Mixed sources are inlined after finite regex expansion. Other regex rules are reported under omitted_domain_regex.',
-                  'Local classical domain providers are inlined from the checked-out revision.',
+                  'Local domain providers are inlined from the checked-out text rules.',
                   'DNS uses an independent baseline; Mihomo DNS policies are not exported.',
                   'Import node subscriptions separately. Client-specific group differences are listed below.',
                   'Remote rule URLs update independently; on-device loading and routing have not been tested.',
