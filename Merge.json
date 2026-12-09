@@ -8,6 +8,7 @@
   },
   "geo-auto-update": true,
   "geo-update-interval": 24,
+  "unified-delay": true,
   "ntp": {
     "enable": false
   },
