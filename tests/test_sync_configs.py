@@ -14,21 +14,6 @@ sync = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sync)
 
 
-def mrs_provider(kind, category, **overrides):
-    provider = {'type': 'http', 'behavior': 'domain' if kind == 'geosite' else 'ipcidr',
-                'format': 'mrs', 'interval': 86400,
-                'url': f'{sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/meta/geo/{kind}/{category}.mrs'}
-    provider.update(overrides)
-    return provider
-
-
-def with_rule_set(category, policy, kind='geosite', name=None):
-    """Build a config whose only rule references a MetaCubeX MRS provider."""
-    name = name or category
-    return {'rule-providers': {name: mrs_provider(kind, category)},
-            'rules': [f'RULE-SET,{name},{policy}', 'MATCH,DIRECT']}
-
-
 class ConversionTests(unittest.TestCase):
     def report(self):
         return {'rule_replacements': [], 'skipped_rules': []}
@@ -121,9 +106,9 @@ class ConversionTests(unittest.TestCase):
             'RULE-SET,https://test.test/b.list,AI', 'DOMAIN-SUFFIX,supplement.test,AI', 'FINAL,DIRECT'])
 
     def test_new_category_uses_same_name_at_validated_revision(self):
-        config = with_rule_set('new@cn', 'DIRECT')
+        config = {'rules': ['GEOSITE,new@cn,DIRECT', 'MATCH,DIRECT']}
         revision = 'a' * 40
-        url = f'{sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/{revision}/geo/geosite/classical/new@cn.list'
+        url = f'{sync.RAW}/{sync.METACUBEX_REPO}/{revision}/geo/geosite/classical/new@cn.list'
         with patch.object(sync, 'fetch', side_effect={
             sync.METACUBEX_META_HEAD: json.dumps({'sha': revision}),
             url: 'DOMAIN,example.org\n',
@@ -135,8 +120,7 @@ class ConversionTests(unittest.TestCase):
         self.assertEqual(report['rule_replacements'][0]['source_rule_count'], 1)
 
     def test_mixed_geosite_keeps_rules_expands_finite_regex_and_reports_other_regex(self):
-        config = with_rule_set('new', 'DIRECT')
-        config['rules'][-1] = 'MATCH,REJECT'
+        config = {'rules': ['GEOSITE,new,DIRECT', 'MATCH,REJECT']}
         omitted = r'DOMAIN-REGEX,^cdn\d+\.example\.org$'
         expanded = r'DOMAIN-REGEX,^api[1-2]?\.example\.org$'
         body = '\n'.join(['DOMAIN-SUFFIX,a.example.org', expanded, omitted, 'DOMAIN,other.example.org'])
@@ -158,11 +142,7 @@ class ConversionTests(unittest.TestCase):
             root = Path(workdir)
             (root / 'scripts').mkdir()
             (root / 'scripts/shadowrocket-rule-map.json').write_text('{}')
-            (root / 'Merge.yaml').write_text(
-                'proxy-groups: []\n'
-                f'rule-providers:\n  new:\n    type: http\n    behavior: domain\n'
-                f'    format: mrs\n    url: {sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/meta/geo/geosite/new.mrs\n'
-                'rules: ["RULE-SET,new,DIRECT", "MATCH,DIRECT"]\n')
+            (root / 'Merge.yaml').write_text('proxy-groups: []\nrules: ["GEOSITE,new,DIRECT", "MATCH,DIRECT"]\n')
             targets = [root / name for name in ('Merge.json', 'Shadowrocket.conf', 'conversion-report.json')]
             for path in targets:
                 path.write_text('previous version')
@@ -170,20 +150,9 @@ class ConversionTests(unittest.TestCase):
                              r'DOMAIN-REGEX,^api\d+\.example\.org$'):
                 with self.subTest(upstream=upstream), patch.object(sync, 'ROOT', root), patch.object(
                     sync, 'fetch', side_effect=[json.dumps({'sha': 'a' * 40}), upstream],
-                ), self.assertRaisesRegex(ValueError, 'geosite new'):
+                ), self.assertRaisesRegex(ValueError, 'GEOSITE new'):
                     sync.build()
                 self.assertTrue(all(path.read_text() == 'previous version' for path in targets))
-
-    def test_geoip_rule_set_maps_country_codes_to_native_rules(self):
-        config = {'rule-providers': {'geoip-cn': mrs_provider('geoip', 'cn'),
-                                     'geoip-telegram': mrs_provider('geoip', 'telegram')},
-                  'rules': ['RULE-SET,geoip-telegram,通信社交,no-resolve',
-                            'RULE-SET,geoip-cn,DIRECT,no-resolve', 'MATCH,DIRECT']}
-        mapping = {'geoip:telegram': {'urls': ['https://test.test/Telegram.list']}}
-        report = self.report()
-        rows = sync.render_rules(config, mapping, {'通信社交', 'DIRECT'}, report)
-        self.assertEqual(rows, ['RULE-SET,https://test.test/Telegram.list,通信社交',
-                                'GEOIP,CN,DIRECT,no-resolve', 'FINAL,DIRECT'])
 
     def test_unknown_rule_type_fails(self):
         with self.assertRaises(ValueError):

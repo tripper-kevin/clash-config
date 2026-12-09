@@ -4,27 +4,6 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 ## Merge.yaml 变更记录
 
-### 2026-12-09
-
-- **规则集名称去掉 `geosite-` 前缀**：37 个 `geosite-<分类>` 改为与 MetaCubeX 分类同名的 `<分类>`
-  （`youtube` → `youtube`、`category-ai-!cn` → `category-ai-!cn`），`rules` 中的 `RULE-SET` 引用同步修改。
-  `geoip-private` / `geoip-telegram` / `geoip-cn` **保留前缀**：`geoip-private`、`geoip-cn` 与 geosite 的 `private`、`cn` 同名，
-  provider 名必须唯一，保留前缀才能区分域名集与 IP 集。
-- **下载地址改走国内可直连镜像**：`raw.githubusercontent.com` 全部替换为 `https://gh-proxy.com/https://raw.githubusercontent.com/...`。
-  选前缀式镜像的原因是原 URL 原样保留，`category-ai-!cn`、`category-dev@cn` 这类含 `!`/`@` 的路径无需转义。
-  `anti-ad` 仍用 `https://anti-ad.net/mihomo.mrs`（本身国内可直连，无需代理）。
-- 别名仍为 `geosite` / `geoip`（`&geosite`、`&geoip`），与 provider 名无关。
-
-### 2026-11-05
-
-- **改用 MRS 规则集，不再常驻 geo 数据库**：删除 `geodata-mode`、`geox-url`、`geo-auto-update`、`geo-update-interval`，
-  `rules` 中全部 37 条 `GEOSITE,<分类>,<策略>` 改为 `RULE-SET,<分类>,<策略>`，
-  `GEOIP,private` / `GEOIP,telegram` / `GEOIP,CN` 改为 `RULE-SET,geoip-private` / `geoip-telegram` / `geoip-cn`（保留 `no-resolve`）。
-- **原因**：`GEOSITE` 关键字要求把 `geosite.dat`（约 4.4 MB）整体载入内存；改成按需下载、按需解码的 `.mrs` 后，
-  37 个分类合计约 600 KB，且未被命中的分类不占常驻内存。实测常驻内存从 65.8 MB 降到 35.5 MB。
-- **数据源统一为 MetaCubeX `meta` 分支**：`geo/{geosite,geoip}/<分类>.mrs`，
-  `format: mrs` + `behavior: domain`（geosite）/ `ipcidr`（geoip）。规则顺序、策略组名称与原先完全一致。
-
 ### 2026-11-04
 
 - **策略组名称去除 emoji**：各策略组已配置 `icon`，名称中的 emoji 与图标重复，故全部移除（如 `📖 学术资源` → `学术资源`、`Ⓜ️ Microsoft` → `Microsoft`）。
@@ -51,9 +30,7 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 唯一日常配置源是 `Merge.yaml`。提交到 `main` 后，GitHub Actions 自动生成并提交 `Merge.json`、`Shadowrocket.conf` 和 `conversion-report.json`。原来的 Clash YAML 不修改，JSON 是其完整解析结果。
 
-小火箭版直接使用维护者发布的兼容规则集，以用途相近为准。绝大多数分类按同名规则直接转换；少数分类在映射文件里改用更精简或更完整的规则集，个别没有现成集合的服务补充主要域名。**MRS 规则集不下载二进制，而是按同名分类拉取 MetaCubeX 的 `classical/<分类>.list` 文本并转成小火箭规则**（有限正则展开，无法展开的 `DOMAIN-REGEX` 在报告中列出）。
-
-MetaCubeX 与 blackmatrix7 的 `raw.githubusercontent.com` 链接在生成时统一加 `https://gh-proxy.com/` 前缀，便于国内直连；`anti-ad.net` 本身可直连，不加前缀。脚本解析时两种形式都认，前缀缺失也能识别分类。
+小火箭版直接使用维护者发布的兼容规则集，以用途相近为准。AI、开发、社交、通信和学术采用多个规则集组合；个别没有独立现成集合的服务在映射文件里补充主要域名。**不再下载 MetaCubeX 数据库、不再转换 GeoSite 文本规则，也没有丢弃域名正则的流程。**
 
 ### 使用与更新
 
@@ -68,11 +45,11 @@ GitHub 更新配置后，手机需更新远程配置。现成规则集使用维�
 ### 分流安排
 
 - 保留原配置的业务分组与规则顺序；国内游戏资源仍先直连，随后匹配游戏平台。
-- AI 直接用 MetaCubeX 的 `category-ai-!cn` 分类。
-- 开发用 `category-dev`，前面依次叠加 GitHub Copilot、Cursor、GitHub、Hugging Face、Atlassian、SourceForge，国内部分（`category-dev@cn`）先直连。
-- 国内学术用 `category-scholar-cn`；国际学术用 `category-scholar-!cn`；维基百科、Sci-Hub、Z-Library 与本地学术工具集单列。
-- 海外社交与通信分别用 `category-social-media-!cn` 与 `category-communication`，Telegram 另加 IP 段。
-- 中国域名用 ChinaMaxNoIP，随后保留 `GEOIP,CN,DIRECT,no-resolve`（`geoip-cn` 是国家码，转成小火箭原生 GEOIP 规则），最终出口仍按“其他”组。
+- AI 使用 OpenAI、Anthropic、Claude、Gemini 与主要 AI 域名组合。
+- 开发使用 Developer、GitHub、GitLab、Docker、Npmjs、Python、Jetbrains、Stackexchange、SourceForge、Atlassian。
+- 国内学术用 CNKI、Wanfang、CAS、ShiJiChaoXing；国际学术用 GlobalScholar。
+- 海外社交与通信使用对应平台规则组合。
+- 中国域名用 ChinaMaxNoIP，随后保留 GEOIP,CN,DIRECT，最终出口仍按“其他”组。
 - 同一规则和同一出口的重复项自动合并。
 
 ### 维护入口
@@ -83,13 +60,7 @@ GitHub 更新配置后，手机需更新远程配置。现成规则集使用维�
 - `rules`：补充的域名规则，不附出口；生成时沿用 YAML 对应策略。
 - `note`：用途说明。
 
-映射是可选的：MRS 规则集默认按 MetaCubeX 同名分类转换（provider `cn` → 分类 `cn`），只有需要偏离同名规则时才加键。目前只有三项：
-
-- `cn`：改用 blackmatrix7 的 ChinaMaxNoIP 精简版，避免 11 万条全量 `cn`。
-- `geoip:private`：改用 Lan 规则集。
-- `geoip:telegram`：改用 Telegram 完整规则并交给通信社交分组。
-
-`geoip` 分类若是两字母国家码（如 `geoip-cn`），直接转成小火箭原生 `GEOIP,<CC>`，保留 `no-resolve`。以后新增未映射的分类，构建会提示补充映射，不会静默丢掉。`scripts/**` 与测试、工作流变更同样触发生成。
+普通类别键对应 GEOSITE 名称，`geoip:private` 和 `geoip:telegram` 对应非国家 IP 分类。以后新增未映射的分类，构建会提示补充映射，不会静默丢掉。`scripts/**` 与测试、工作流变更同样触发生成。
 
 ### 平台处理
 
@@ -113,54 +84,52 @@ python scripts/sync_configs.py
 
 - [blackmatrix7/ios_rule_script 的 Shadowrocket 分类](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket)
 - [anti-ad 的 Surge 文本规则](https://anti-ad.net/surge.txt)
-- [MetaCubeX meta-rules-dat 的 classical 文本规则](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite/classical)，按 MRS 分类同名转换
-- 部分服务主要域名最初参照原配置所用的公开域名清单整理为静态补充。
+- 部分服务主要域名最初参照原配置所用的公开域名清单整理为静态补充；不会在构建时下载 GeoSite。
 
 ### 当前映射明细
 
-「远程」＝小火箭直接引用 MetaCubeX `classical/<分类>.list` 的 RULE-SET；「内联」＝规则较少或含可展开正则，生成时写入配置正文。
-
-| `Merge.yaml` 规则集 | 小火箭规则来源 | 处理 |
-| --- | --- | --- |
-| `private` | MetaCubeX `private` | 内联 |
-| `geoip-private` | blackmatrix7 Lan | 远程 |
-| `anti-ad` | anti-ad `surge.txt` | 远程 |
-| `youtube` | 同名 MetaCubeX | 远程 |
-| `google` | 同名 MetaCubeX | 内联 |
-| `wikimedia` | 同名 MetaCubeX | 远程 |
-| `sci-hub` | 同名 MetaCubeX | 远程 |
-| `z-library` | 同名 MetaCubeX | 远程 |
-| `academic-tools` | 本地 `AcademicTools.yaml` | 内联 |
-| `category-scholar-cn` | 同名 MetaCubeX | 远程 |
-| `category-scholar-!cn` | 同名 MetaCubeX | 远程 |
-| `category-dev@cn` | 同名 MetaCubeX | 远程 |
-| `github-copilot` | 同名 MetaCubeX | 远程 |
-| `cursor` | 同名 MetaCubeX | 远程 |
-| `github` | 同名 MetaCubeX | 远程 |
-| `huggingface` | 同名 MetaCubeX | 远程 |
-| `atlassian` | 同名 MetaCubeX | 远程 |
-| `sourceforge` | 同名 MetaCubeX | 远程 |
-| `category-dev` | 同名 MetaCubeX | 内联 |
-| `category-ai-!cn` | 同名 MetaCubeX | 内联 |
-| `category-games@cn` | 同名 MetaCubeX | 内联 |
-| `category-games-!cn` | 同名 MetaCubeX | 内联（展开 1 条正则） |
-| `netflix` | 同名 MetaCubeX | 内联 |
-| `disney@cn` | 同名 MetaCubeX | 远程 |
-| `disney` | 同名 MetaCubeX | 内联（展开 1 条正则） |
-| `hbo` | 同名 MetaCubeX | 远程 |
-| `primevideo@cn` | 同名 MetaCubeX | 远程 |
-| `primevideo` | 同名 MetaCubeX | 远程 |
-| `tiktok` | 同名 MetaCubeX | 远程 |
-| `bahamut` | 同名 MetaCubeX | 远程 |
-| `spotify` | 同名 MetaCubeX | 远程 |
-| `twitch` | 同名 MetaCubeX | 远程 |
-| `reddit` | 同名 MetaCubeX | 远程 |
-| `pinterest` | 同名 MetaCubeX | 远程 |
-| `snap` | 同名 MetaCubeX | 远程 |
-| `category-social-media-!cn` | 同名 MetaCubeX | 远程 |
-| `category-communication` | 同名 MetaCubeX | 远程 |
-| `microsoft` | 同名 MetaCubeX | 远程 |
-| `apple` | 同名 MetaCubeX | 远程 |
-| `cn` | blackmatrix7 ChinaMaxNoIP | 远程（精简版，完整 `cn` 超 11 万条） |
-| `geoip-telegram` | blackmatrix7 Telegram | 远程 |
-| `geoip-cn` | 无 | 转成小火箭原生 `GEOIP,CN,no-resolve` |
+| YAML 类别 | 小火箭规则或补充 |
+| --- | --- |
+| `private` | Lan |
+| `steam` | Steam |
+| `openai` | OpenAI |
+| `anthropic` | Anthropic |
+| `wikimedia` | Wikimedia |
+| `netflix` | Netflix |
+| `disney` | Disney |
+| `hbo` | HBO |
+| `primevideo` | PrimeVideo |
+| `youtube` | YouTube |
+| `tiktok` | TikTok |
+| `bahamut` | Bahamut |
+| `spotify` | Spotify |
+| `google` | Google |
+| `github` | GitHub |
+| `onedrive` | OneDrive |
+| `microsoft` | Microsoft |
+| `apple` | Apple |
+| `atlassian` | Atlassian |
+| `sourceforge` | SourceForge |
+| `reddit` | Reddit |
+| `pinterest` | Pinterest |
+| `snap` | Snap |
+| `twitch` | Twitch |
+| `cn` | ChinaMaxNoIP |
+| `category-scholar-!cn` | GlobalScholar |
+| `category-ads` | surge.txt |
+| `category-games@cn` | SteamCN |
+| `category-games-!cn` | Game |
+| `category-ai-!cn` | OpenAI、Anthropic、Claude、Gemini、8 条域名补充 |
+| `category-dev` | Developer、GitHub、GitLab、Docker、Npmjs、Python、Jetbrains、Stackexchange、SourceForge、Atlassian |
+| `category-scholar-cn` | CNKI、Wanfang、CAS、ShiJiChaoXing |
+| `category-social-media-!cn` | Twitter、Facebook、Instagram、Reddit、Pinterest、Snap、Threads |
+| `category-communication` | Telegram、Whatsapp、Line、Discord、Slack、Teams、2 条域名补充 |
+| `perplexity` | 5 条域名补充 |
+| `cursor` | 5 条域名补充 |
+| `huggingface` | 3 条域名补充 |
+| `sci-hub` | 6 条域名补充 |
+| `z-library` | 22 条域名补充 |
+| `disney@cn` | 1 条域名补充 |
+| `primevideo@cn` | 2 条域名补充 |
+| `geoip:private` | Lan |
+| `geoip:telegram` | Telegram |

@@ -1,21 +1,21 @@
 {
   "cn": {
     "urls": [
-      "https://gh-proxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMaxNoIP/ChinaMaxNoIP.list"
+      "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMaxNoIP/ChinaMaxNoIP.list"
     ],
     "rules": [],
     "note": "保留现有精简规则集。完整版 GeoSite CN 超过 11 万条。"
   },
   "geoip:private": {
     "urls": [
-      "https://gh-proxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
+      "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
     ],
     "rules": [],
     "note": "按服务用途替换为小火箭兼容规则。"
   },
   "geoip:telegram": {
     "urls": [
-      "https://gh-proxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list"
+      "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list"
     ],
     "rules": [],
     "note": "用 Telegram 完整规则替代 IP 分类，统一交给社交分组。"
