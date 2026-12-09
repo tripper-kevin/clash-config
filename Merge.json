@@ -82,7 +82,7 @@
   "proxy-groups": [
     {
       "name": "人工智能",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/OpenAI.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/OpenAI.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -95,7 +95,7 @@
     },
     {
       "name": "软件开发",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/GitHub.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -109,7 +109,7 @@
     },
     {
       "name": "通信社交",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Telegram.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -123,7 +123,7 @@
     },
     {
       "name": "流媒体",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/YouTube.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/YouTube.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -137,7 +137,7 @@
     },
     {
       "name": "学术资源",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/elsevier.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/elsevier.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -152,7 +152,7 @@
     },
     {
       "name": "科研工具",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/wikipedia.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/wikipedia.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -166,7 +166,7 @@
     },
     {
       "name": "游戏平台",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Steam.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Steam.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -181,7 +181,7 @@
     },
     {
       "name": "Google",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Google.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -195,7 +195,7 @@
     },
     {
       "name": "Apple",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Apple.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Apple.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -210,7 +210,7 @@
     },
     {
       "name": "Microsoft",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Microsoft.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Microsoft.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -225,7 +225,7 @@
     },
     {
       "name": "其他",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Stack.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -240,7 +240,7 @@
     },
     {
       "name": "节点选择",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Proxy.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg",
       "type": "select",
       "proxies": [
         "故障转移"
@@ -263,7 +263,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
       "name": "🇭🇰 香港",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/HongKong.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg",
       "filter": "(?i)(香港|🇭🇰|\\bHK\\b|Hong ?Kong|HKT)"
     },
     {
@@ -280,7 +280,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
       "name": "🇨🇳 台湾",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/China.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg",
       "filter": "(?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\\bTW\\b|Taiwan|Taipei|Kaohsiung)"
     },
     {
@@ -297,7 +297,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
       "name": "🇯🇵 日本",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Japan.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg",
       "filter": "(?i)(日本|🇯🇵|\\bJP\\b|Japan|Tokyo|Osaka|Saitama|Nagoya)"
     },
     {
@@ -314,7 +314,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
       "name": "🇸🇬 新加坡",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/Singapore.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg",
       "filter": "(?i)(新加坡|狮城|獅城|🇸🇬|\\bSG\\b|Singapore)"
     },
     {
@@ -331,7 +331,7 @@
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
       "name": "🇺🇸 美国",
-      "icon": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/icons/America.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg",
       "filter": "(?i)(美国|美國|🇺🇸|\\bUS\\b|\\bUSA\\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)"
     },
     {
