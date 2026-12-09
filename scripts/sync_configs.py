@@ -14,14 +14,20 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = 'https://raw.githubusercontent.com'
+# Mainland-China reachable proxy for raw.githubusercontent.com; prefix form keeps the
+# original URL intact, so characters such as "!" and "@" in category names are untouched.
+MIRROR = 'https://gh-proxy.com/'
 DEFAULT_REPO = 'tripper-kevin/clash-config'
 REPO = os.environ.get('GITHUB_REPOSITORY', DEFAULT_REPO)
 SUPPORTED = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
 METACUBEX_REPO = 'MetaCubeX/meta-rules-dat'
 METACUBEX_META_HEAD = f'https://api.github.com/repos/{METACUBEX_REPO}/commits/meta'
+SOURCE_PREFIX = MIRROR + RAW
 MRS_URL = {
-    'geosite': re.compile(rf'^{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geosite/([^/]+)\.mrs$'),
-    'geoip': re.compile(rf'^{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geoip/([^/]+)\.mrs$'),
+    'geosite': re.compile(
+        rf'^(?:{re.escape(MIRROR)})?{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geosite/([^/]+)\.mrs$'),
+    'geoip': re.compile(
+        rf'^(?:{re.escape(MIRROR)})?{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geoip/([^/]+)\.mrs$'),
 }
 MRS_BEHAVIOR = {'geosite': 'domain', 'geoip': 'ipcidr'}
 REGEX_TOKEN = re.compile(r'(\\\.|\\d|\[[a-z0-9-]+\]|[a-z0-9-])(\?)?')
@@ -140,7 +146,7 @@ def load_geosite_sources(config, mapping):
         raise ValueError('Cannot resolve the MetaCubeX meta revision')
 
     def load(category):
-        url = f'{RAW}/{METACUBEX_REPO}/{revision}/geo/geosite/classical/{category}.list'
+        url = f'{SOURCE_PREFIX}/{METACUBEX_REPO}/{revision}/geo/geosite/classical/{category}.list'
         try:
             return url, fetch(url)
         except OSError as error:
@@ -247,9 +253,11 @@ def local_classical_rules(name, provider, root):
     path = None
     if (provider.get('type'), provider.get('behavior'), provider.get('format')) == ('http', 'classical', 'yaml'):
         for repo in (REPO, DEFAULT_REPO):
-            prefix = f'{RAW}/{repo}/main/'
-            if url.startswith(prefix):
-                path = url[len(prefix):]
+            for prefix in (f'{SOURCE_PREFIX}/{repo}/main/', f'{RAW}/{repo}/main/'):
+                if url.startswith(prefix):
+                    path = url[len(prefix):]
+                    break
+            if path:
                 break
     if not path or not re.fullmatch(r'rules/[A-Za-z0-9_-]+\.yaml', path):
         raise ValueError(f'Unmapped rule provider: {name}')
@@ -416,7 +424,7 @@ def build():
             checked[url] = validate_native(future.result(), url)
             print(f'Checked {len(checked)}/{len(urls)} remote rule sets', flush=True)
     report['checked_sources'] = [checked[url] for url in urls]
-    base = f'{RAW}/{REPO}/main'
+    base = f'{SOURCE_PREFIX}/{REPO}/main'
     output = ['# Generated from Merge.yaml using same-name MetaCubeX rules and explicit overrides.',
               '[General]', 'bypass-system = true',
               'dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query',

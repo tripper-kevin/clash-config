@@ -17,14 +17,14 @@ spec.loader.exec_module(sync)
 def mrs_provider(kind, category, **overrides):
     provider = {'type': 'http', 'behavior': 'domain' if kind == 'geosite' else 'ipcidr',
                 'format': 'mrs', 'interval': 86400,
-                'url': f'{sync.RAW}/{sync.METACUBEX_REPO}/meta/geo/{kind}/{category}.mrs'}
+                'url': f'{sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/meta/geo/{kind}/{category}.mrs'}
     provider.update(overrides)
     return provider
 
 
 def with_rule_set(category, policy, kind='geosite', name=None):
     """Build a config whose only rule references a MetaCubeX MRS provider."""
-    name = name or f'{kind}-{category}'
+    name = name or category
     return {'rule-providers': {name: mrs_provider(kind, category)},
             'rules': [f'RULE-SET,{name},{policy}', 'MATCH,DIRECT']}
 
@@ -123,7 +123,7 @@ class ConversionTests(unittest.TestCase):
     def test_new_category_uses_same_name_at_validated_revision(self):
         config = with_rule_set('new@cn', 'DIRECT')
         revision = 'a' * 40
-        url = f'{sync.RAW}/{sync.METACUBEX_REPO}/{revision}/geo/geosite/classical/new@cn.list'
+        url = f'{sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/{revision}/geo/geosite/classical/new@cn.list'
         with patch.object(sync, 'fetch', side_effect={
             sync.METACUBEX_META_HEAD: json.dumps({'sha': revision}),
             url: 'DOMAIN,example.org\n',
@@ -160,9 +160,9 @@ class ConversionTests(unittest.TestCase):
             (root / 'scripts/shadowrocket-rule-map.json').write_text('{}')
             (root / 'Merge.yaml').write_text(
                 'proxy-groups: []\n'
-                f'rule-providers:\n  geosite-new:\n    type: http\n    behavior: domain\n'
-                f'    format: mrs\n    url: {sync.RAW}/{sync.METACUBEX_REPO}/meta/geo/geosite/new.mrs\n'
-                'rules: ["RULE-SET,geosite-new,DIRECT", "MATCH,DIRECT"]\n')
+                f'rule-providers:\n  new:\n    type: http\n    behavior: domain\n'
+                f'    format: mrs\n    url: {sync.SOURCE_PREFIX}/{sync.METACUBEX_REPO}/meta/geo/geosite/new.mrs\n'
+                'rules: ["RULE-SET,new,DIRECT", "MATCH,DIRECT"]\n')
             targets = [root / name for name in ('Merge.json', 'Shadowrocket.conf', 'conversion-report.json')]
             for path in targets:
                 path.write_text('previous version')

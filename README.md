@@ -4,14 +4,25 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 ## Merge.yaml 变更记录
 
+### 2026-12-09
+
+- **规则集名称去掉 `geosite-` 前缀**：37 个 `geosite-<分类>` 改为与 MetaCubeX 分类同名的 `<分类>`
+  （`youtube` → `youtube`、`category-ai-!cn` → `category-ai-!cn`），`rules` 中的 `RULE-SET` 引用同步修改。
+  `geoip-private` / `geoip-telegram` / `geoip-cn` **保留前缀**：`geoip-private`、`geoip-cn` 与 geosite 的 `private`、`cn` 同名，
+  provider 名必须唯一，保留前缀才能区分域名集与 IP 集。
+- **下载地址改走国内可直连镜像**：`raw.githubusercontent.com` 全部替换为 `https://gh-proxy.com/https://raw.githubusercontent.com/...`。
+  选前缀式镜像的原因是原 URL 原样保留，`category-ai-!cn`、`category-dev@cn` 这类含 `!`/`@` 的路径无需转义。
+  `anti-ad` 仍用 `https://anti-ad.net/mihomo.mrs`（本身国内可直连，无需代理）。
+- 别名仍为 `geosite` / `geoip`（`&geosite`、`&geoip`），与 provider 名无关。
+
 ### 2026-11-05
 
 - **改用 MRS 规则集，不再常驻 geo 数据库**：删除 `geodata-mode`、`geox-url`、`geo-auto-update`、`geo-update-interval`，
-  `rules` 中全部 37 条 `GEOSITE,<分类>,<策略>` 改为 `RULE-SET,geosite-<分类>,<策略>`，
+  `rules` 中全部 37 条 `GEOSITE,<分类>,<策略>` 改为 `RULE-SET,<分类>,<策略>`，
   `GEOIP,private` / `GEOIP,telegram` / `GEOIP,CN` 改为 `RULE-SET,geoip-private` / `geoip-telegram` / `geoip-cn`（保留 `no-resolve`）。
 - **原因**：`GEOSITE` 关键字要求把 `geosite.dat`（约 4.4 MB）整体载入内存；改成按需下载、按需解码的 `.mrs` 后，
-  37 个分类合计约 600 KB，且未被命中的分类不占常驻内存。
-- **数据源统一为 MetaCubeX `meta` 分支**：`https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/{geosite,geoip}/<分类>.mrs`，
+  37 个分类合计约 600 KB，且未被命中的分类不占常驻内存。实测常驻内存从 65.8 MB 降到 35.5 MB。
+- **数据源统一为 MetaCubeX `meta` 分支**：`geo/{geosite,geoip}/<分类>.mrs`，
   `format: mrs` + `behavior: domain`（geosite）/ `ipcidr`（geoip）。规则顺序、策略组名称与原先完全一致。
 
 ### 2026-11-04
@@ -42,6 +53,8 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 小火箭版直接使用维护者发布的兼容规则集，以用途相近为准。绝大多数分类按同名规则直接转换；少数分类在映射文件里改用更精简或更完整的规则集，个别没有现成集合的服务补充主要域名。**MRS 规则集不下载二进制，而是按同名分类拉取 MetaCubeX 的 `classical/<分类>.list` 文本并转成小火箭规则**（有限正则展开，无法展开的 `DOMAIN-REGEX` 在报告中列出）。
 
+MetaCubeX 与 blackmatrix7 的 `raw.githubusercontent.com` 链接在生成时统一加 `https://gh-proxy.com/` 前缀，便于国内直连；`anti-ad.net` 本身可直连，不加前缀。脚本解析时两种形式都认，前缀缺失也能识别分类。
+
 ### 使用与更新
 
 1. 将包内文件按原目录结构上传到仓库，尤其 `.github/workflows/yaml-to-json.yml`。
@@ -70,7 +83,7 @@ GitHub 更新配置后，手机需更新远程配置。现成规则集使用维�
 - `rules`：补充的域名规则，不附出口；生成时沿用 YAML 对应策略。
 - `note`：用途说明。
 
-映射是可选的：MRS 规则集默认按 MetaCubeX 同名分类转换（`geosite-cn` → `cn`），只有需要偏离同名规则时才加键。目前只有三项：
+映射是可选的：MRS 规则集默认按 MetaCubeX 同名分类转换（provider `cn` → 分类 `cn`），只有需要偏离同名规则时才加键。目前只有三项：
 
 - `cn`：改用 blackmatrix7 的 ChinaMaxNoIP 精简版，避免 11 万条全量 `cn`。
 - `geoip:private`：改用 Lan 规则集。
@@ -109,45 +122,45 @@ python scripts/sync_configs.py
 
 | `Merge.yaml` 规则集 | 小火箭规则来源 | 处理 |
 | --- | --- | --- |
-| `geosite-private` | MetaCubeX `private` | 内联 |
+| `private` | MetaCubeX `private` | 内联 |
 | `geoip-private` | blackmatrix7 Lan | 远程 |
 | `anti-ad` | anti-ad `surge.txt` | 远程 |
-| `geosite-youtube` | 同名 MetaCubeX | 远程 |
-| `geosite-google` | 同名 MetaCubeX | 内联 |
-| `geosite-wikimedia` | 同名 MetaCubeX | 远程 |
-| `geosite-sci-hub` | 同名 MetaCubeX | 远程 |
-| `geosite-z-library` | 同名 MetaCubeX | 远程 |
+| `youtube` | 同名 MetaCubeX | 远程 |
+| `google` | 同名 MetaCubeX | 内联 |
+| `wikimedia` | 同名 MetaCubeX | 远程 |
+| `sci-hub` | 同名 MetaCubeX | 远程 |
+| `z-library` | 同名 MetaCubeX | 远程 |
 | `academic-tools` | 本地 `AcademicTools.yaml` | 内联 |
-| `geosite-category-scholar-cn` | 同名 MetaCubeX | 远程 |
-| `geosite-category-scholar-!cn` | 同名 MetaCubeX | 远程 |
-| `geosite-category-dev@cn` | 同名 MetaCubeX | 远程 |
-| `geosite-github-copilot` | 同名 MetaCubeX | 远程 |
-| `geosite-cursor` | 同名 MetaCubeX | 远程 |
-| `geosite-github` | 同名 MetaCubeX | 远程 |
-| `geosite-huggingface` | 同名 MetaCubeX | 远程 |
-| `geosite-atlassian` | 同名 MetaCubeX | 远程 |
-| `geosite-sourceforge` | 同名 MetaCubeX | 远程 |
-| `geosite-category-dev` | 同名 MetaCubeX | 内联 |
-| `geosite-category-ai-!cn` | 同名 MetaCubeX | 内联 |
-| `geosite-category-games@cn` | 同名 MetaCubeX | 内联 |
-| `geosite-category-games-!cn` | 同名 MetaCubeX | 内联（展开 1 条正则） |
-| `geosite-netflix` | 同名 MetaCubeX | 内联 |
-| `geosite-disney@cn` | 同名 MetaCubeX | 远程 |
-| `geosite-disney` | 同名 MetaCubeX | 内联（展开 1 条正则） |
-| `geosite-hbo` | 同名 MetaCubeX | 远程 |
-| `geosite-primevideo@cn` | 同名 MetaCubeX | 远程 |
-| `geosite-primevideo` | 同名 MetaCubeX | 远程 |
-| `geosite-tiktok` | 同名 MetaCubeX | 远程 |
-| `geosite-bahamut` | 同名 MetaCubeX | 远程 |
-| `geosite-spotify` | 同名 MetaCubeX | 远程 |
-| `geosite-twitch` | 同名 MetaCubeX | 远程 |
-| `geosite-reddit` | 同名 MetaCubeX | 远程 |
-| `geosite-pinterest` | 同名 MetaCubeX | 远程 |
-| `geosite-snap` | 同名 MetaCubeX | 远程 |
-| `geosite-category-social-media-!cn` | 同名 MetaCubeX | 远程 |
-| `geosite-category-communication` | 同名 MetaCubeX | 远程 |
-| `geosite-microsoft` | 同名 MetaCubeX | 远程 |
-| `geosite-apple` | 同名 MetaCubeX | 远程 |
-| `geosite-cn` | blackmatrix7 ChinaMaxNoIP | 远程（精简版，完整 `cn` 超 11 万条） |
+| `category-scholar-cn` | 同名 MetaCubeX | 远程 |
+| `category-scholar-!cn` | 同名 MetaCubeX | 远程 |
+| `category-dev@cn` | 同名 MetaCubeX | 远程 |
+| `github-copilot` | 同名 MetaCubeX | 远程 |
+| `cursor` | 同名 MetaCubeX | 远程 |
+| `github` | 同名 MetaCubeX | 远程 |
+| `huggingface` | 同名 MetaCubeX | 远程 |
+| `atlassian` | 同名 MetaCubeX | 远程 |
+| `sourceforge` | 同名 MetaCubeX | 远程 |
+| `category-dev` | 同名 MetaCubeX | 内联 |
+| `category-ai-!cn` | 同名 MetaCubeX | 内联 |
+| `category-games@cn` | 同名 MetaCubeX | 内联 |
+| `category-games-!cn` | 同名 MetaCubeX | 内联（展开 1 条正则） |
+| `netflix` | 同名 MetaCubeX | 内联 |
+| `disney@cn` | 同名 MetaCubeX | 远程 |
+| `disney` | 同名 MetaCubeX | 内联（展开 1 条正则） |
+| `hbo` | 同名 MetaCubeX | 远程 |
+| `primevideo@cn` | 同名 MetaCubeX | 远程 |
+| `primevideo` | 同名 MetaCubeX | 远程 |
+| `tiktok` | 同名 MetaCubeX | 远程 |
+| `bahamut` | 同名 MetaCubeX | 远程 |
+| `spotify` | 同名 MetaCubeX | 远程 |
+| `twitch` | 同名 MetaCubeX | 远程 |
+| `reddit` | 同名 MetaCubeX | 远程 |
+| `pinterest` | 同名 MetaCubeX | 远程 |
+| `snap` | 同名 MetaCubeX | 远程 |
+| `category-social-media-!cn` | 同名 MetaCubeX | 远程 |
+| `category-communication` | 同名 MetaCubeX | 远程 |
+| `microsoft` | 同名 MetaCubeX | 远程 |
+| `apple` | 同名 MetaCubeX | 远程 |
+| `cn` | blackmatrix7 ChinaMaxNoIP | 远程（精简版，完整 `cn` 超 11 万条） |
 | `geoip-telegram` | blackmatrix7 Telegram | 远程 |
 | `geoip-cn` | 无 | 转成小火箭原生 `GEOIP,CN,no-resolve` |

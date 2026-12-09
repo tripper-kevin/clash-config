@@ -17,287 +17,287 @@
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml",
       "interval": 86400
     },
-    "geosite-private": {
+    "private": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs",
       "interval": 86400
     },
     "geoip-private": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs",
       "interval": 86400
     },
-    "geosite-youtube": {
+    "youtube": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs",
       "interval": 86400
     },
-    "geosite-google": {
+    "google": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs",
       "interval": 86400
     },
-    "geosite-wikimedia": {
+    "wikimedia": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/wikimedia.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/wikimedia.mrs",
       "interval": 86400
     },
-    "geosite-sci-hub": {
+    "sci-hub": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sci-hub.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sci-hub.mrs",
       "interval": 86400
     },
-    "geosite-z-library": {
+    "z-library": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/z-library.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/z-library.mrs",
       "interval": 86400
     },
-    "geosite-category-scholar-cn": {
+    "category-scholar-cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-cn.mrs",
       "interval": 86400
     },
-    "geosite-category-scholar-!cn": {
+    "category-scholar-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs",
       "interval": 86400
     },
-    "geosite-category-dev@cn": {
+    "category-dev@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev@cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev@cn.mrs",
       "interval": 86400
     },
-    "geosite-github-copilot": {
+    "github-copilot": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.mrs",
       "interval": 86400
     },
-    "geosite-cursor": {
+    "cursor": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.mrs",
       "interval": 86400
     },
-    "geosite-github": {
+    "github": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs",
       "interval": 86400
     },
-    "geosite-huggingface": {
+    "huggingface": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/huggingface.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/huggingface.mrs",
       "interval": 86400
     },
-    "geosite-atlassian": {
+    "atlassian": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/atlassian.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/atlassian.mrs",
       "interval": 86400
     },
-    "geosite-sourceforge": {
+    "sourceforge": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sourceforge.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sourceforge.mrs",
       "interval": 86400
     },
-    "geosite-category-dev": {
+    "category-dev": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev.mrs",
       "interval": 86400
     },
-    "geosite-category-ai-!cn": {
+    "category-ai-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
       "interval": 86400
     },
-    "geosite-category-games@cn": {
+    "category-games@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs",
       "interval": 86400
     },
-    "geosite-category-games-!cn": {
+    "category-games-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-!cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-!cn.mrs",
       "interval": 86400
     },
-    "geosite-netflix": {
+    "netflix": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs",
       "interval": 86400
     },
-    "geosite-disney@cn": {
+    "disney@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney@cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney@cn.mrs",
       "interval": 86400
     },
-    "geosite-disney": {
+    "disney": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs",
       "interval": 86400
     },
-    "geosite-hbo": {
+    "hbo": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs",
       "interval": 86400
     },
-    "geosite-primevideo@cn": {
+    "primevideo@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo@cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo@cn.mrs",
       "interval": 86400
     },
-    "geosite-primevideo": {
+    "primevideo": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs",
       "interval": 86400
     },
-    "geosite-tiktok": {
+    "tiktok": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs",
       "interval": 86400
     },
-    "geosite-bahamut": {
+    "bahamut": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.mrs",
       "interval": 86400
     },
-    "geosite-spotify": {
+    "spotify": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs",
       "interval": 86400
     },
-    "geosite-twitch": {
+    "twitch": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs",
       "interval": 86400
     },
-    "geosite-reddit": {
+    "reddit": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs",
       "interval": 86400
     },
-    "geosite-pinterest": {
+    "pinterest": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pinterest.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pinterest.mrs",
       "interval": 86400
     },
-    "geosite-snap": {
+    "snap": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/snap.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/snap.mrs",
       "interval": 86400
     },
-    "geosite-category-social-media-!cn": {
+    "category-social-media-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs",
       "interval": 86400
     },
-    "geosite-category-communication": {
+    "category-communication": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs",
       "interval": 86400
     },
-    "geosite-microsoft": {
+    "microsoft": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs",
       "interval": 86400
     },
-    "geosite-apple": {
+    "apple": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs",
       "interval": 86400
     },
-    "geosite-cn": {
+    "cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
       "interval": 86400
     },
     "geoip-telegram": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
       "interval": 86400
     },
     "geoip-cn": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs",
       "interval": 86400
     }
   },
@@ -628,51 +628,51 @@
     "DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT",
     "DOMAIN-SUFFIX,msftconnecttest.com,DIRECT",
     "DOMAIN-SUFFIX,msftncsi.com,DIRECT",
-    "RULE-SET,geosite-private,DIRECT",
+    "RULE-SET,private,DIRECT",
     "RULE-SET,geoip-private,DIRECT,no-resolve",
     "RULE-SET,anti-ad,REJECT",
-    "RULE-SET,geosite-youtube,流媒体",
-    "RULE-SET,geosite-google,Google",
+    "RULE-SET,youtube,流媒体",
+    "RULE-SET,google,Google",
     "DOMAIN-SUFFIX,sheerid.com,Google",
-    "RULE-SET,geosite-wikimedia,科研工具",
-    "RULE-SET,geosite-sci-hub,科研工具",
-    "RULE-SET,geosite-z-library,科研工具",
+    "RULE-SET,wikimedia,科研工具",
+    "RULE-SET,sci-hub,科研工具",
+    "RULE-SET,z-library,科研工具",
     "RULE-SET,academic-tools,科研工具",
-    "RULE-SET,geosite-category-scholar-cn,DIRECT",
-    "RULE-SET,geosite-category-scholar-!cn,学术资源",
-    "RULE-SET,geosite-category-dev@cn,DIRECT",
+    "RULE-SET,category-scholar-cn,DIRECT",
+    "RULE-SET,category-scholar-!cn,学术资源",
+    "RULE-SET,category-dev@cn,DIRECT",
     "DOMAIN-SUFFIX,workers.dev,软件开发",
-    "RULE-SET,geosite-github-copilot,软件开发",
-    "RULE-SET,geosite-cursor,软件开发",
-    "RULE-SET,geosite-github,软件开发",
-    "RULE-SET,geosite-huggingface,软件开发",
-    "RULE-SET,geosite-atlassian,软件开发",
-    "RULE-SET,geosite-sourceforge,软件开发",
-    "RULE-SET,geosite-category-dev,软件开发",
+    "RULE-SET,github-copilot,软件开发",
+    "RULE-SET,cursor,软件开发",
+    "RULE-SET,github,软件开发",
+    "RULE-SET,huggingface,软件开发",
+    "RULE-SET,atlassian,软件开发",
+    "RULE-SET,sourceforge,软件开发",
+    "RULE-SET,category-dev,软件开发",
     "DOMAIN-SUFFIX,linux.do,软件开发",
-    "RULE-SET,geosite-category-ai-!cn,人工智能",
-    "RULE-SET,geosite-category-games@cn,DIRECT",
+    "RULE-SET,category-ai-!cn,人工智能",
+    "RULE-SET,category-games@cn,DIRECT",
     "DOMAIN-SUFFIX,stardock.cachefly.net,游戏平台",
-    "RULE-SET,geosite-category-games-!cn,游戏平台",
-    "RULE-SET,geosite-netflix,流媒体",
-    "RULE-SET,geosite-disney@cn,DIRECT",
-    "RULE-SET,geosite-disney,流媒体",
-    "RULE-SET,geosite-hbo,流媒体",
-    "RULE-SET,geosite-primevideo@cn,DIRECT",
-    "RULE-SET,geosite-primevideo,流媒体",
-    "RULE-SET,geosite-tiktok,流媒体",
-    "RULE-SET,geosite-bahamut,流媒体",
-    "RULE-SET,geosite-spotify,流媒体",
-    "RULE-SET,geosite-twitch,流媒体",
+    "RULE-SET,category-games-!cn,游戏平台",
+    "RULE-SET,netflix,流媒体",
+    "RULE-SET,disney@cn,DIRECT",
+    "RULE-SET,disney,流媒体",
+    "RULE-SET,hbo,流媒体",
+    "RULE-SET,primevideo@cn,DIRECT",
+    "RULE-SET,primevideo,流媒体",
+    "RULE-SET,tiktok,流媒体",
+    "RULE-SET,bahamut,流媒体",
+    "RULE-SET,spotify,流媒体",
+    "RULE-SET,twitch,流媒体",
     "DOMAIN-SUFFIX,whatsapp.biz,通信社交",
-    "RULE-SET,geosite-reddit,通信社交",
-    "RULE-SET,geosite-pinterest,通信社交",
-    "RULE-SET,geosite-snap,通信社交",
-    "RULE-SET,geosite-category-social-media-!cn,通信社交",
-    "RULE-SET,geosite-category-communication,通信社交",
-    "RULE-SET,geosite-microsoft,Microsoft",
-    "RULE-SET,geosite-apple,Apple",
-    "RULE-SET,geosite-cn,DIRECT",
+    "RULE-SET,reddit,通信社交",
+    "RULE-SET,pinterest,通信社交",
+    "RULE-SET,snap,通信社交",
+    "RULE-SET,category-social-media-!cn,通信社交",
+    "RULE-SET,category-communication,通信社交",
+    "RULE-SET,microsoft,Microsoft",
+    "RULE-SET,apple,Apple",
+    "RULE-SET,cn,DIRECT",
     "RULE-SET,geoip-telegram,通信社交,no-resolve",
     "RULE-SET,geoip-cn,DIRECT,no-resolve",
     "MATCH,其他"
