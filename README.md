@@ -4,6 +4,13 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 ## Merge.yaml 变更记录
 
+### 2026-11-04
+
+- **策略组名称去除 emoji**：各策略组已配置 `icon`，名称中的 emoji 与图标重复，故全部移除（如 `📖 学术资源` → `学术资源`、`Ⓜ️ Microsoft` → `Microsoft`）。
+  `rules`、各组的 `proxies`、`default-selected` 中的引用同步改名。
+- **地区组 `filter` 保留 emoji**：`香港` / `台湾` / `日本` / `新加坡` / `美国` 的过滤正则中的国旗（如 `🇭🇰`）用于匹配订阅节点名称，不属于策略组名称，未改动。
+- **图标调整**：`学术资源` 改用出版社图标（Elsevier），`科研工具` 改用维基百科图标。
+
 ### 2026-11-03
 
 | 项 | 旧值 | 新值 |
@@ -14,7 +21,7 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 - **`dns.fake-ip-range6`**：IPv6 fake-ip 网段改为 `2001:2::/64`。
 - **`proxy-groups` 中 `&auto` 锚点的 `interval`**：`url-test` 健康检查间隔 30min → 60min。
   影响 🇭🇰 香港 / 🇨🇳 台湾 / 🇯🇵 日本 / 🇸🇬 新加坡 / 🇺🇸 美国 / ⚡ 自动选择 共 6 个组；
-  `🔄 故障转移`（fallback，`interval: 600`）不受影响。
+  `故障转移`（fallback，`interval: 600`）不受影响。
 - 其余内容（`rules`、`nameserver-policy`、各业务策略组、`exclude-filter`）未改动。
 
 > 本地文件由 Clash Verge Rev 以 CRLF 保存，仓库内统一为 LF。

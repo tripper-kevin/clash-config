@@ -43,33 +43,33 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn('GEOSITE,', text)
         self.assertNotIn('DOMAIN-REGEX,', text)
         self.assertTrue(all(x['rule'].startswith('PROCESS-NAME,') for x in report['skipped_rules']))
-        self.assertEqual(rows[-1], 'FINAL,🐟 其他')
+        self.assertEqual(rows[-1], 'FINAL,其他')
 
         def position(category, policy):
             return rows.index(f'RULE-SET,{sources[category][0]},{policy}')
 
-        google = position('google', '🌐 Google')
-        self.assertLess(position('youtube', '🎬 流媒体'), google)
+        google = position('google', 'Google')
+        self.assertLess(position('youtube', '流媒体'), google)
         academic_path = sync.ROOT / 'rules/AcademicTools.yaml'
         academic_data = academic_path.read_bytes()
         tools = yaml.safe_load(academic_data)['payload']
-        expected = [f'{rule},📚 科研工具' for rule in tools]
+        expected = [f'{rule},科研工具' for rule in tools]
         start = rows.index(expected[0])
         self.assertEqual(rows[start:start + len(expected)], expected)
-        scholar = position('category-scholar-!cn', '📖 学术资源')
+        scholar = position('category-scholar-!cn', '学术资源')
         self.assertLess(google, start)
         self.assertLess(start + len(expected) - 1, scholar)
         self.assertIn({
             'category': 'rule-set:academic-tools',
-            'policy': '📚 科研工具',
+            'policy': '科研工具',
             'source_path': 'rules/AcademicTools.yaml',
             'source_rule_count': len(tools),
             'source_sha256': hashlib.sha256(academic_data).hexdigest(),
         }, report['rule_replacements'])
-        self.assertLess(position('category-dev@cn', 'DIRECT'), position('category-dev', '💻 软件开发'))
-        self.assertLess(position('github-copilot', '💻 软件开发'), position('github', '💻 软件开发'))
-        self.assertLess(position('category-games@cn', 'DIRECT'), position('category-games-!cn', '🎮 游戏平台'))
-        self.assertLess(position('category-ai-!cn', '🤖 人工智能'), position('microsoft', 'Ⓜ️ Microsoft'))
+        self.assertLess(position('category-dev@cn', 'DIRECT'), position('category-dev', '软件开发'))
+        self.assertLess(position('github-copilot', '软件开发'), position('github', '软件开发'))
+        self.assertLess(position('category-games@cn', 'DIRECT'), position('category-games-!cn', '游戏平台'))
+        self.assertLess(position('category-ai-!cn', '人工智能'), position('microsoft', 'Microsoft'))
         self.assertEqual(text.count('RULE-SET,https://anti-ad.net/surge.txt,REJECT'), 1)
 
     def test_local_provider_rejects_invalid_payloads(self):
