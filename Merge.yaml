@@ -123,7 +123,7 @@ proxy-groups:
       - 🚀 节点选择
       - DIRECT
   - name: 📚 科研工具
-    icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f52c.svg
+    icon: https://fastly.jsdelivr.net/npm/simple-icons@latest/icons/elsevier.svg
     type: select
     default-selected: 🇸🇬 新加坡
     proxies:
