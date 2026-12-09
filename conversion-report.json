@@ -1,5 +1,5 @@
 {
-  "source_sha256": "3fbada33ceab07e2c91b4ca103902438061c1d7f9a75981eb9183ba16888f5c4",
+  "source_sha256": "1919b7a640828521786142946c966af6e7bb9ec2232b59b977d43f779581b964",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -157,7 +157,7 @@
       "policy": "科研工具",
       "source_path": "rules/AcademicTools.yaml",
       "source_rule_count": 22,
-      "source_sha256": "d6c11ecc8ec355c7b87c568cd113eceff28265317739b09c942eb06fab156509"
+      "source_sha256": "3a2d6c653905349fb0c754e619d35767b24269492c62b072ea6bc664adcd2b41"
     },
     {
       "category": "category-scholar-cn",
