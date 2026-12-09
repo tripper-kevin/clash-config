@@ -1,5 +1,5 @@
 {
-  "source_sha256": "9b9dc4e4378707d90564d56afff6da7bfee1c20f50ad0ffb811ea3f8ac1540cc",
+  "source_sha256": "0414a6e2444aaf78abe49fb7eb017e5bd7c255119ba51232ad98416565c36e0d",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -9,7 +9,7 @@
       }
     },
     {
-      "group": "香港",
+      "group": "🇭🇰 香港",
       "not_translated": {
         "lazy": true,
         "max-failed-times": 3,
@@ -19,7 +19,7 @@
       }
     },
     {
-      "group": "台湾",
+      "group": "🇨🇳 台湾",
       "not_translated": {
         "lazy": true,
         "max-failed-times": 3,
@@ -29,7 +29,7 @@
       }
     },
     {
-      "group": "日本",
+      "group": "🇯🇵 日本",
       "not_translated": {
         "lazy": true,
         "max-failed-times": 3,
@@ -39,7 +39,7 @@
       }
     },
     {
-      "group": "新加坡",
+      "group": "🇸🇬 新加坡",
       "not_translated": {
         "lazy": true,
         "max-failed-times": 3,
@@ -49,7 +49,7 @@
       }
     },
     {
-      "group": "美国",
+      "group": "🇺🇸 美国",
       "not_translated": {
         "lazy": true,
         "max-failed-times": 3,
