@@ -81,7 +81,7 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/GitHub.svg
     type: select
     default-selected: 🇸🇬 新加坡
-    proxies:
+    proxies: &business-proxies
       - 🇭🇰 香港
       - 🇨🇳 台湾
       - 🇯🇵 日本
@@ -92,29 +92,17 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Telegram.svg
     type: select
     default-selected: 🇭🇰 香港
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
+    proxies: *business-proxies
   - name: 流媒体
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/YouTube.svg
     type: select
     default-selected: 🇭🇰 香港
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
+    proxies: *business-proxies
   - name: 学术资源
     icon: https://fastly.jsdelivr.net/npm/simple-icons@latest/icons/elsevier.svg
     type: select
     default-selected: DIRECT
-    proxies:
+    proxies: &business-proxies-with-direct
       - 🇭🇰 香港
       - 🇨🇳 台湾
       - 🇯🇵 日本
@@ -126,72 +114,32 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/npm/simple-icons@latest/icons/wikipedia.svg
     type: select
     default-selected: 🇸🇬 新加坡
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
+    proxies: *business-proxies
   - name: 游戏平台
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
     type: select
     default-selected: 🇭🇰 香港
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
-      - DIRECT
+    proxies: *business-proxies-with-direct
   - name: Google
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
     type: select
     default-selected: 🇸🇬 新加坡
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
+    proxies: *business-proxies
   - name: Apple
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Apple.svg
     type: select
     default-selected: DIRECT
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
-      - DIRECT
+    proxies: *business-proxies-with-direct
   - name: Microsoft
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Microsoft.svg
     type: select
     default-selected: DIRECT
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
-      - DIRECT
+    proxies: *business-proxies-with-direct
   - name: 其他
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Stack.svg
     type: select
     default-selected: DIRECT
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
-      - DIRECT
+    proxies: *business-proxies-with-direct
 
   - name: 节点选择
     icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
