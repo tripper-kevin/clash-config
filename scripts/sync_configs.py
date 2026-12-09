@@ -14,6 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = 'https://raw.githubusercontent.com'
+FASTLY = 'https://fastly.jsdelivr.net/gh'
 DEFAULT_REPO = 'tripper-kevin/clash-config'
 REPO = os.environ.get('GITHUB_REPOSITORY', DEFAULT_REPO)
 SUPPORTED = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
@@ -214,9 +215,10 @@ def local_classical_rules(name, provider, root):
     path = None
     if (provider.get('type'), provider.get('behavior'), provider.get('format')) == ('http', 'classical', 'yaml'):
         for repo in (REPO, DEFAULT_REPO):
-            prefix = f'{RAW}/{repo}/main/'
-            if url.startswith(prefix):
-                path = url[len(prefix):]
+            raw = f'{RAW}/{repo}/main/'
+            mirror = f'{FASTLY}/{repo}@main/'
+            if url.startswith((raw, mirror)):
+                path = url.removeprefix(raw).removeprefix(mirror)
                 break
     if not path or not re.fullmatch(r'rules/[A-Za-z0-9_-]+\.yaml', path):
         raise ValueError(f'Unmapped rule provider: {name}')
@@ -363,7 +365,7 @@ def build():
             checked[url] = validate_native(future.result(), url)
             print(f'Checked {len(checked)}/{len(urls)} remote rule sets', flush=True)
     report['checked_sources'] = [checked[url] for url in urls]
-    base = f'{RAW}/{REPO}/main'
+    base = f'{FASTLY}/{REPO}@main'
     output = ['# Generated from Merge.yaml using same-name MetaCubeX rules and explicit overrides.',
               '[General]', 'bypass-system = true',
               'dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query',

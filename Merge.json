@@ -26,7 +26,7 @@
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml",
+      "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/rules/AcademicTools.yaml",
       "interval": 86400
     }
   },

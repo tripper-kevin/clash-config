@@ -38,7 +38,7 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 2. 在 Actions 中查看 `Sync client configurations`，也可用 `Run workflow` 手动运行。
 3. 在小火箭单独导入节点订阅，再下载并启用下面的远程配置，使用配置模式：
 
-`https://raw.githubusercontent.com/tripper-kevin/clash-config/main/Shadowrocket.conf`
+`https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/Shadowrocket.conf`
 
 GitHub 更新配置后，手机需更新远程配置。现成规则集使用维护者的实时链接；手机更新规则集后即可获取新版内容。生成时检查链接可下载、规则非空、规则类型可识别，并在报告中记录校验条数与摘要。
 

@@ -92,7 +92,9 @@ class ConversionTests(unittest.TestCase):
             sync.render_rules(config, {}, {'DIRECT'}, self.report())
         config['rule-providers'] = {'test': {'type': 'http', 'behavior': 'classical', 'format': 'yaml'}}
         for url in ('https://example.com/rules/Test.yaml',
-                    f'{sync.RAW}/{sync.DEFAULT_REPO}/main/rules/../Test.yaml'):
+                    f'{sync.RAW}/{sync.DEFAULT_REPO}/main/rules/../Test.yaml',
+                    f'{sync.FASTLY}/other/repo@main/rules/Test.yaml',
+                    f'{sync.FASTLY}/{sync.DEFAULT_REPO}@main/rules/../Test.yaml'):
             config['rule-providers']['test']['url'] = url
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'Unmapped rule provider: test'):
                 sync.render_rules(config, {}, {'DIRECT'}, self.report())
