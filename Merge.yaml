@@ -1,17 +1,9 @@
-geodata-mode: true
-# MetaCubeX 完整规则库
-geox-url:
-  geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat
-  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
-  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
-  asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
-geo-auto-update: true
-geo-update-interval: 24
 ntp:
   enable: false
 sniffer:
   enable: false
-# 反广告规则，采用anti-ad库，每24h更新
+# 规则集：全部使用 MetaCubeX meta 分支的 mrs 二进制，按需加载，避免常驻 geosite.dat/geoip.dat
+# 单一来源便于统一更新；所有条目每 24h 刷新
 rule-providers:
   anti-ad:
     type: http
@@ -23,8 +15,156 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/tripper-kevin/clash-config/main/rules/AcademicTools.yaml
     interval: 86400
+
+  # 01 基础网络与广告拦截
+  private: &geosite
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    interval: 86400
+  geoip-private: &geoip
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    interval: 86400
+
+  # 02 特殊分流
+  youtube:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+  google:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
+
+  # 03 学术
+  wikimedia:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/wikimedia.mrs
+  sci-hub:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sci-hub.mrs
+  z-library:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/z-library.mrs
+  category-scholar-cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-cn.mrs
+  category-scholar-!cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs
+
+  # 04 软件开发
+  category-dev@cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev@cn.mrs
+  github-copilot:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.mrs
+  cursor:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.mrs
+  github:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
+  huggingface:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/huggingface.mrs
+  atlassian:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/atlassian.mrs
+  sourceforge:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sourceforge.mrs
+  category-dev:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev.mrs
+
+  # 05 人工智能
+  category-ai-!cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+
+  # 06 游戏平台
+  category-games@cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs
+  category-games-!cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-!cn.mrs
+
+  # 07 流媒体
+  netflix:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs
+  disney@cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney@cn.mrs
+  disney:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs
+  hbo:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs
+  primevideo@cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo@cn.mrs
+  primevideo:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs
+  tiktok:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
+  bahamut:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.mrs
+  spotify:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs
+  twitch:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs
+
+  # 08 通信社交
+  reddit:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs
+  pinterest:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pinterest.mrs
+  snap:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/snap.mrs
+  category-social-media-!cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs
+  category-communication:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs
+
+  # 09 品牌生态
+  microsoft:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
+  apple:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
+
+  # 10 国内通用
+  cn:
+    <<: *geosite
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+
+  # 11 IP规则
+  geoip-telegram:
+    <<: *geoip
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+  geoip-cn:
+    <<: *geoip
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
 #DNS规则，适配清华校园网
 dns:
   enable: true
@@ -212,73 +352,73 @@ rules:
   - DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT
   - DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
   - DOMAIN-SUFFIX,msftncsi.com,DIRECT
-  - GEOSITE,private,DIRECT
-  - GEOIP,private,DIRECT,no-resolve
+  - RULE-SET,private,DIRECT
+  - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,anti-ad,REJECT
 
   # 02 特殊分流
-  - GEOSITE,youtube,流媒体
-  - GEOSITE,google,Google
+  - RULE-SET,youtube,流媒体
+  - RULE-SET,google,Google
   - DOMAIN-SUFFIX,sheerid.com,Google
 
   # 03 学术
-  - GEOSITE,wikimedia,科研工具
-  - GEOSITE,sci-hub,科研工具
-  - GEOSITE,z-library,科研工具
+  - RULE-SET,wikimedia,科研工具
+  - RULE-SET,sci-hub,科研工具
+  - RULE-SET,z-library,科研工具
   - RULE-SET,academic-tools,科研工具
-  - GEOSITE,category-scholar-cn,DIRECT
-  - GEOSITE,category-scholar-!cn,学术资源
+  - RULE-SET,category-scholar-cn,DIRECT
+  - RULE-SET,category-scholar-!cn,学术资源
 
   # 04 软件开发
-  - GEOSITE,category-dev@cn,DIRECT
+  - RULE-SET,category-dev@cn,DIRECT
   - DOMAIN-SUFFIX,workers.dev,软件开发
-  - GEOSITE,github-copilot,软件开发
-  - GEOSITE,cursor,软件开发
-  - GEOSITE,github,软件开发
-  - GEOSITE,huggingface,软件开发
-  - GEOSITE,atlassian,软件开发
-  - GEOSITE,sourceforge,软件开发
-  - GEOSITE,category-dev,软件开发
+  - RULE-SET,github-copilot,软件开发
+  - RULE-SET,cursor,软件开发
+  - RULE-SET,github,软件开发
+  - RULE-SET,huggingface,软件开发
+  - RULE-SET,atlassian,软件开发
+  - RULE-SET,sourceforge,软件开发
+  - RULE-SET,category-dev,软件开发
   - DOMAIN-SUFFIX,linux.do,软件开发
 
   # 05 人工智能
-  - GEOSITE,category-ai-!cn,人工智能
+  - RULE-SET,category-ai-!cn,人工智能
 
   # 06 游戏平台
-  - GEOSITE,category-games@cn,DIRECT
+  - RULE-SET,category-games@cn,DIRECT
   - DOMAIN-SUFFIX,stardock.cachefly.net,游戏平台
-  - GEOSITE,category-games-!cn,游戏平台
+  - RULE-SET,category-games-!cn,游戏平台
 
   # 07 流媒体
-  - GEOSITE,netflix,流媒体
-  - GEOSITE,disney@cn,DIRECT
-  - GEOSITE,disney,流媒体
-  - GEOSITE,hbo,流媒体
-  - GEOSITE,primevideo@cn,DIRECT
-  - GEOSITE,primevideo,流媒体
-  - GEOSITE,tiktok,流媒体
-  - GEOSITE,bahamut,流媒体
-  - GEOSITE,spotify,流媒体
-  - GEOSITE,twitch,流媒体
+  - RULE-SET,netflix,流媒体
+  - RULE-SET,disney@cn,DIRECT
+  - RULE-SET,disney,流媒体
+  - RULE-SET,hbo,流媒体
+  - RULE-SET,primevideo@cn,DIRECT
+  - RULE-SET,primevideo,流媒体
+  - RULE-SET,tiktok,流媒体
+  - RULE-SET,bahamut,流媒体
+  - RULE-SET,spotify,流媒体
+  - RULE-SET,twitch,流媒体
 
   # 08 通信社交
   - DOMAIN-SUFFIX,whatsapp.biz,通信社交
-  - GEOSITE,reddit,通信社交
-  - GEOSITE,pinterest,通信社交
-  - GEOSITE,snap,通信社交
-  - GEOSITE,category-social-media-!cn,通信社交
-  - GEOSITE,category-communication,通信社交
+  - RULE-SET,reddit,通信社交
+  - RULE-SET,pinterest,通信社交
+  - RULE-SET,snap,通信社交
+  - RULE-SET,category-social-media-!cn,通信社交
+  - RULE-SET,category-communication,通信社交
 
   # 09 品牌生态
-  - GEOSITE,microsoft,Microsoft
-  - GEOSITE,apple,Apple
+  - RULE-SET,microsoft,Microsoft
+  - RULE-SET,apple,Apple
 
   # 10 国内通用
-  - GEOSITE,cn,DIRECT
+  - RULE-SET,cn,DIRECT
 
   # 11 IP规则
-  - GEOIP,telegram,通信社交,no-resolve
-  - GEOIP,CN,DIRECT,no-resolve
+  - RULE-SET,geoip-telegram,通信社交,no-resolve
+  - RULE-SET,geoip-cn,DIRECT,no-resolve
 
   # 12 最终兜底
   - MATCH,其他

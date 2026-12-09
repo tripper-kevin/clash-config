@@ -1,4 +1,4 @@
-"""Build JSON and an iPhone Shadowrocket adaptation; never export subscription secrets."""
+﻿"""Build JSON and an iPhone Shadowrocket adaptation; never export subscription secrets."""
 import concurrent.futures
 import hashlib
 import json
@@ -14,11 +14,22 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = 'https://raw.githubusercontent.com'
+# Mainland-China reachable proxy for raw.githubusercontent.com; prefix form keeps the
+# original URL intact, so characters such as "!" and "@" in category names are untouched.
+MIRROR = 'https://gh-proxy.com/'
 DEFAULT_REPO = 'tripper-kevin/clash-config'
 REPO = os.environ.get('GITHUB_REPOSITORY', DEFAULT_REPO)
 SUPPORTED = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
 METACUBEX_REPO = 'MetaCubeX/meta-rules-dat'
 METACUBEX_META_HEAD = f'https://api.github.com/repos/{METACUBEX_REPO}/commits/meta'
+SOURCE_PREFIX = MIRROR + RAW
+MRS_URL = {
+    'geosite': re.compile(
+        rf'^(?:{re.escape(MIRROR)})?{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geosite/([^/]+)\.mrs$'),
+    'geoip': re.compile(
+        rf'^(?:{re.escape(MIRROR)})?{re.escape(RAW)}/{re.escape(METACUBEX_REPO)}/[^/]+/geo/geoip/([^/]+)\.mrs$'),
+}
+MRS_BEHAVIOR = {'geosite': 'domain', 'geoip': 'ipcidr'}
 REGEX_TOKEN = re.compile(r'(\\\.|\\d|\[[a-z0-9-]+\]|[a-z0-9-])(\?)?')
 DOMAIN_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 REGEX_EXPANSION_LIMIT = 128
@@ -89,9 +100,37 @@ def group_line(group, notes):
 
 
 
+def provider_category(kind, provider):
+    """Return the MetaCubeX category a rule provider points at, if it is an MRS set of that kind."""
+    if provider.get('format') != 'mrs' or provider.get('behavior') != MRS_BEHAVIOR[kind]:
+        return None
+    match = MRS_URL[kind].fullmatch(str(provider.get('url', '')))
+    return match.group(1) if match else None
+
+
+def rule_set_providers(config):
+    """Map provider name -> (kind, category) for MetaCubeX MRS rule sets used by the rules."""
+    providers = config.get('rule-providers') or {}
+    result = {}
+    for rule in config['rules']:
+        parts = [p.strip() for p in rule.split(',')]
+        if len(parts) < 3 or parts[0] != 'RULE-SET':
+            continue
+        provider = providers.get(parts[1])
+        if not isinstance(provider, dict):
+            continue
+        for kind in MRS_URL:
+            category = provider_category(kind, provider)
+            if category:
+                result[parts[1]] = (kind, category)
+                break
+    return result
+
+
 def geosite_categories(config):
-    return {parts[1].strip() for rule in config['rules']
-            if (parts := rule.split(','))[0].strip() == 'GEOSITE'}
+    legacy = {parts[1].strip() for rule in config['rules']
+              if (parts := rule.split(','))[0].strip() == 'GEOSITE'}
+    return legacy | {category for kind, category in rule_set_providers(config).values() if kind == 'geosite'}
 
 
 def load_geosite_sources(config, mapping):
@@ -100,18 +139,18 @@ def load_geosite_sources(config, mapping):
         return {}
     for category in categories:
         if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_!@-]*', category):
-            raise ValueError(f'Invalid GEOSITE category: {category!r}')
+            raise ValueError(f'Invalid geosite category: {category!r}')
 
     revision = json.loads(fetch(METACUBEX_META_HEAD)).get('sha', '')
     if not re.fullmatch(r'[a-f0-9]{40}', revision):
         raise ValueError('Cannot resolve the MetaCubeX meta revision')
 
     def load(category):
-        url = f'{RAW}/{METACUBEX_REPO}/{revision}/geo/geosite/classical/{category}.list'
+        url = f'{SOURCE_PREFIX}/{METACUBEX_REPO}/{revision}/geo/geosite/classical/{category}.list'
         try:
             return url, fetch(url)
         except OSError as error:
-            raise ValueError(f'Could not load GEOSITE {category} from {url}: {error}') from error
+            raise ValueError(f'Could not load geosite {category} from {url}: {error}') from error
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         return dict(zip(categories, pool.map(load, categories)))
@@ -159,7 +198,7 @@ def geosite_replacement(category, url, text):
     for row in source_rows:
         kind, sep, value = row.partition(',')
         if not sep or not value:
-            raise ValueError(f'Invalid GEOSITE rule in {category}: {row!r}')
+            raise ValueError(f'Invalid geosite rule in {category}: {row!r}')
         if kind == 'DOMAIN-REGEX':
             domains = expand_domain_regex(value)
             if domains:
@@ -170,9 +209,9 @@ def geosite_replacement(category, url, text):
         elif kind in SUPPORTED and ',' not in value and not any(c.isspace() for c in value):
             rules.append(row)
         else:
-            raise ValueError(f'Invalid or unsupported GEOSITE rule in {category}: {row!r}')
+            raise ValueError(f'Invalid or unsupported geosite rule in {category}: {row!r}')
     if not rules:
-        raise ValueError(f'GEOSITE {category} has no Shadowrocket-compatible rules: {url}')
+        raise ValueError(f'geosite {category} has no Shadowrocket-compatible rules: {url}')
     details = {
         'source_url': url, 'source_rule_count': len(source_rows),
         'source_sha256': hashlib.sha256(text.encode()).hexdigest(),
@@ -214,9 +253,11 @@ def local_classical_rules(name, provider, root):
     path = None
     if (provider.get('type'), provider.get('behavior'), provider.get('format')) == ('http', 'classical', 'yaml'):
         for repo in (REPO, DEFAULT_REPO):
-            prefix = f'{RAW}/{repo}/main/'
-            if url.startswith(prefix):
-                path = url[len(prefix):]
+            for prefix in (f'{SOURCE_PREFIX}/{repo}/main/', f'{RAW}/{repo}/main/'):
+                if url.startswith(prefix):
+                    path = url[len(prefix):]
+                    break
+            if path:
                 break
     if not path or not re.fullmatch(r'rules/[A-Za-z0-9_-]+\.yaml', path):
         raise ValueError(f'Unmapped rule provider: {name}')
@@ -268,6 +309,7 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_source
         report['rule_replacements'].append({'category': key, 'policy': policy, **item})
 
     parts_list = [[p.strip() for p in rule.split(',')] for rule in config['rules']]
+    providers = rule_set_providers(config)
     for original, parts in zip(config['rules'], parts_list):
         kind = parts[0]
         if kind == 'PROCESS-NAME':
@@ -276,19 +318,23 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_source
         policy = parts[1] if kind == 'MATCH' else parts[2]
         if policy not in policies:
             raise ValueError(f'Undefined policy: {policy}')
-        if kind == 'GEOSITE':
-            category = parts[1]
-            if category in mapping:
-                expand(category, policy)
-                continue
+
+        def convert_geosite(category, policy):
             if category not in converted_geosites:
                 if category not in geosite_sources:
-                    raise ValueError(f'Missing MetaCubeX source for GEOSITE {category}')
+                    raise ValueError(f'Missing MetaCubeX source for geosite {category}')
                 converted_geosites[category] = geosite_replacement(category, *geosite_sources[category])
             rows, details = converted_geosites[category]
             for row in rows:
                 emit(f'{row},{policy}')
             report['rule_replacements'].append({'category': category, 'policy': policy, **details})
+
+        if kind == 'GEOSITE':
+            category = parts[1]
+            if category in mapping:
+                expand(category, policy)
+            else:
+                convert_geosite(category, policy)
         elif kind == 'GEOIP' and not re.fullmatch('[A-Z]{2}', parts[1]):
             expand('geoip:' + parts[1], policy)
         elif kind == 'RULE-SET':
@@ -307,6 +353,21 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geosite_source
                         'urls': [ANTI_AD_SHADOWROCKET_URL],
                         'note': 'Shadowrocket uses the upstream text list; the MRS is not read or bundled.',
                     })
+            elif name in providers:
+                source_kind, category = providers[name]
+                if source_kind == 'geoip' and re.fullmatch('[A-Za-z]{2}', category):
+                    # Shadowrocket resolves country IP lists natively, keeping no-resolve semantics.
+                    emit(','.join(['GEOIP', category.upper(), *parts[2:]]))
+                    report['rule_replacements'].append({
+                        'category': 'rule-set:' + name, 'policy': policy,
+                        'note': f'native GEOIP {category.upper()}',
+                    })
+                elif source_kind == 'geoip':
+                    expand('geoip:' + category, policy)
+                elif category in mapping:
+                    expand(category, policy)
+                else:
+                    convert_geosite(category, policy)
             else:
                 rows, path, digest = local_classical_rules(name, provider, root)
                 for row in rows:
@@ -335,7 +396,7 @@ def build():
     report = {'source_sha256': hashlib.sha256(source).hexdigest(),
               'skipped_rules': [], 'group_differences': [], 'rule_replacements': [], 'checked_sources': [],
               'notes': [
-                  'GEOSITE uses same-name MetaCubeX rules unless an explicit mapping exists.',
+                  'MetaCubeX MRS rule sets are converted to their same-name rules; explicit mappings take precedence.',
                   'Mixed sources are inlined after finite regex expansion. Other regex rules are reported under omitted_domain_regex.',
                   'Local classical domain providers are inlined from the checked-out revision.',
                   'DNS uses an independent baseline; Mihomo DNS policies are not exported.',
@@ -363,7 +424,7 @@ def build():
             checked[url] = validate_native(future.result(), url)
             print(f'Checked {len(checked)}/{len(urls)} remote rule sets', flush=True)
     report['checked_sources'] = [checked[url] for url in urls]
-    base = f'{RAW}/{REPO}/main'
+    base = f'{SOURCE_PREFIX}/{REPO}/main'
     output = ['# Generated from Merge.yaml using same-name MetaCubeX rules and explicit overrides.',
               '[General]', 'bypass-system = true',
               'dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query',
