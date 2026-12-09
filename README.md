@@ -4,13 +4,6 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 ## Merge.yaml 变更记录
 
-### 2026-12-09
-
-- Mihomo 配置的 37 条 `GEOSITE` 和 3 条 `GEOIP` 改为同名的 MetaCubeX MRS `RULE-SET`，停用 GEO 数据库自动更新。手写分流域名从 `rules/LocalDomains.yaml` 编译为 MRS。
-- MRS 域名集覆盖精确域名和域名后缀。原分类里的正则或关键词不参与这版 Mihomo 分流实验。
-- `academic-tools` 沿用原有自定义规则。小火箭配置生成器继续使用文本规则和既有平台映射。
-- 修改 `rules/LocalDomains.yaml` 后，运行 `python scripts/compile_local_mrs.py` 更新 MRS 文件。
-
 ### 2026-11-03
 
 | 项 | 旧值 | 新值 |

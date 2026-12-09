@@ -1,5 +1,5 @@
 {
-  "source_sha256": "1a71aa21f46ffd15f04de7f2b1a1e18ede064f4de9240456f3ed0d62d1e1ac57",
+  "source_sha256": "94483063a20f706e7f37325c3ed1cffc8a8993fcf0ffda60eaa5280c493f145b",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -69,13 +69,6 @@
   ],
   "rule_replacements": [
     {
-      "category": "rule-set:custom-direct",
-      "policy": "DIRECT",
-      "source_path": "rules/LocalDomains.yaml",
-      "source_rule_count": 3,
-      "source_sha256": "6320030e9c3afc362b74dd134081139107861d1ff8fd737ae126f96ee7376d04"
-    },
-    {
       "category": "private",
       "policy": "DIRECT",
       "source_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/e4d0179a71fda1ce9a19cecc8cfe238a476c061a/geo/geosite/classical/private.list",
@@ -128,13 +121,6 @@
         "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$"
       ],
       "rendered_as": "inline"
-    },
-    {
-      "category": "rule-set:custom-google",
-      "policy": "🌐 Google",
-      "source_path": "rules/LocalDomains.yaml",
-      "source_rule_count": 1,
-      "source_sha256": "6320030e9c3afc362b74dd134081139107861d1ff8fd737ae126f96ee7376d04"
     },
     {
       "category": "wikimedia",
@@ -202,13 +188,6 @@
       "expanded_domain_regex": [],
       "omitted_domain_regex": [],
       "rendered_as": "remote"
-    },
-    {
-      "category": "rule-set:custom-development",
-      "policy": "💻 软件开发",
-      "source_path": "rules/LocalDomains.yaml",
-      "source_rule_count": 2,
-      "source_sha256": "6320030e9c3afc362b74dd134081139107861d1ff8fd737ae126f96ee7376d04"
     },
     {
       "category": "github-copilot",
@@ -307,13 +286,6 @@
         "DOMAIN-REGEX,^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$"
       ],
       "rendered_as": "inline"
-    },
-    {
-      "category": "rule-set:custom-games",
-      "policy": "🎮 游戏平台",
-      "source_path": "rules/LocalDomains.yaml",
-      "source_rule_count": 1,
-      "source_sha256": "6320030e9c3afc362b74dd134081139107861d1ff8fd737ae126f96ee7376d04"
     },
     {
       "category": "category-games-!cn",
@@ -442,13 +414,6 @@
       "expanded_domain_regex": [],
       "omitted_domain_regex": [],
       "rendered_as": "remote"
-    },
-    {
-      "category": "rule-set:custom-communication",
-      "policy": "💬 通信社交",
-      "source_path": "rules/LocalDomains.yaml",
-      "source_rule_count": 1,
-      "source_sha256": "6320030e9c3afc362b74dd134081139107861d1ff8fd737ae126f96ee7376d04"
     },
     {
       "category": "reddit",
@@ -702,9 +667,9 @@
     }
   ],
   "notes": [
-    "GEOSITE and MetaCubeX domain MRS use same-name text rules unless an explicit mapping exists.",
+    "GEOSITE uses same-name MetaCubeX rules unless an explicit mapping exists.",
     "Mixed sources are inlined after finite regex expansion. Other regex rules are reported under omitted_domain_regex.",
-    "Local domain providers are inlined from the checked-out text rules.",
+    "Local classical domain providers are inlined from the checked-out revision.",
     "DNS uses an independent baseline; Mihomo DNS policies are not exported.",
     "Import node subscriptions separately. Client-specific group differences are listed below.",
     "Remote rule URLs update independently; on-device loading and routing have not been tested."
