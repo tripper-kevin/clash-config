@@ -35,10 +35,15 @@ class ConversionTests(unittest.TestCase):
         mapping = json.loads((sync.ROOT / 'scripts/shadowrocket-rule-map.json').read_text(encoding='utf-8'))
         policies = {g['name'] for g in config['proxy-groups']} | {'DIRECT', 'REJECT', 'PROXY'}
         report = self.report()
-        categories = sync.geosite_categories(config) - mapping.keys()
-        sources = {category: (f'https://test.test/{category}.list', 'DOMAIN,example.org\n')
-                   for category in categories}
-        rows = sync.render_rules(config, mapping, policies, report, geosite_sources=sources)
+        sources = {}
+        for rule in config['rules']:
+            kind, name, *_ = rule.split(',')
+            if kind in {'GEOSITE', 'GEOIP'}:
+                _, category = sync.geo_category(kind, name)
+                url = f'{sync.FASTLY}/{sync.METACUBEX_REPO}@meta/geo/{kind.lower()}/classical/{category}.list'
+                body = 'DOMAIN,example.org\n' if kind == 'GEOSITE' else 'IP-CIDR,192.0.2.0/24\n'
+                sources[kind, category] = url, body
+        rows, _, files = sync.render_rules(config, mapping, policies, report, geo_sources=sources)
         text = '\n'.join(rows)
         self.assertNotIn('GEOSITE,', text)
         self.assertNotIn('DOMAIN-REGEX,', text)
@@ -46,31 +51,55 @@ class ConversionTests(unittest.TestCase):
         self.assertEqual(rows[-1], 'FINAL,其他')
 
         def position(category, policy):
-            return rows.index(f'RULE-SET,{sources[category][0]},{policy}')
+            return rows.index(f'RULE-SET,{sources["GEOSITE", category][0]},{policy}')
 
         google = position('google', 'Google')
         self.assertLess(position('youtube', '流媒体'), google)
         academic_path = sync.ROOT / 'rules/AcademicTools.yaml'
         academic_data = academic_path.read_bytes()
         tools = yaml.safe_load(academic_data)['payload']
-        expected = [f'{rule},科研工具' for rule in tools]
-        start = rows.index(expected[0])
-        self.assertEqual(rows[start:start + len(expected)], expected)
+        academic_url = f'{sync.FASTLY}/{sync.REPO}@main/shadowrocket-rules/local-AcademicTools.list'
+        start = rows.index(f'RULE-SET,{academic_url},科研工具')
+        self.assertEqual(files['local-AcademicTools.list'].splitlines(), tools)
         scholar = position('category-scholar-!cn', '学术资源')
         self.assertLess(google, start)
-        self.assertLess(start + len(expected) - 1, scholar)
+        self.assertLess(start, scholar)
         self.assertIn({
             'category': 'rule-set:academic-tools',
             'policy': '科研工具',
             'source_path': 'rules/AcademicTools.yaml',
             'source_rule_count': len(tools),
             'source_sha256': hashlib.sha256(academic_data).hexdigest(),
+            'urls': [academic_url],
         }, report['rule_replacements'])
         self.assertLess(position('category-dev@cn', 'DIRECT'), position('category-dev', '软件开发'))
         self.assertLess(position('github-copilot', '软件开发'), position('github', '软件开发'))
         self.assertLess(position('category-games@cn', 'DIRECT'), position('category-games-!cn', '游戏平台'))
         self.assertLess(position('category-ai-!cn', '人工智能'), position('microsoft', 'Microsoft'))
-        self.assertEqual(text.count('RULE-SET,https://anti-ad.net/surge.txt,REJECT'), 1)
+        self.assertEqual(text.count(f'RULE-SET,{sync.ANTI_AD_SHADOWROCKET_URL},REJECT'), 1)
+        self.assertIn(f'RULE-SET,{sources["GEOSITE", "cn"][0]},DIRECT', rows)
+        self.assertTrue(all(row.startswith(f'RULE-SET,{sync.FASTLY}/')
+                            for row in rows if row.startswith('RULE-SET,')))
+        ip_rule_sets = [
+            f"RULE-SET,{sources['GEOIP', name][0]},{policy},no-resolve"
+            for name, policy in [('facebook', '通信社交'), ('twitter', '通信社交'),
+                                 ('netflix', '流媒体'), ('google', 'Google'), ('cn', 'DIRECT')]
+        ]
+        self.assertEqual(rows[-6:], [
+            *ip_rule_sets,
+            'FINAL,其他',
+        ])
+        self.assertFalse(any(row.startswith('IP-CIDR,') for row in rows))
+
+    def test_ip_ruleset_accepts_both_address_families(self):
+        verified = sync.validate_native('IP-CIDR,192.0.2.0/24\nIP-CIDR,2001:db8::/32\n',
+                                        'https://test.test/geoip.list', ip_only=True)
+        self.assertEqual(verified['checked_rule_count'], 2)
+
+    def test_ip_ruleset_rejects_non_cidr_rules(self):
+        for source in ('', 'DOMAIN,example.org', 'IP-CIDR,192.0.2.0/99', 'IP-CIDR,192.0.2.1'):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'rule'):
+                sync.validate_native(source, 'https://test.test/geoip.list', ip_only=True)
 
     def test_local_provider_rejects_invalid_payloads(self):
         provider = {'type': 'http', 'behavior': 'classical', 'format': 'yaml',
@@ -85,6 +114,22 @@ class ConversionTests(unittest.TestCase):
                 path.write_text(payload, encoding='utf-8')
                 with self.subTest(payload=payload), self.assertRaisesRegex(ValueError, 'rules/Test.yaml:'):
                     sync.render_rules(config, {}, {'DIRECT'}, self.report(), root=root)
+
+    def test_local_classical_text_provider_links_existing_file(self):
+        path = 'rules/Personal.list'
+        provider = {'type': 'http', 'behavior': 'classical', 'format': 'text',
+                    'url': f'{sync.CDN}/{sync.REPO}@main/{path}'}
+        config = {'rules': ['RULE-SET,personal,DIRECT', 'MATCH,DIRECT'],
+                  'rule-providers': {'personal': provider}}
+        with TemporaryDirectory() as workdir:
+            root = Path(workdir)
+            (root / 'rules').mkdir()
+            (root / path).write_text('DOMAIN,example.org\n', encoding='utf-8')
+            rows, checked, files = sync.render_rules(config, {}, {'DIRECT'}, self.report(), root=root)
+        url = f'{sync.FASTLY}/{sync.REPO}@main/{path}'
+        self.assertEqual(rows, [f'RULE-SET,{url},DIRECT', 'FINAL,DIRECT'])
+        self.assertEqual(checked[url]['checked_rule_count'], 1)
+        self.assertEqual(files, {})
 
     def test_unknown_or_nonlocal_provider_fails(self):
         config = {'rules': ['RULE-SET,test,DIRECT', 'MATCH,DIRECT']}
@@ -103,41 +148,54 @@ class ConversionTests(unittest.TestCase):
         config = {'rules': ['DOMAIN,first.test,DIRECT', 'GEOSITE,test,AI', 'MATCH,DIRECT']}
         mapping = {'test': {'urls': ['https://test.test/a.list', 'https://test.test/b.list'],
                             'rules': ['DOMAIN-SUFFIX,supplement.test']}}
-        rows = sync.render_rules(config, mapping, {'DIRECT', 'AI'}, self.report())
+        with patch.object(sync, 'fetch', side_effect=HTTPError('https://test.test/', 404, 'Not Found', {}, None)):
+            sources = sync.load_geo_sources(config)
+        rows, _, _ = sync.render_rules(config, mapping, {'DIRECT', 'AI'}, self.report(), geo_sources=sources)
         self.assertEqual(rows, ['DOMAIN,first.test,DIRECT', 'RULE-SET,https://test.test/a.list,AI',
             'RULE-SET,https://test.test/b.list,AI', 'DOMAIN-SUFFIX,supplement.test,AI', 'FINAL,DIRECT'])
 
-    def test_new_category_uses_same_name_at_validated_revision(self):
+    def test_official_same_name_takes_precedence_over_mapping(self):
         config = {'rules': ['GEOSITE,new@cn,DIRECT', 'MATCH,DIRECT']}
-        revision = 'a' * 40
-        url = f'{sync.RAW}/{sync.METACUBEX_REPO}/{revision}/geo/geosite/classical/new@cn.list'
-        with patch.object(sync, 'fetch', side_effect={
-            sync.METACUBEX_META_HEAD: json.dumps({'sha': revision}),
-            url: 'DOMAIN,example.org\n',
-        }.__getitem__):
-            sources = sync.load_geosite_sources(config, {})
+        mapping = {'new@cn': {'urls': ['https://test.test/fallback.list']}}
+        url = f'{sync.FASTLY}/{sync.METACUBEX_REPO}@meta/geo/geosite/classical/new@cn.list'
+        with patch.object(sync, 'fetch', side_effect={url: 'DOMAIN,example.org\n'}.__getitem__):
+            sources = sync.load_geo_sources(config)
         report = self.report()
-        rows = sync.render_rules(config, {}, {'DIRECT'}, report, geosite_sources=sources)
+        rows, _, files = sync.render_rules(config, mapping, {'DIRECT'}, report, geo_sources=sources)
         self.assertEqual(rows, [f'RULE-SET,{url},DIRECT', 'FINAL,DIRECT'])
+        self.assertEqual(files, {})
         self.assertEqual(report['rule_replacements'][0]['source_rule_count'], 1)
 
-    def test_mixed_geosite_keeps_rules_expands_finite_regex_and_reports_other_regex(self):
-        config = {'rules': ['GEOSITE,new,DIRECT', 'MATCH,REJECT']}
-        omitted = r'DOMAIN-REGEX,^cdn\d+\.example\.org$'
-        expanded = r'DOMAIN-REGEX,^api[1-2]?\.example\.org$'
-        body = '\n'.join(['DOMAIN-SUFFIX,a.example.org', expanded, omitted, 'DOMAIN,other.example.org'])
+    def test_mixed_geosite_uses_second_cdn_when_fastly_is_blocked(self):
+        config = {'rules': ['GEOSITE,new@cn,DIRECT', 'MATCH,REJECT']}
+        url = f'{sync.CDN}/{sync.METACUBEX_REPO}@meta/geo/geosite/classical/new@cn.list'
+        with patch.object(sync, 'fetch', side_effect=[
+            HTTPError(url, 403, 'Package size exceeded', {}, None),
+            'DOMAIN-SUFFIX,a.example.org\nDOMAIN-REGEX,^cdn\\.example\\.org$\n',
+        ]):
+            sources = sync.load_geo_sources(config)
         report = self.report()
-        rows = sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, report,
-                                 geosite_sources={'new': ('https://test.test/new.list', body)})
-        self.assertEqual(rows, [
-            'DOMAIN-SUFFIX,a.example.org,DIRECT', 'DOMAIN,api.example.org,DIRECT',
-            'DOMAIN,api1.example.org,DIRECT', 'DOMAIN,api2.example.org,DIRECT',
-            'DOMAIN,other.example.org,DIRECT', 'FINAL,REJECT',
-        ])
-        source = report['rule_replacements'][0]
-        self.assertEqual(source['omitted_domain_regex'], [omitted])
-        self.assertEqual(source['expanded_domain_regex'], [{'rule': expanded, 'generated_domain_count': 3}])
-        self.assertEqual(sync.expand_domain_regex(r'^api\d\d\d\.example\.org$'), [])
+        rows, _, files = sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, report, geo_sources=sources)
+        self.assertEqual(rows, [f'RULE-SET,{url},DIRECT', 'FINAL,REJECT'])
+        self.assertEqual(files, {})
+        self.assertEqual(report['rule_replacements'][0]['source_url'], url)
+        self.assertEqual(report['rule_replacements'][0]['domain_regex_count'], 1)
+
+    def test_origin_rules_are_mirrored_when_both_cdns_are_blocked(self):
+        config = {'rules': ['GEOIP,CN,DIRECT,no-resolve', 'MATCH,REJECT']}
+        body = 'IP-CIDR,192.0.2.0/24\nIP-CIDR,2001:db8::/32\n'
+        error = HTTPError('https://test.test/', 403, 'Package size exceeded', {}, None)
+        with patch.object(sync, 'fetch', side_effect=[error, error, body]) as fetch:
+            sources = sync.load_geo_sources(config)
+        origin = f'{sync.RAW}/{sync.METACUBEX_REPO}/meta/geo/geoip/classical/cn.list'
+        self.assertEqual(fetch.call_args.args, (origin,))
+        report = self.report()
+        rows, checked, files = sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, report, geo_sources=sources)
+        url = f'{sync.FASTLY}/{sync.REPO}@main/shadowrocket-rules/geoip-cn.list'
+        self.assertEqual(rows, [f'RULE-SET,{url},DIRECT,no-resolve', 'FINAL,REJECT'])
+        self.assertEqual(files, {'geoip-cn.list': body})
+        self.assertEqual(checked[url]['checked_rule_count'], 2)
+        self.assertEqual(report['rule_replacements'][0]['source_url'], origin)
 
     def test_missing_or_unusable_geosite_leaves_generated_files_intact(self):
         with TemporaryDirectory() as workdir:
@@ -148,11 +206,11 @@ class ConversionTests(unittest.TestCase):
             targets = [root / name for name in ('Merge.json', 'Shadowrocket.conf', 'conversion-report.json')]
             for path in targets:
                 path.write_text('previous version')
-            for upstream in (HTTPError('https://test.test/new.list', 404, 'Not Found', {}, None),
-                             r'DOMAIN-REGEX,^api\d+\.example\.org$'):
-                with self.subTest(upstream=upstream), patch.object(sync, 'ROOT', root), patch.object(
-                    sync, 'fetch', side_effect=[json.dumps({'sha': 'a' * 40}), upstream],
-                ), self.assertRaisesRegex(ValueError, 'GEOSITE new'):
+            for responses in ([HTTPError('https://test.test/new.list', 404, 'Not Found', {}, None)] * 3,
+                              [r'DOMAIN-REGEX,^api\d+\.example\.org$']):
+                with self.subTest(responses=responses), patch.object(sync, 'ROOT', root), patch.object(
+                    sync, 'fetch', side_effect=responses,
+                ), self.assertRaisesRegex(ValueError, '(GEOSITE |mapping for: )new'):
                     sync.build()
                 self.assertTrue(all(path.read_text() == 'previous version' for path in targets))
 

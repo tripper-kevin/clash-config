@@ -12,11 +12,11 @@ class AntiAdProviderTests(unittest.TestCase):
             'rules': ['DOMAIN,first.test,DIRECT', 'RULE-SET,anti-ad,REJECT', 'MATCH,DIRECT'],
         }
         report = {'rule_replacements': [], 'skipped_rules': []}
-        rules = sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, report, root=root)
+        rules, _, _ = sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, report, root=root)
         return rules, report['rule_replacements']
 
     def test_local_mrs_matches_upstream_yaml_without_reading_binary(self):
-        url = 'https://anti-ad.net/surge.txt'
+        url = f'{sync.FASTLY}/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt'
         with TemporaryDirectory() as temp:
             root = Path(temp)
             expected, _ = self.render({'type': 'http', 'behavior': 'domain', 'format': 'yaml',
@@ -38,7 +38,7 @@ class AntiAdProviderTests(unittest.TestCase):
             with self.subTest(url=url):
                 rules, replacements = self.render({'type': 'http', 'behavior': 'domain',
                                                     'format': 'mrs', 'url': url}, sync.ROOT)
-                self.assertEqual(rules[1], 'RULE-SET,https://anti-ad.net/surge.txt,REJECT')
+                self.assertEqual(rules[1], f'RULE-SET,{sync.ANTI_AD_SHADOWROCKET_URL},REJECT')
                 self.assertEqual(replacements[0]['source_url'], url)
                 self.assertNotIn('source_path', replacements[0])
 

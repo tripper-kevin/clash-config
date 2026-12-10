@@ -404,6 +404,10 @@
     "GEOSITE,apple,Apple",
     "GEOSITE,cn,DIRECT",
     "GEOIP,telegram,通信社交,no-resolve",
+    "GEOIP,facebook,通信社交,no-resolve",
+    "GEOIP,twitter,通信社交,no-resolve",
+    "GEOIP,netflix,流媒体,no-resolve",
+    "GEOIP,google,Google,no-resolve",
     "GEOIP,CN,DIRECT,no-resolve",
     "MATCH,其他"
   ],

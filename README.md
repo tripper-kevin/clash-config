@@ -26,11 +26,11 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 > 本地文件由 Clash Verge Rev 以 CRLF 保存，仓库内统一为 LF。
 
-## 自动同步（第三版：按用途直接替换）
+## 自动同步
 
-唯一日常配置源是 `Merge.yaml`。提交到 `main` 后，GitHub Actions 自动生成并提交 `Merge.json`、`Shadowrocket.conf` 和 `conversion-report.json`。原来的 Clash YAML 不修改，JSON 是其完整解析结果。
+唯一日常配置源是 `Merge.yaml`。提交到 `main` 后，GitHub Actions 自动生成并提交 `Merge.json`、`Shadowrocket.conf`、`conversion-report.json` 和小火箭引用的文本规则集。JSON 是原 Clash YAML 的完整解析结果。
 
-小火箭版直接使用维护者发布的兼容规则集，以用途相近为准。AI、开发、社交、通信和学术采用多个规则集组合；个别没有独立现成集合的服务在映射文件里补充主要域名。**不再下载 MetaCubeX 数据库、不再转换 GeoSite 文本规则，也没有丢弃域名正则的流程。**
+GeoSite 和 GeoIP 优先使用 MetaCubeX 官方同名 classical 列表，包括 `cn`。下载地址优先用 `fastly.jsdelivr.net`，其次用 `cdn.jsdelivr.net`。两处均无法提供的官方文件会原样镜像到本仓库。官方确实没有同名列表时，脚本查找本地映射，两处均缺失时会报错。官方列表里的 `DOMAIN-REGEX` 条目会记入转换报告，小火箭对这些条目的支持尚未实测。
 
 ### 使用与更新
 
@@ -40,16 +40,12 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 `https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/Shadowrocket.conf`
 
-GitHub 更新配置后，手机需更新远程配置。现成规则集使用维护者的实时链接；手机更新规则集后即可获取新版内容。生成时检查链接可下载、规则非空、规则类型可识别，并在报告中记录校验条数与摘要。
+GitHub 更新配置后，手机需更新远程配置。生成时检查规则来源、内容和格式，并在报告中记录条数与摘要。本仓库生成的文本列表随配置一同发布。
 
 ### 分流安排
 
 - 保留原配置的业务分组与规则顺序；国内游戏资源仍先直连，随后匹配游戏平台。
-- AI 使用 OpenAI、Anthropic、Claude、Gemini 与主要 AI 域名组合。
-- 开发使用 Developer、GitHub、GitLab、Docker、Npmjs、Python、Jetbrains、Stackexchange、SourceForge、Atlassian。
-- 国内学术用 CNKI、Wanfang、CAS、ShiJiChaoXing；国际学术用 GlobalScholar。
-- 海外社交与通信使用对应平台规则组合。
-- 中国域名用 ChinaMaxNoIP，随后保留 GEOIP,CN,DIRECT，最终出口仍按“其他”组。
+- IP 分流位于域名规则之后。Facebook、X 和 Telegram 走“通信社交”，Netflix 走“流媒体”，Google 走“Google”。业务 IP 规则之后还有中国 IP 直连及“其他”兜底。
 - 同一规则和同一出口的重复项自动合并。
 
 ### 维护入口
@@ -58,9 +54,12 @@ GitHub 更新配置后，手机需更新远程配置。现成规则集使用维�
 
 - `urls`：直接引用的远程 RULE-SET，可写多个。
 - `rules`：补充的域名规则，不附出口；生成时沿用 YAML 对应策略。
+- `ip_only`：表示 `urls` 指向纯 IP 网段列表。生成时校验 IPv4 和 IPv6 网段，并把 YAML 中的 `no-resolve` 参数保留在小火箭的 `RULE-SET` 引用上。
 - `note`：用途说明。
 
-普通类别键对应 GEOSITE 名称，`geoip:private` 和 `geoip:telegram` 对应非国家 IP 分类。以后新增未映射的分类，构建会提示补充映射，不会静默丢掉。`scripts/**` 与测试、工作流变更同样触发生成。
+普通类别键对应 GEOSITE 名称，带 `geoip:` 前缀的键对应 GEOIP 名称，国家代码用小写。映射只在官方没有同名列表时生效。
+
+anti-AD 使用项目官方提供的小火箭兼容文本列表。对于本仓库 `rules/` 下的自建 `classical` provider，`format: text` 的 `.list` 或 `.txt` 文件可直接引用。YAML 则自动转换到 `shadowrocket-rules/`，主配置引用生成文件的 Fastly 链接。
 
 ### 平台处理
 
@@ -78,58 +77,9 @@ python -m unittest discover -s tests -v
 python scripts/sync_configs.py
 ```
 
-旧版 `shadowrocket-rules/*.list` 已停用，可以删除；工作流下次成功生成也会清理。目录里的 README 仅用于记录迁移。
 
 ### 规则来源
 
 - [blackmatrix7/ios_rule_script 的 Shadowrocket 分类](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket)
-- [anti-ad 的 Surge 文本规则](https://anti-ad.net/surge.txt)
-- 部分服务主要域名最初参照原配置所用的公开域名清单整理为静态补充；不会在构建时下载 GeoSite。
-
-### 当前映射明细
-
-| YAML 类别 | 小火箭规则或补充 |
-| --- | --- |
-| `private` | Lan |
-| `steam` | Steam |
-| `openai` | OpenAI |
-| `anthropic` | Anthropic |
-| `wikimedia` | Wikimedia |
-| `netflix` | Netflix |
-| `disney` | Disney |
-| `hbo` | HBO |
-| `primevideo` | PrimeVideo |
-| `youtube` | YouTube |
-| `tiktok` | TikTok |
-| `bahamut` | Bahamut |
-| `spotify` | Spotify |
-| `google` | Google |
-| `github` | GitHub |
-| `onedrive` | OneDrive |
-| `microsoft` | Microsoft |
-| `apple` | Apple |
-| `atlassian` | Atlassian |
-| `sourceforge` | SourceForge |
-| `reddit` | Reddit |
-| `pinterest` | Pinterest |
-| `snap` | Snap |
-| `twitch` | Twitch |
-| `cn` | ChinaMaxNoIP |
-| `category-scholar-!cn` | GlobalScholar |
-| `category-ads` | surge.txt |
-| `category-games@cn` | SteamCN |
-| `category-games-!cn` | Game |
-| `category-ai-!cn` | OpenAI、Anthropic、Claude、Gemini、8 条域名补充 |
-| `category-dev` | Developer、GitHub、GitLab、Docker、Npmjs、Python、Jetbrains、Stackexchange、SourceForge、Atlassian |
-| `category-scholar-cn` | CNKI、Wanfang、CAS、ShiJiChaoXing |
-| `category-social-media-!cn` | Twitter、Facebook、Instagram、Reddit、Pinterest、Snap、Threads |
-| `category-communication` | Telegram、Whatsapp、Line、Discord、Slack、Teams、2 条域名补充 |
-| `perplexity` | 5 条域名补充 |
-| `cursor` | 5 条域名补充 |
-| `huggingface` | 3 条域名补充 |
-| `sci-hub` | 6 条域名补充 |
-| `z-library` | 22 条域名补充 |
-| `disney@cn` | 1 条域名补充 |
-| `primevideo@cn` | 2 条域名补充 |
-| `geoip:private` | Lan |
-| `geoip:telegram` | Telegram |
+- [MetaCubeX 的 GeoSite 和 GeoIP 列表](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo)
+- [anti-AD 的 Surge 文本规则](https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt)

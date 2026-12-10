@@ -279,6 +279,10 @@ rules:
 
   # 11 IP规则
   - GEOIP,telegram,通信社交,no-resolve
+  - GEOIP,facebook,通信社交,no-resolve
+  - GEOIP,twitter,通信社交,no-resolve
+  - GEOIP,netflix,流媒体,no-resolve
+  - GEOIP,google,Google,no-resolve
   - GEOIP,CN,DIRECT,no-resolve
 
   # 12 最终兜底
