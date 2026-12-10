@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e4ca4dcb2b1898ab45d0e5167fd301754ec8e216d875662da8a9f02b1f93f76a",
+  "source_sha256": "5666a2fee1fc223fe4710946bf5d97f7bde8e06c7f3ecd2ccb9155cca10a81e9",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -162,7 +162,7 @@
       "policy": "科研工具",
       "source_path": "rules/AcademicTools.yaml",
       "source_rule_count": 22,
-      "source_sha256": "d6c11ecc8ec355c7b87c568cd113eceff28265317739b09c942eb06fab156509",
+      "source_sha256": "3a2d6c653905349fb0c754e619d35767b24269492c62b072ea6bc664adcd2b41",
       "urls": [
         "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/local-AcademicTools.list"
       ]
@@ -500,7 +500,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
       ],
       "source_rule_count": 1673,
-      "source_sha256": "18e184e16ca650db85455eb2e97a234af28f09d6c6029db8b5cca9d8aa6be6ad",
+      "source_sha256": "b8a15cd9034d19f1d12d02824531a7cf5fe64bf1acd7e4e7a59dc32ed7179860",
       "rendered_as": "remote"
     },
     {
@@ -620,7 +620,7 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
       "checked_rule_count": 1673,
-      "checked_sha256": "18e184e16ca650db85455eb2e97a234af28f09d6c6029db8b5cca9d8aa6be6ad"
+      "checked_sha256": "b8a15cd9034d19f1d12d02824531a7cf5fe64bf1acd7e4e7a59dc32ed7179860"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/atlassian.list",
