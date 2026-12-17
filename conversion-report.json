@@ -820,7 +820,49 @@
     "IP-only GEOIP mappings reference remote lists with the original no-resolve option on RULE-SET.",
     "Local classical text providers are linked directly; local classical YAML providers are published as separate text lists.",
     "DNS uses an independent baseline; Mihomo DNS policies are not exported.",
+    "Host sinkholes are converted to first-match reject rules; literal single-IP mappings use [Host]. Unsupported mappings are listed in skipped_hosts.",
     "Import node subscriptions separately. Client-specific group differences are listed below.",
     "Remote rule URLs update independently; on-device loading and routing have not been tested."
+  ],
+  "host_conversions": [
+    {
+      "host": "+.mcdn.bilivideo.com",
+      "value": [
+        "0.0.0.0"
+      ],
+      "type": "reject_rule",
+      "output": "DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT"
+    },
+    {
+      "host": "+.mcdn.bilivideo.cn",
+      "value": [
+        "0.0.0.0"
+      ],
+      "type": "reject_rule",
+      "output": "DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT"
+    },
+    {
+      "host": "+.edge.mountaintoys.cn",
+      "value": [
+        "0.0.0.0"
+      ],
+      "type": "reject_rule",
+      "output": "DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT"
+    },
+    {
+      "host": "+.h2.smtcdns.net",
+      "value": [
+        "0.0.0.0"
+      ],
+      "type": "reject_rule",
+      "output": "DOMAIN-SUFFIX,h2.smtcdns.net,REJECT"
+    }
+  ],
+  "skipped_hosts": [
+    {
+      "host": "services.googleapis.cn",
+      "value": "services.googleapis.com",
+      "reason": "Domain aliases (CNAME) are not exported until equivalent Shadowrocket syntax is verified; no IP is pinned."
+    }
   ]
 }
