@@ -127,7 +127,7 @@ proxy-groups:
   - name: Google
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg
     type: select
-    default-selected: 🇸🇬 新加坡
+    default-selected: 🇯🇵 日本
     proxies: *business-proxies
   - name: Apple
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Apple.svg
