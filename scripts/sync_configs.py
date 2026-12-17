@@ -1,7 +1,7 @@
 """Build JSON and an iPhone Shadowrocket adaptation; never export subscription secrets."""
 import concurrent.futures
 import hashlib
-from ipaddress import ip_network
+from ipaddress import ip_address, ip_network
 import json
 import os
 from pathlib import Path
@@ -326,6 +326,90 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geo_sources=No
     return output, checked, files
 
 
+def host_domain(name):
+    """Accept literal DNS labels, never interpolate arbitrary config syntax."""
+    return (isinstance(name, str) and len(name) <= 253
+            and all(re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?', label)
+                    for label in name.split('.')))
+
+
+def render_hosts(config, report):
+    """Convert verified Host forms and report every unsupported source entry."""
+    hosts = config.get('hosts', {})
+    if not isinstance(hosts, dict):
+        raise ValueError('hosts must be a mapping')
+    converted, skipped = [], []
+    report['host_conversions'] = converted
+    report['skipped_hosts'] = skipped
+    host_lines, reject_rules = [], []
+    enabled = config.get('dns', {}).get('use-hosts', True)
+    seen = set()
+    for name, value in hosts.items():
+        if not isinstance(name, str):
+            raise ValueError(f'Invalid hosts key: {name!r}')
+        prefix = name[:2] if name.startswith(('+.', '*.')) else ''
+        domain = name.removeprefix(prefix).lower()
+        if not host_domain(domain):
+            raise ValueError(f'Invalid hosts domain: {name!r}')
+        key = prefix + domain
+        if key in seen:
+            raise ValueError(f'Duplicate hosts domain: {name!r}')
+        seen.add(key)
+        values = value if isinstance(value, list) else [value]
+        if not values or any(not isinstance(v, str) or not v for v in values):
+            raise ValueError(f'Invalid hosts value for {name!r}: {value!r}')
+        addresses = []
+        for item in values:
+            try:
+                address = ip_address(item)
+                if getattr(address, 'scope_id', None) is not None:
+                    raise ValueError('Scoped IPv6 addresses are not supported')
+                addresses.append(address)
+            except ValueError:
+                if not host_domain(item):
+                    raise ValueError(f'Invalid hosts target for {name!r}: {item!r}')
+                addresses.append(None)
+        item = {'host': name, 'value': value}
+        if enabled is False:
+            reason = 'Mihomo dns.use-hosts is disabled.'
+        elif prefix == '*.':
+            reason = 'Mihomo wildcard matching is not assumed equivalent to Shadowrocket matching.'
+        elif all(addr is not None and addr.is_unspecified for addr in addresses):
+            # Explicit deny, rather than relying on DNS sinkholes or wildcard Host behavior.
+            kind = 'DOMAIN-SUFFIX' if prefix == '+.' else 'DOMAIN'
+            rule = f'{kind},{domain},REJECT'
+            reject_rules.append(rule)
+            converted.append({**item, 'type': 'reject_rule', 'output': rule})
+            continue
+        elif any(addr is None for addr in addresses):
+            reason = 'Domain aliases (CNAME) are not exported until equivalent Shadowrocket syntax is verified; no IP is pinned.'
+        elif prefix:
+            reason = 'Non-block wildcard/suffix Host mappings are not exported without verified matching semantics.'
+        elif len(addresses) != 1:
+            reason = 'Multiple-address Host syntax and selection semantics are not verified.'
+        else:
+            line = f'{domain} = {addresses[0]}'
+            host_lines.append(line)
+            converted.append({**item, 'type': 'host', 'output': line})
+            continue
+        skipped.append({**item, 'reason': reason})
+
+    # A suffix rejection must not accidentally override a more specific Host exception.
+    # Validate overlaps before publishing rather than silently blocking the exception.
+    blocking_hosts = {item['host'] for item in converted if item['type'] == 'reject_rule'}
+    for name in blocking_hosts:
+        if not name.startswith('+.'):
+            continue
+        suffix = name[2:].lower()
+        for other in hosts:
+            if other in blocking_hosts:
+                continue
+            domain = other.removeprefix('+.').removeprefix('*.').lower()
+            if domain == suffix or domain.endswith('.' + suffix):
+                raise ValueError(f'Overlapping hosts mappings: {name!r} and {other!r}; review before exporting rejection')
+    return host_lines, reject_rules
+
+
 def build():
     source = (ROOT / 'Merge.yaml').read_bytes()
     config = yaml.safe_load(source.decode('utf-8-sig'))
@@ -341,6 +425,7 @@ def build():
                   'IP-only GEOIP mappings reference remote lists with the original no-resolve option on RULE-SET.',
                   'Local classical text providers are linked directly; local classical YAML providers are published as separate text lists.',
                   'DNS uses an independent baseline; Mihomo DNS policies are not exported.',
+                  'Host sinkholes are converted to first-match reject rules; literal single-IP mappings use [Host]. Unsupported mappings are listed in skipped_hosts.',
                   'Import node subscriptions separately. Client-specific group differences are listed below.',
                   'Remote rule URLs update independently; on-device loading and routing have not been tested.',
               ]}
@@ -353,8 +438,10 @@ def build():
         for policy in group.get('proxies', []):
             if policy not in policies:
                 raise ValueError(f'Explicit node {policy!r} needs a subscription mapping')
+    host_lines, host_rules = render_hosts(config, report)
     geo_sources = load_geo_sources(config)
     rules, checked, rule_files = render_rules(config, mapping, policies, report, root=ROOT, geo_sources=geo_sources)
+    rules = list(dict.fromkeys([*host_rules, *rules]))
     urls = sorted({r.split(',')[1] for r in rules if r.startswith('RULE-SET,')})
     ip_urls = {url for item in mapping.values() if item.get('ip_only') for url in item['urls']}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -368,9 +455,14 @@ def build():
     output = ['# Generated from Merge.yaml using official MetaCubeX rule sets and local mappings.',
               '[General]', 'bypass-system = true',
               'dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query',
-              f'update-url = {base}/Shadowrocket.conf', '', '[Proxy Group]']
+              f'update-url = {base}/Shadowrocket.conf']
+    if host_lines:
+        output.append('use-local-host-item-for-proxy = true')
+    output += ['', '[Proxy Group]']
     output += [group_line(g, report['group_differences']) for g in groups]
     output += ['', '[Rule]', *rules]
+    if host_lines:
+        output += ['', '[Host]', *host_lines]
     with tempfile.TemporaryDirectory(prefix='.sync-', dir=ROOT) as temp:
         stage = Path(temp)
         (stage / 'Merge.json').write_text(json.dumps(config, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8', newline='\n')
@@ -384,7 +476,7 @@ def build():
             (stage / name).replace(rule_dir / name)
         for name in ('Merge.json', 'Shadowrocket.conf', 'conversion-report.json'):
             (stage / name).replace(ROOT / name)
-    print(f'Generated {len(groups)} groups, {len(report["rule_replacements"])} mappings, {len(urls)} remote sources; skipped {len(report["skipped_rules"])} platform-specific rules.')
+    print(f'Generated {len(groups)} groups, {len(report["rule_replacements"])} mappings, {len(urls)} remote sources; skipped {len(report["skipped_rules"])} platform-specific rules; converted {len(report["host_conversions"])} hosts, skipped {len(report["skipped_hosts"])} hosts.')
 
 
 if __name__ == '__main__':

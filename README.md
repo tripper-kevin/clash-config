@@ -63,7 +63,11 @@ anti-AD 使用项目官方提供的小火箭兼容文本列表。对于本仓库
 
 ### 平台处理
 
-Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台省略的规则类型。DNS 使用阿里/腾讯 DoH 基础配置，校园网内部解析可按需在小火箭另行适配。Clash 的 fake-ip、DNS 策略以及部分检测参数不移植；详细项在报告中。策略组保留 select/url-test/fallback 与名称筛选，超时从毫秒转为秒。节点需在小火箭单独导入。
+Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台省略的规则类型。DNS 使用阿里/腾讯 DoH 基础配置，校园网内部解析可按需在小火箭另行适配。Clash 的 fake-ip、DNS 策略以及部分检测参数不移植；详细项在报告中。
+
+`hosts` 转换：将指向 `0.0.0.0`/`::` 的完整域名和 `+.` 后缀域名转换成 `[Rule]` 开头的 `DOMAIN`/`DOMAIN-SUFFIX,...,REJECT`，优先于原分流规则；单个固定 IPv4/IPv6 地址转换成 `[Host]`，并开启 `use-local-host-item-for-proxy`。域名别名（如 Google Play 的 `services.googleapis.cn`）、多地址及无法确认语义的通配符映射不会猜测或固定解析 IP，而是逐项写入 `conversion-report.json` 的 `skipped_hosts`；成功项记录在 `host_conversions`。原 YAML/JSON 保留全部 hosts。若后缀拒绝与更具体的非拒绝 hosts 重叠，脚本报错以免误封。
+
+策略组保留 select/url-test/fallback 与名称筛选，超时从毫秒转为秒。节点需在小火箭单独导入。
 
 脚本做了自动校验和转换测试，未做小火箭真机测试。固定节点需要在手动分组选择具体节点，并留意客户端“测试并选择最快服务器”选项。
 

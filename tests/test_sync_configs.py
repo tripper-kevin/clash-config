@@ -18,6 +18,85 @@ class ConversionTests(unittest.TestCase):
     def report(self):
         return {'rule_replacements': [], 'skipped_rules': []}
 
+    def test_pcdn_hosts_convert_and_report_alias(self):
+        config = {'hosts': {
+            'services.googleapis.cn': 'services.googleapis.com',
+            '+.mcdn.bilivideo.com': ['0.0.0.0'],
+            '+.mcdn.bilivideo.cn': ['0.0.0.0'],
+            '+.edge.mountaintoys.cn': ['0.0.0.0'],
+            '+.h2.smtcdns.net': ['0.0.0.0'],
+        }}
+        report = {}
+        lines, rules = sync.render_hosts(config, report)
+        expected = [
+            'DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT',
+            'DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT',
+            'DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT',
+            'DOMAIN-SUFFIX,h2.smtcdns.net,REJECT',
+        ]
+        self.assertEqual(lines, [])
+        self.assertEqual(rules, expected)
+        self.assertEqual([item['output'] for item in report['host_conversions']], expected)
+        self.assertEqual(len(report['skipped_hosts']), 1)
+        self.assertEqual(report['skipped_hosts'][0]['host'], 'services.googleapis.cn')
+        self.assertEqual(report['skipped_hosts'][0]['value'], 'services.googleapis.com')
+        self.assertIn('CNAME', report['skipped_hosts'][0]['reason'])
+
+    def test_host_rendering_for_single_addresses_and_explicit_skips(self):
+        config = {'hosts': {
+            'v4.example.org': '192.0.2.5',
+            'v6.example.org': ['2001:db8::2'],
+            'blocked.example.org': ['0.0.0.0', '::'],
+            '+.blocked.test': '::',
+            '*.unverified.test': '0.0.0.0',
+            '+.mapped.test': '192.0.2.5',
+            'multi.example.org': ['192.0.2.5', '192.0.2.6'],
+            'alias.example.org': ['target.example.org'],
+        }}
+        report = {}
+        lines, rules = sync.render_hosts(config, report)
+        self.assertEqual(lines, ['v4.example.org = 192.0.2.5', 'v6.example.org = 2001:db8::2'])
+        self.assertEqual(rules, ['DOMAIN,blocked.example.org,REJECT', 'DOMAIN-SUFFIX,blocked.test,REJECT'])
+        self.assertEqual({item['host'] for item in report['skipped_hosts']},
+                         {'*.unverified.test', '+.mapped.test', 'multi.example.org', 'alias.example.org'})
+        self.assertEqual(len(report['host_conversions']) + len(report['skipped_hosts']), len(config['hosts']))
+
+    def test_host_invalid_or_overlapping_mappings_fail(self):
+        for hosts in ([], {'bad,domain': '0.0.0.0'}, {'good.test': []},
+                      {'good.test': ['127.0.0.1\n[Rule]']},
+                      {'+.example.org': '0.0.0.0', 'allowed.example.org': '192.0.2.5'},
+                      {'EXAMPLE.ORG': '0.0.0.0', 'example.org': '192.0.2.1'}):
+            with self.subTest(hosts=hosts), self.assertRaises(ValueError):
+                sync.render_hosts({'hosts': hosts}, {})
+        report = {}
+        self.assertEqual(sync.render_hosts({'dns': {'use-hosts': False},
+                                           'hosts': {'blocked.test': '0.0.0.0'}}, report), ([], []))
+        self.assertEqual(len(report['skipped_hosts']), 1)
+        self.assertEqual(sync.render_hosts({}, {}), ([], []))
+
+    def test_build_exports_hosts_and_prioritizes_blocking_rules(self):
+        config = {'proxy-groups': [], 'dns': {'use-hosts': True}, 'hosts': {
+            '+.blocked.test': ['0.0.0.0'],
+            'fixed.test': '192.0.2.5',
+            'alias.test': 'target.test',
+        }, 'rules': ['DOMAIN-SUFFIX,blocked.test,DIRECT', 'MATCH,DIRECT']}
+        with TemporaryDirectory() as workdir:
+            root = Path(workdir)
+            (root / 'scripts').mkdir()
+            (root / 'scripts/shadowrocket-rule-map.json').write_text('{}')
+            (root / 'Merge.yaml').write_text(yaml.safe_dump(config))
+            with patch.object(sync, 'ROOT', root):
+                sync.build()
+            output = (root / 'Shadowrocket.conf').read_text()
+            self.assertIn('use-local-host-item-for-proxy = true', output)
+            self.assertIn('[Rule]\nDOMAIN-SUFFIX,blocked.test,REJECT\nDOMAIN-SUFFIX,blocked.test,DIRECT\nFINAL,DIRECT', output)
+            self.assertIn('[Host]\nfixed.test = 192.0.2.5', output)
+            self.assertNotIn('alias.test', output)
+            self.assertEqual(json.loads((root / 'Merge.json').read_text())['hosts'], config['hosts'])
+            report = json.loads((root / 'conversion-report.json').read_text())
+            self.assertEqual(len(report['host_conversions']), 2)
+            self.assertEqual(len(report['skipped_hosts']), 1)
+
     def test_regex_and_timeout(self):
         group = {'name': '香港', 'type': 'url-test', 'include-all': True,
                  'filter': '(?i)(香港|HK)', 'exclude-filter': '(?i)过期|0\\.5倍',
