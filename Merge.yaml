@@ -26,6 +26,15 @@ rule-providers:
     format: yaml
     url: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/rules/AcademicTools.yaml
     interval: 86400
+hosts:
+  # 解决谷歌商店无法下载更新
+  'services.googleapis.cn': 'services.googleapis.com'
+
+  # 屏蔽 B 站 PCDN 节点，强制走官方 CDN 减少直播卡顿
+  '+.mcdn.bilivideo.com': ['0.0.0.0']
+  '+.mcdn.bilivideo.cn': ['0.0.0.0']
+  '+.edge.mountaintoys.cn': ['0.0.0.0']
+  '+.h2.smtcdns.net': ['0.0.0.0']
 #DNS规则，适配清华校园网
 dns:
   enable: true
