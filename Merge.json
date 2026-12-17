@@ -248,7 +248,7 @@
       ],
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)"
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)"
     },
     {
       "type": "url-test",
@@ -262,7 +262,7 @@
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "🇭🇰 香港",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg",
       "filter": "(?i)(香港|🇭🇰|\\bHK\\b|Hong ?Kong|HKT)"
@@ -279,7 +279,7 @@
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "🇨🇳 台湾",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg",
       "filter": "(?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\\bTW\\b|Taiwan|Taipei|Kaohsiung)"
@@ -296,7 +296,7 @@
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "🇯🇵 日本",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg",
       "filter": "(?i)(日本|🇯🇵|\\bJP\\b|Japan|Tokyo|Osaka|Saitama|Nagoya)"
@@ -313,7 +313,7 @@
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "🇸🇬 新加坡",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg",
       "filter": "(?i)(新加坡|狮城|獅城|🇸🇬|\\bSG\\b|Singapore)"
@@ -330,7 +330,7 @@
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱)",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "🇺🇸 美国",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg",
       "filter": "(?i)(美国|美國|🇺🇸|\\bUS\\b|\\bUSA\\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)"
