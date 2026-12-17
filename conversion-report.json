@@ -1,5 +1,5 @@
 {
-  "source_sha256": "5811780a54915e3e8246976fb886c64cbf189979074290ce7eac8fed20dcf3c0",
+  "source_sha256": "bc9236c0c9acc15401167c8f0842b7a1209abea3ad6d7b878911fb485d0dcad5",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -71,9 +71,9 @@
     {
       "category": "private",
       "policy": "DIRECT",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list"
       ],
       "source_rule_count": 133,
       "source_sha256": "01fbefdf20585ec8fde7747f4f9b8edcf5d76c55d39eb35b082021b57af6cff4",
@@ -517,9 +517,9 @@
     {
       "category": "geoip:telegram",
       "policy": "通信社交",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list"
       ],
       "source_rule_count": 12,
       "source_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25",
@@ -583,16 +583,6 @@
   ],
   "checked_sources": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
-      "checked_rule_count": 12,
-      "checked_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
-      "checked_rule_count": 133,
-      "checked_sha256": "01fbefdf20585ec8fde7747f4f9b8edcf5d76c55d39eb35b082021b57af6cff4"
-    },
-    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5427,
       "checked_sha256": "d2368ed22e86a144df0b6b78ed2810fad81d23092a63656942c393b1665dba34"
@@ -616,6 +606,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/private.list",
       "checked_rule_count": 28,
       "checked_sha256": "5df8373e34ee30a589c854227d65c7abd6bfac27b1ff4fdd134e57b161a70bcf"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
+      "checked_rule_count": 12,
+      "checked_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
@@ -751,6 +746,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
       "checked_rule_count": 2,
       "checked_sha256": "b59acf6954ef675b90423069976e2999ed389609e0b2d3c8a65f27fb34e745f8"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
+      "checked_rule_count": 133,
+      "checked_sha256": "01fbefdf20585ec8fde7747f4f9b8edcf5d76c55d39eb35b082021b57af6cff4"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/reddit.list",
