@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e22f5d6c9642fbf0dca8e535c84bbb0ea7ca5021002c658d0b95e564cb77767a",
+  "source_sha256": "7d9f28443b9768efc87b20523649d5413d97b46c216f6398349ee3844a7223a0",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -506,9 +506,9 @@
     {
       "category": "cn",
       "policy": "DIRECT",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list"
       ],
       "source_rule_count": 110177,
       "source_sha256": "64d115b13c843307c2fc29378972cc1be7950ce5cde85e46d7cd4c6be75abacd",
@@ -539,9 +539,9 @@
     {
       "category": "geoip:twitter",
       "policy": "通信社交",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list"
       ],
       "source_rule_count": 20,
       "source_sha256": "8fd85f819716e03359488e22cc0e0f8cec705c78670d5dc8b17ff375b6cb69d3",
@@ -583,16 +583,6 @@
   ],
   "checked_sources": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
-      "checked_rule_count": 20,
-      "checked_sha256": "8fd85f819716e03359488e22cc0e0f8cec705c78670d5dc8b17ff375b6cb69d3"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
-      "checked_rule_count": 110177,
-      "checked_sha256": "64d115b13c843307c2fc29378972cc1be7950ce5cde85e46d7cd4c6be75abacd"
-    },
-    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5427,
       "checked_sha256": "d2368ed22e86a144df0b6b78ed2810fad81d23092a63656942c393b1665dba34"
@@ -621,6 +611,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
       "checked_rule_count": 12,
       "checked_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
+      "checked_rule_count": 20,
+      "checked_sha256": "8fd85f819716e03359488e22cc0e0f8cec705c78670d5dc8b17ff375b6cb69d3"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
@@ -681,6 +676,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-social-media-!cn.list",
       "checked_rule_count": 627,
       "checked_sha256": "c5a91763647ba7811848cb40169fc0eaa687ce0e43723d56c607a3d733f6ea6a"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
+      "checked_rule_count": 110177,
+      "checked_sha256": "64d115b13c843307c2fc29378972cc1be7950ce5cde85e46d7cd4c6be75abacd"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cursor.list",
