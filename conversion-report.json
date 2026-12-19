@@ -1,5 +1,5 @@
 {
-  "source_sha256": "2dea100c2026b8b8b4299b115a7c3aa5fc04d1b1bfd99aa9079a88bb1ea2a1ff",
+  "source_sha256": "430930ea6a37ab5bdf01e1fcecdbeb464e7c3f7db9271471678812f1f2143331",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -72,6 +72,8 @@
       "category": "private",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
+      "provider": "private",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list"
       ],
@@ -105,6 +107,8 @@
       "category": "youtube",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/youtube.list",
+      "provider": "youtube",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/youtube.list"
       ],
@@ -116,6 +120,8 @@
       "category": "google",
       "policy": "Google",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/google.list",
+      "provider": "google",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/google.list"
       ],
@@ -128,6 +134,8 @@
       "category": "wikimedia",
       "policy": "科研工具",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list",
+      "provider": "wikimedia",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list"
       ],
@@ -139,6 +147,8 @@
       "category": "sci-hub",
       "policy": "科研工具",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/sci-hub.list",
+      "provider": "sci-hub",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/sci-hub.list"
       ],
@@ -150,6 +160,8 @@
       "category": "z-library",
       "policy": "科研工具",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list",
+      "provider": "z-library",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list"
       ],
@@ -171,6 +183,8 @@
       "category": "category-scholar-cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-cn.list",
+      "provider": "category-scholar-cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-cn.list"
       ],
@@ -182,6 +196,8 @@
       "category": "category-scholar-!cn",
       "policy": "学术资源",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-!cn.list",
+      "provider": "category-scholar-!cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-!cn.list"
       ],
@@ -193,6 +209,8 @@
       "category": "category-dev@cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev@cn.list",
+      "provider": "category-dev@cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev@cn.list"
       ],
@@ -204,6 +222,8 @@
       "category": "github-copilot",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github-copilot.list",
+      "provider": "github-copilot",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github-copilot.list"
       ],
@@ -215,6 +235,8 @@
       "category": "cursor",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cursor.list",
+      "provider": "cursor",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cursor.list"
       ],
@@ -226,6 +248,8 @@
       "category": "github",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github.list",
+      "provider": "github",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github.list"
       ],
@@ -237,6 +261,8 @@
       "category": "huggingface",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/huggingface.list",
+      "provider": "huggingface",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/huggingface.list"
       ],
@@ -248,6 +274,8 @@
       "category": "atlassian",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/atlassian.list",
+      "provider": "atlassian",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/atlassian.list"
       ],
@@ -259,6 +287,8 @@
       "category": "sourceforge",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/sourceforge.list",
+      "provider": "sourceforge",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/sourceforge.list"
       ],
@@ -270,6 +300,8 @@
       "category": "category-dev",
       "policy": "软件开发",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev.list",
+      "provider": "category-dev",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev.list"
       ],
@@ -282,6 +314,8 @@
       "category": "category-ai-!cn",
       "policy": "人工智能",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-ai-!cn.list",
+      "provider": "category-ai-!cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-ai-!cn.list"
       ],
@@ -294,6 +328,8 @@
       "category": "category-games@cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games@cn.list",
+      "provider": "category-games@cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games@cn.list"
       ],
@@ -306,6 +342,8 @@
       "category": "category-games-!cn",
       "policy": "游戏平台",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games-!cn.list",
+      "provider": "category-games-!cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games-!cn.list"
       ],
@@ -318,6 +356,8 @@
       "category": "netflix",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/netflix.list",
+      "provider": "netflix",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/netflix.list"
       ],
@@ -330,6 +370,8 @@
       "category": "disney@cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney@cn.list",
+      "provider": "disney@cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney@cn.list"
       ],
@@ -341,6 +383,8 @@
       "category": "disney",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list",
+      "provider": "disney",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list"
       ],
@@ -353,6 +397,8 @@
       "category": "hbo",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
+      "provider": "hbo",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list"
       ],
@@ -364,6 +410,8 @@
       "category": "primevideo@cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
+      "provider": "primevideo@cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list"
       ],
@@ -375,6 +423,8 @@
       "category": "primevideo",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo.list",
+      "provider": "primevideo",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo.list"
       ],
@@ -386,6 +436,8 @@
       "category": "tiktok",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/tiktok.list",
+      "provider": "tiktok",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/tiktok.list"
       ],
@@ -397,6 +449,8 @@
       "category": "bahamut",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/bahamut.list",
+      "provider": "bahamut",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/bahamut.list"
       ],
@@ -408,6 +462,8 @@
       "category": "spotify",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/spotify.list",
+      "provider": "spotify",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/spotify.list"
       ],
@@ -419,6 +475,8 @@
       "category": "twitch",
       "policy": "流媒体",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/twitch.list",
+      "provider": "twitch",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/twitch.list"
       ],
@@ -430,6 +488,8 @@
       "category": "reddit",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/reddit.list",
+      "provider": "reddit",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/reddit.list"
       ],
@@ -441,6 +501,8 @@
       "category": "pinterest",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/pinterest.list",
+      "provider": "pinterest",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/pinterest.list"
       ],
@@ -452,6 +514,8 @@
       "category": "snap",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/snap.list",
+      "provider": "snap",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/snap.list"
       ],
@@ -463,6 +527,8 @@
       "category": "category-social-media-!cn",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-social-media-!cn.list",
+      "provider": "category-social-media-!cn",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-social-media-!cn.list"
       ],
@@ -474,6 +540,8 @@
       "category": "category-communication",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-communication.list",
+      "provider": "category-communication",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-communication.list"
       ],
@@ -485,6 +553,8 @@
       "category": "microsoft",
       "policy": "Microsoft",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/microsoft.list",
+      "provider": "microsoft",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/microsoft.list"
       ],
@@ -496,6 +566,8 @@
       "category": "apple",
       "policy": "Apple",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
+      "provider": "apple",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
       ],
@@ -507,6 +579,8 @@
       "category": "cn",
       "policy": "DIRECT",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
+      "provider": "oc-cn-domain",
+      "source_format": "mrs",
       "urls": [
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list"
       ],
@@ -517,9 +591,9 @@
     {
       "category": "geoip:telegram",
       "policy": "通信社交",
-      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
+      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
       "urls": [
-        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list"
+        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list"
       ],
       "source_rule_count": 12,
       "source_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25",
@@ -583,6 +657,11 @@
   ],
   "checked_sources": [
     {
+      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
+      "checked_rule_count": 12,
+      "checked_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25"
+    },
+    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5427,
       "checked_sha256": "d2368ed22e86a144df0b6b78ed2810fad81d23092a63656942c393b1665dba34"
@@ -606,11 +685,6 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/private.list",
       "checked_rule_count": 28,
       "checked_sha256": "5df8373e34ee30a589c854227d65c7abd6bfac27b1ff4fdd134e57b161a70bcf"
-    },
-    {
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
-      "checked_rule_count": 12,
-      "checked_sha256": "21a5c1c7e82e63b8d8160bac1393f468d4302097c90447c892ddbc8c0472de25"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
@@ -814,7 +888,7 @@
     }
   ],
   "notes": [
-    "GEOSITE and GEOIP use the same-name official MetaCubeX classical lists first; missing categories use the explicit mappings.",
+    "MetaCubeX domain MRS, GEOSITE and GEOIP use the official classical lists by category; missing categories use the explicit mappings.",
     "Official files use Fastly first and cdn.jsdelivr.net second; files managed by neither CDN are mirrored unchanged into shadowrocket-rules.",
     "Official lists can contain DOMAIN-REGEX entries. domain_regex_count records those entries, whose support in Shadowrocket is unverified.",
     "IP-only GEOIP mappings reference remote lists with the original no-resolve option on RULE-SET.",
