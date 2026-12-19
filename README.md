@@ -4,6 +4,11 @@ Clash Verge Rev 的 Merge（全局扩展）配置文件备份。
 
 ## Merge.yaml 变更记录
 
+### 2026-12-20
+
+- 37 个 GEOSITE 分类改用 MetaCubeX 域名 MRS，保留原有策略和顺序。大陆域名集名为 `oc-cn-domain`，与 OpenClash 自动添加的名称一致。OpenClash 开启大陆绕过时选择 MetaCubeX cn.mrs，运行配置可能覆盖源文件中的 URL 和更新周期。
+- Shadowrocket 根据官方 MRS 地址中的文件名查找同类 classical 文本列表，复用下载与校验逻辑。同一分类只下载一次。MRS 与文本列表的正则和关键词覆盖可能不同，未追加补充规则。
+
 ### 2026-11-04
 
 - **策略组名称去除 emoji**：各策略组已配置 `icon`，名称中的 emoji 与图标重复，故全部移除（如 `📖 学术资源` → `学术资源`、`Ⓜ️ Microsoft` → `Microsoft`）。

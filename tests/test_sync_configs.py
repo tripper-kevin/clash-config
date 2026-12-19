@@ -117,6 +117,8 @@ class ConversionTests(unittest.TestCase):
         sources = {}
         for rule in config['rules']:
             kind, name, *_ = rule.split(',')
+            if kind == 'RULE-SET' and name not in {'anti-ad', 'academic-tools'}:
+                kind, name = 'GEOSITE', 'cn' if name == 'oc-cn-domain' else name
             if kind in {'GEOSITE', 'GEOIP'}:
                 _, category = sync.geo_category(kind, name)
                 url = f'{sync.FASTLY}/{sync.METACUBEX_REPO}@meta/geo/{kind.lower()}/classical/{category}.list'
@@ -169,6 +171,30 @@ class ConversionTests(unittest.TestCase):
             'FINAL,其他',
         ])
         self.assertFalse(any(row.startswith('IP-CIDR,') for row in rows))
+
+    def test_domain_mrs_uses_category_from_url_and_fetches_once(self):
+        config = {'rule-providers': {}, 'rules': ['RULE-SET,oc-cn-domain,DIRECT',
+                  'RULE-SET,alias,PROXY', 'MATCH,DIRECT']}
+        for name, mirror in [('oc-cn-domain', sync.FASTLY), ('alias', sync.CDN)]:
+            config['rule-providers'][name] = {
+                'type': 'http', 'behavior': 'domain', 'format': 'mrs',
+                'url': f'{mirror}/{sync.METACUBEX_REPO}@meta/geo/geosite/cn.mrs'}
+        url = f'{sync.FASTLY}/{sync.METACUBEX_REPO}@meta/geo/geosite/classical/cn.list'
+        with patch.object(sync, 'fetch', return_value='DOMAIN,example.org\n') as fetch:
+            sources = sync.load_geo_sources(config)
+            fetch.assert_called_once_with(url)
+        report = self.report()
+        rows, _, _ = sync.render_rules(config, {}, {'DIRECT', 'PROXY'}, report, geo_sources=sources)
+        self.assertEqual(rows, [f'RULE-SET,{url},DIRECT', f'RULE-SET,{url},PROXY', 'FINAL,DIRECT'])
+        self.assertEqual(report['rule_replacements'][0]['provider'], 'oc-cn-domain')
+
+    def test_unrecognized_mrs_fails_before_download(self):
+        provider = {'type': 'http', 'behavior': 'domain', 'format': 'mrs'}
+        config = {'rule-providers': {'cn': provider}, 'rules': ['RULE-SET,cn,DIRECT', 'MATCH,DIRECT']}
+        for url in ('https://example.org/cn.mrs', f'{sync.FASTLY}/{sync.METACUBEX_REPO}@meta/geo/geosite/../cn.mrs'):
+            provider['url'] = url
+            with self.assertRaisesRegex(ValueError, 'Unmapped rule provider'):
+                sync.load_geo_sources(config)
 
     def test_ip_ruleset_accepts_both_address_families(self):
         verified = sync.validate_native('IP-CIDR,192.0.2.0/24\nIP-CIDR,2001:db8::/32\n',

@@ -114,10 +114,31 @@ def load_geo_source(kind, category):
     return None
 
 
+def resolve_geo_rule(config, parts):
+    """Map only official domain MRS providers to the upstream classical list."""
+    kind, name = parts[:2]
+    if kind in {'GEOSITE', 'GEOIP'}:
+        return geo_category(kind, name)
+    if kind != 'RULE-SET' or name == 'anti-ad':
+        return None
+    provider = config.get('rule-providers', {}).get(name)
+    if not isinstance(provider, dict) or provider.get('format') != 'mrs':
+        return None
+    if provider.get('type') != 'http' or provider.get('behavior') != 'domain':
+        raise ValueError(f'Unmapped rule provider: {name}')
+    url = provider.get('url', '')
+    for prefix in (f'{FASTLY}/{METACUBEX_REPO}@meta/', f'{CDN}/{METACUBEX_REPO}@meta/',
+                   f'{RAW}/{METACUBEX_REPO}/meta/'):
+        if isinstance(url, str) and url.startswith(prefix):
+            match = re.fullmatch(r'geo/geosite/([a-zA-Z0-9][a-zA-Z0-9_!@-]*)[.]mrs', url[len(prefix):])
+            if match:
+                return 'GEOSITE', match[1]
+    raise ValueError(f'Unmapped rule provider: {name} (expected a MetaCubeX domain MRS)')
+
+
 def load_geo_sources(config):
-    split_rules = (rule.split(',') for rule in config['rules'])
-    categories = sorted({geo_category(parts[0].strip(), parts[1].strip()) for parts in split_rules
-                         if parts[0].strip() in {'GEOSITE', 'GEOIP'}})
+    categories = sorted({key for rule in config['rules']
+                         if (key := resolve_geo_rule(config, [p.strip() for p in rule.split(',')]))})
 
     def load(key):
         try:
@@ -258,8 +279,12 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geo_sources=No
         policy = parts[1] if kind == 'MATCH' else parts[2]
         if policy not in policies:
             raise ValueError(f'Undefined policy: {policy}')
-        if kind in {'GEOSITE', 'GEOIP'}:
-            _, category = geo_category(kind, parts[1])
+        geo = resolve_geo_rule(config, parts)
+        if geo:
+            is_mrs = kind == 'RULE-SET'
+            if is_mrs and len(parts) != 3:
+                raise ValueError(f'Unsupported domain MRS options: {original}')
+            kind, category = geo
             key = 'geoip:' + category if kind == 'GEOIP' else category
             source = geo_sources.get((kind, category))
             ip_only = kind == 'GEOIP' and (source is not None or mapping.get(key, {}).get('ip_only'))
@@ -281,6 +306,7 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geo_sources=No
             emit(','.join(['RULE-SET', field(url), policy, *options]))
             report['rule_replacements'].append({
                 'category': key, 'policy': policy, 'source_url': source_url,
+                **({'provider': parts[1], 'source_format': 'mrs'} if is_mrs else {}),
                 'urls': [url], 'source_rule_count': verified['checked_rule_count'],
                 'source_sha256': verified['checked_sha256'],
                 'rendered_as': 'mirror' if mirrored else 'remote',
@@ -419,7 +445,7 @@ def build():
     report = {'source_sha256': hashlib.sha256(source).hexdigest(),
               'skipped_rules': [], 'group_differences': [], 'rule_replacements': [], 'checked_sources': [],
               'notes': [
-                  'GEOSITE and GEOIP use the same-name official MetaCubeX classical lists first; missing categories use the explicit mappings.',
+                  'MetaCubeX domain MRS, GEOSITE and GEOIP use the official classical lists by category; missing categories use the explicit mappings.',
                   'Official files use Fastly first and cdn.jsdelivr.net second; files managed by neither CDN are mirrored unchanged into shadowrocket-rules.',
                   'Official lists can contain DOMAIN-REGEX entries. domain_regex_count records those entries, whose support in Shadowrocket is unverified.',
                   'IP-only GEOIP mappings reference remote lists with the original no-resolve option on RULE-SET.',
