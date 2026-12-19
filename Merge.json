@@ -1,5 +1,5 @@
 {
-  "geodata-mode": true,
+  "geodata-mode": false,
   "geox-url": {
     "geoip": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat",
     "geosite": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat",
