@@ -353,6 +353,12 @@
       "+.tsinghua.edu.cn": [
         "system"
       ],
+      "+.msftconnecttest.com": [
+        "system"
+      ],
+      "+.msftncsi.com": [
+        "system"
+      ],
       "connectivitycheck.gstatic.com": [
         "system"
       ],

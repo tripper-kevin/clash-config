@@ -114,6 +114,8 @@ dns:
   nameserver-policy:
     rule-set:anti-ad: rcode://name_error
     +.tsinghua.edu.cn: *system-dns
+    +.msftconnecttest.com: *system-dns
+    +.msftncsi.com: *system-dns
     connectivitycheck.gstatic.com: *system-dns
     connectivitycheck.android.com: *system-dns
     captive.apple.com: *system-dns
