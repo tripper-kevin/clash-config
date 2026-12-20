@@ -88,14 +88,60 @@ class ConversionTests(unittest.TestCase):
             with patch.object(sync, 'ROOT', root):
                 sync.build()
             output = (root / 'Shadowrocket.conf').read_text()
+            self.assertNotIn('dns-server =', output)
             self.assertIn('use-local-host-item-for-proxy = true', output)
             self.assertIn('[Rule]\nDOMAIN-SUFFIX,blocked.test,REJECT\nDOMAIN-SUFFIX,blocked.test,DIRECT\nFINAL,DIRECT', output)
             self.assertIn('[Host]\nfixed.test = 192.0.2.5', output)
             self.assertNotIn('alias.test', output)
             self.assertEqual(json.loads((root / 'Merge.json').read_text())['hosts'], config['hosts'])
             report = json.loads((root / 'conversion-report.json').read_text())
+            self.assertTrue(report['conversion_summary']['approximate'])
+            self.assertTrue(report['conversion_summary']['unverified'])
             self.assertEqual(len(report['host_conversions']), 2)
             self.assertEqual(len(report['skipped_hosts']), 1)
+
+    def test_dns_from_yaml(self):
+        dns = {'nameserver': ['https://resolver.test/query', '192.0.2.2'],
+               'fallback': ['system'], 'ipv6': False, 'direct-nameserver': ['system'],
+               'enhanced-mode': 'fake-ip',
+               'fake-ip-filter': ['+.campus.test', 'login.test', 'rule-set:ads'],
+               'nameserver-policy': {'+.campus.test': ['system'], 'login.test': 'system',
+                                     'lan.test': '192.0.2.1', 'rule-set:ads': 'rcode://name_error'}}
+        report, hosts = {}, []
+        lines = sync.render_dns({'dns': dns}, report, hosts)
+        self.assertEqual(lines, ['dns-server = https://resolver.test/query,192.0.2.2',
+                                 'fallback-dns-server = system', 'ipv6 = false',
+                                 'dns-direct-system = true',
+                                 'always-real-ip = campus.test,*.campus.test,login.test'])
+        self.assertEqual(hosts, ['campus.test = server:system', '*.campus.test = server:system',
+                                 'login.test = server:system', 'lan.test = server:192.0.2.1'])
+        self.assertEqual(sum('rule-set:ads' in x for x in report['dns_not_translated']), 2)
+
+    def test_separate_proxy_and_direct_resolvers(self):
+        dns = {'proxy-server-nameserver': ['https://node.test/query', '192.0.2.1'],
+               'direct-nameserver': ['192.0.2.2', 'https://local.test/query'], 'prefer-h3': False}
+        report = {}
+        self.assertEqual(sync.render_dns({'dns': dns}, report, []), [
+            'proxy-dns-server = https://node.test/query,192.0.2.1',
+            'direct-dns-server = 192.0.2.2,https://local.test/query'])
+        self.assertEqual(report['dns_not_translated'], ['prefer-h3'])
+        for key in ('proxy-server-nameserver', 'direct-nameserver'):
+            with self.assertRaises(ValueError):
+                sync.render_dns({'dns': {key: 'system\n[Rule]'}}, {}, [])
+
+    def test_dns_omissions_and_conflicts(self):
+        self.assertEqual(sync.render_dns({}, {}, []), [])
+        self.assertEqual(sync.render_dns({'dns': {'enable': False, 'nameserver': ['system']}}, {}, []), [])
+        hosts = ['login.test = 192.0.2.1']
+        dns = {'nameserver-policy': {'login.test': 'system'}, 'enhanced-mode': 'fake-ip',
+               'fake-ip-filter-mode': 'whitelist', 'fake-ip-filter': ['+.campus.test']}
+        report = {}
+        self.assertEqual(sync.render_dns({'dns': dns}, report, hosts), [])
+        self.assertEqual(hosts, ['login.test = 192.0.2.1'])
+        self.assertTrue(any('login.test' in x for x in report['dns_not_translated']))
+        for bad in ['system\n[Rule]', 'https://dns.test/query#PROXY', 'system,1.1.1.1']:
+            with self.assertRaises(ValueError):
+                sync.render_dns({'dns': {'nameserver': [bad]}}, {}, [])
 
     def test_regex_and_timeout(self):
         group = {'name': '香港', 'type': 'url-test', 'include-all': True,
@@ -107,7 +153,9 @@ class ConversionTests(unittest.TestCase):
         self.assertFalse(re.search(pattern, '香港 过期'))
         self.assertFalse(re.search(pattern, '香港 0.5倍'))
         self.assertFalse(re.search(pattern, '日本 01'))
-        self.assertIn('timeout=5,', line)
+        self.assertIn('timeout=5', line.split(','))
+        self.assertNotIn('tolerance=', line)
+        self.assertNotIn('url=', line)
 
     def test_full_configuration_preserves_policy_and_order(self):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))

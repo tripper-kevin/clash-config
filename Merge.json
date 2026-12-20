@@ -2,7 +2,6 @@
   "geodata-mode": false,
   "geox-url": {
     "geoip": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat",
-    "geosite": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat",
     "mmdb": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb",
     "asn": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
   },
@@ -19,8 +18,8 @@
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://anti-ad.net/mihomo.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://anti-ad.net/mihomo.mrs"
     },
     "academic-tools": {
       "type": "http",
@@ -33,261 +32,260 @@
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"
     },
     "youtube": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs"
     },
     "google": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"
     },
     "wikimedia": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/wikimedia.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/wikimedia.mrs"
     },
     "sci-hub": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sci-hub.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sci-hub.mrs"
     },
     "z-library": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/z-library.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/z-library.mrs"
     },
     "category-scholar-cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-cn.mrs"
     },
     "category-scholar-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-!cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-!cn.mrs"
     },
     "category-dev@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev@cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev@cn.mrs"
     },
     "github-copilot": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github-copilot.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github-copilot.mrs"
     },
     "cursor": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cursor.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cursor.mrs"
     },
     "github": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs"
     },
     "huggingface": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/huggingface.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/huggingface.mrs"
     },
     "atlassian": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/atlassian.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/atlassian.mrs"
     },
     "sourceforge": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sourceforge.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sourceforge.mrs"
     },
     "category-dev": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev.mrs"
     },
     "category-ai-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs"
     },
     "category-games@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs"
     },
     "category-games-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-!cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-!cn.mrs"
     },
     "netflix": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs"
     },
     "disney@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney@cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney@cn.mrs"
     },
     "disney": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs"
     },
     "hbo": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs"
     },
     "primevideo@cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo@cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo@cn.mrs"
     },
     "primevideo": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo.mrs"
     },
     "tiktok": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs"
     },
     "bahamut": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bahamut.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bahamut.mrs"
     },
     "spotify": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs"
     },
     "twitch": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs"
     },
     "reddit": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/reddit.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/reddit.mrs"
     },
     "pinterest": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/pinterest.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/pinterest.mrs"
     },
     "snap": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/snap.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/snap.mrs"
     },
     "category-social-media-!cn": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-social-media-!cn.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-social-media-!cn.mrs"
     },
     "category-communication": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-communication.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-communication.mrs"
     },
     "microsoft": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs"
     },
     "apple": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs"
     },
     "oc-cn-domain": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs",
-      "path": "./rule_provider/oc-cn-domain.mrs",
-      "interval": 86400
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
     }
   },
   "hosts": {
@@ -326,6 +324,9 @@
       "ntp.*.com",
       "+.msftconnecttest.com",
       "+.msftncsi.com",
+      "connectivitycheck.gstatic.com",
+      "connectivitycheck.android.com",
+      "captive.apple.com",
       "+.tsinghua.edu.cn",
       "+.qq.com",
       "+.huggingface.co",
@@ -351,6 +352,15 @@
       "rule-set:anti-ad": "rcode://name_error",
       "+.tsinghua.edu.cn": [
         "system"
+      ],
+      "connectivitycheck.gstatic.com": [
+        "system"
+      ],
+      "connectivitycheck.android.com": [
+        "system"
+      ],
+      "captive.apple.com": [
+        "system"
       ]
     }
   },
@@ -369,8 +379,6 @@
       ]
     },
     {
-      "name": "软件开发",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -380,11 +388,25 @@
         "🇸🇬 新加坡",
         "🇺🇸 美国",
         "节点选择"
-      ]
+      ],
+      "name": "软件开发",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg"
     },
     {
+      "type": "select",
+      "default-selected": "🇭🇰 香港",
+      "proxies": [
+        "🇭🇰 香港",
+        "🇨🇳 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "节点选择"
+      ],
       "name": "通信社交",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg"
+    },
+    {
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -394,25 +416,11 @@
         "🇸🇬 新加坡",
         "🇺🇸 美国",
         "节点选择"
-      ]
-    },
-    {
+      ],
       "name": "流媒体",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/YouTube.svg",
-      "type": "select",
-      "default-selected": "🇭🇰 香港",
-      "proxies": [
-        "🇭🇰 香港",
-        "🇨🇳 台湾",
-        "🇯🇵 日本",
-        "🇸🇬 新加坡",
-        "🇺🇸 美国",
-        "节点选择"
-      ]
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/YouTube.svg"
     },
     {
-      "name": "学术资源",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/elsevier.svg",
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -423,11 +431,11 @@
         "🇺🇸 美国",
         "节点选择",
         "DIRECT"
-      ]
+      ],
+      "name": "学术资源",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/elsevier.svg"
     },
     {
-      "name": "科研工具",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/wikipedia.svg",
       "type": "select",
       "default-selected": "🇸🇬 新加坡",
       "proxies": [
@@ -437,11 +445,11 @@
         "🇸🇬 新加坡",
         "🇺🇸 美国",
         "节点选择"
-      ]
+      ],
+      "name": "科研工具",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/wikipedia.svg"
     },
     {
-      "name": "游戏平台",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Steam.svg",
       "type": "select",
       "default-selected": "🇭🇰 香港",
       "proxies": [
@@ -452,11 +460,11 @@
         "🇺🇸 美国",
         "节点选择",
         "DIRECT"
-      ]
+      ],
+      "name": "游戏平台",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Steam.svg"
     },
     {
-      "name": "Google",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg",
       "type": "select",
       "default-selected": "🇯🇵 日本",
       "proxies": [
@@ -466,11 +474,26 @@
         "🇸🇬 新加坡",
         "🇺🇸 美国",
         "节点选择"
-      ]
+      ],
+      "name": "Google",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg"
     },
     {
+      "type": "select",
+      "default-selected": "DIRECT",
+      "proxies": [
+        "🇭🇰 香港",
+        "🇨🇳 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "节点选择",
+        "DIRECT"
+      ],
       "name": "Apple",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Apple.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Apple.svg"
+    },
+    {
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -481,11 +504,11 @@
         "🇺🇸 美国",
         "节点选择",
         "DIRECT"
-      ]
-    },
-    {
+      ],
       "name": "Microsoft",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Microsoft.svg",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Microsoft.svg"
+    },
+    {
       "type": "select",
       "default-selected": "DIRECT",
       "proxies": [
@@ -496,120 +519,112 @@
         "🇺🇸 美国",
         "节点选择",
         "DIRECT"
-      ]
-    },
-    {
+      ],
       "name": "其他",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg",
-      "type": "select",
-      "default-selected": "DIRECT",
-      "proxies": [
-        "🇭🇰 香港",
-        "🇨🇳 台湾",
-        "🇯🇵 日本",
-        "🇸🇬 新加坡",
-        "🇺🇸 美国",
-        "节点选择",
-        "DIRECT"
-      ]
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg"
     },
     {
+      "include-all": true,
+      "exclude-type": "direct",
+      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
       "name": "节点选择",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg",
       "type": "select",
       "proxies": [
         "故障转移"
-      ],
-      "include-all": true,
-      "exclude-type": "direct",
-      "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)"
+      ]
     },
     {
-      "type": "url-test",
       "url": "https://cp.cloudflare.com/generate_204",
       "expected-status": 204,
-      "interval": 1800,
       "timeout": 8000,
-      "tolerance": 100,
       "max-failed-times": 3,
-      "empty-fallback": "REJECT",
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
+      "type": "url-test",
+      "interval": 1800,
+      "tolerance": 100,
+      "empty-fallback": "REJECT",
       "name": "🇭🇰 香港",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg",
       "filter": "(?i)(香港|🇭🇰|\\bHK\\b|Hong ?Kong|HKT)"
     },
     {
-      "type": "url-test",
       "url": "https://cp.cloudflare.com/generate_204",
       "expected-status": 204,
-      "interval": 1800,
       "timeout": 8000,
-      "tolerance": 100,
       "max-failed-times": 3,
-      "empty-fallback": "REJECT",
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
+      "type": "url-test",
+      "interval": 1800,
+      "tolerance": 100,
+      "empty-fallback": "REJECT",
       "name": "🇨🇳 台湾",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg",
       "filter": "(?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\\bTW\\b|Taiwan|Taipei|Kaohsiung)"
     },
     {
-      "type": "url-test",
       "url": "https://cp.cloudflare.com/generate_204",
       "expected-status": 204,
-      "interval": 1800,
       "timeout": 8000,
-      "tolerance": 100,
       "max-failed-times": 3,
-      "empty-fallback": "REJECT",
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
+      "type": "url-test",
+      "interval": 1800,
+      "tolerance": 100,
+      "empty-fallback": "REJECT",
       "name": "🇯🇵 日本",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg",
       "filter": "(?i)(日本|🇯🇵|\\bJP\\b|Japan|Tokyo|Osaka|Saitama|Nagoya)"
     },
     {
-      "type": "url-test",
       "url": "https://cp.cloudflare.com/generate_204",
       "expected-status": 204,
-      "interval": 1800,
       "timeout": 8000,
-      "tolerance": 100,
       "max-failed-times": 3,
-      "empty-fallback": "REJECT",
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
+      "type": "url-test",
+      "interval": 1800,
+      "tolerance": 100,
+      "empty-fallback": "REJECT",
       "name": "🇸🇬 新加坡",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg",
       "filter": "(?i)(新加坡|狮城|獅城|🇸🇬|\\bSG\\b|Singapore)"
     },
     {
-      "type": "url-test",
       "url": "https://cp.cloudflare.com/generate_204",
       "expected-status": 204,
-      "interval": 1800,
       "timeout": 8000,
-      "tolerance": 100,
       "max-failed-times": 3,
-      "empty-fallback": "REJECT",
       "lazy": true,
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
+      "type": "url-test",
+      "interval": 1800,
+      "tolerance": 100,
+      "empty-fallback": "REJECT",
       "name": "🇺🇸 美国",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg",
       "filter": "(?i)(美国|美國|🇺🇸|\\bUS\\b|\\bUSA\\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)"
     },
     {
+      "url": "https://cp.cloudflare.com/generate_204",
+      "expected-status": 204,
+      "timeout": 8000,
+      "max-failed-times": 3,
+      "lazy": true,
       "name": "故障转移",
       "type": "fallback",
       "proxies": [
@@ -619,12 +634,7 @@
         "🇸🇬 新加坡",
         "🇺🇸 美国"
       ],
-      "url": "https://cp.cloudflare.com/generate_204",
-      "expected-status": 204,
       "interval": 600,
-      "timeout": 8000,
-      "max-failed-times": 3,
-      "lazy": true,
       "hidden": true
     }
   ],
@@ -632,6 +642,9 @@
     "DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT",
     "DOMAIN-SUFFIX,msftconnecttest.com,DIRECT",
     "DOMAIN-SUFFIX,msftncsi.com,DIRECT",
+    "DOMAIN,connectivitycheck.gstatic.com,DIRECT",
+    "DOMAIN,connectivitycheck.android.com,DIRECT",
+    "DOMAIN,captive.apple.com,DIRECT",
     "RULE-SET,private,DIRECT",
     "GEOIP,private,DIRECT,no-resolve",
     "RULE-SET,anti-ad,REJECT",

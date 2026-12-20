@@ -68,7 +68,10 @@ anti-AD 使用项目官方提供的小火箭兼容文本列表。对于本仓库
 
 ### 平台处理
 
-Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台省略的规则类型。DNS 使用阿里/腾讯 DoH 基础配置，校园网内部解析可按需在小火箭另行适配。Clash 的 fake-ip、DNS 策略以及部分检测参数不移植；详细项在报告中。
+Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台省略的规则类型。
+Shadowrocket 从 `Merge.yaml` 读取主 DNS、备用 DNS、节点 DNS（`proxy-dns-server`）和 IPv6 开关。直连 DNS 仅含 `system` 时启用 `dns-direct-system`，指定地址时写入 `direct-dns-server`。DoH 地址不自动追加 `#no-h3`。域名策略指定系统 DNS 或单个 IP 时写入 `[Host]`，例如 `+.tsinghua.edu.cn` 展开为主域和 `*.tsinghua.edu.cn`。Fake IP 黑名单中的普通域名和前缀通配符转为 `always-real-ip`。
+
+转换报告的 `conversion_summary` 按客户端手动设置、近似转换和未验证项分类。`dns_not_translated`、`unmapped_top_level` 和 `group_differences` 分别列出未映射的 DNS、顶层和策略组选项。广告规则仍通过 `REJECT` 拦截，无法保证 DNS 返回 NXDOMAIN。订阅更新地址由仓库路径生成，规则集缓存和更新周期由客户端管理。
 
 `hosts` 转换：将指向 `0.0.0.0`/`::` 的完整域名和 `+.` 后缀域名转换成 `[Rule]` 开头的 `DOMAIN`/`DOMAIN-SUFFIX,...,REJECT`，优先于原分流规则；单个固定 IPv4/IPv6 地址转换成 `[Host]`，并开启 `use-local-host-item-for-proxy`。域名别名（如 Google Play 的 `services.googleapis.cn`）、多地址及无法确认语义的通配符映射不会猜测或固定解析 IP，而是逐项写入 `conversion-report.json` 的 `skipped_hosts`；成功项记录在 `host_conversions`。原 YAML/JSON 保留全部 hosts。若后缀拒绝与更具体的非拒绝 hosts 重叠，脚本报错以免误封。
 

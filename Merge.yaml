@@ -1,8 +1,7 @@
 geodata-mode: false
-# MetaCubeX 完整规则库
+# MetaCubeX IP 数据库
 geox-url:
   geoip: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
-  geosite: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
   mmdb: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb
   asn: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
 geo-auto-update: true
@@ -11,14 +10,15 @@ ntp:
   enable: false
 sniffer:
   enable: false
-# 反广告规则，采用anti-ad库，每24h更新
+# 规则集每 24 小时更新
 rule-providers:
   anti-ad:
-    type: http
-    behavior: domain
-    format: mrs
+    <<: &domain-mrs
+      type: http
+      behavior: domain
+      format: mrs
+      interval: 86400
     url: https://anti-ad.net/mihomo.mrs
-    interval: 86400
   academic-tools:
     type: http
     behavior: classical
@@ -26,229 +26,43 @@ rule-providers:
     url: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/rules/AcademicTools.yaml
     interval: 86400
   # MetaCubeX 域名集，沿用原分类名。CN 与 OpenClash 共用 provider。
-  private:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
-    interval: 86400
-  youtube:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs
-    interval: 86400
-  google:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
-    interval: 86400
-  wikimedia:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/wikimedia.mrs
-    interval: 86400
-  sci-hub:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sci-hub.mrs
-    interval: 86400
-  z-library:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/z-library.mrs
-    interval: 86400
-  category-scholar-cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-cn.mrs
-    interval: 86400
-  category-scholar-!cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-!cn.mrs
-    interval: 86400
-  category-dev@cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev@cn.mrs
-    interval: 86400
-  github-copilot:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github-copilot.mrs
-    interval: 86400
-  cursor:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cursor.mrs
-    interval: 86400
-  github:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
-    interval: 86400
-  huggingface:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/huggingface.mrs
-    interval: 86400
-  atlassian:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/atlassian.mrs
-    interval: 86400
-  sourceforge:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sourceforge.mrs
-    interval: 86400
-  category-dev:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev.mrs
-    interval: 86400
-  category-ai-!cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs
-    interval: 86400
-  category-games@cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs
-    interval: 86400
-  category-games-!cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-!cn.mrs
-    interval: 86400
-  netflix:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs
-    interval: 86400
-  disney@cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney@cn.mrs
-    interval: 86400
-  disney:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs
-    interval: 86400
-  hbo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs
-    interval: 86400
-  primevideo@cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo@cn.mrs
-    interval: 86400
-  primevideo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo.mrs
-    interval: 86400
-  tiktok:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs
-    interval: 86400
-  bahamut:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bahamut.mrs
-    interval: 86400
-  spotify:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs
-    interval: 86400
-  twitch:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs
-    interval: 86400
-  reddit:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/reddit.mrs
-    interval: 86400
-  pinterest:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/pinterest.mrs
-    interval: 86400
-  snap:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/snap.mrs
-    interval: 86400
-  category-social-media-!cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-social-media-!cn.mrs
-    interval: 86400
-  category-communication:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-communication.mrs
-    interval: 86400
-  microsoft:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
-    interval: 86400
-  apple:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs
-    interval: 86400
-  oc-cn-domain:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
-    path: ./rule_provider/oc-cn-domain.mrs
-    interval: 86400
+  private: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs}
+  youtube: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs}
+  google: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs}
+  wikimedia: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/wikimedia.mrs}
+  sci-hub: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sci-hub.mrs}
+  z-library: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/z-library.mrs}
+  category-scholar-cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-cn.mrs}
+  category-scholar-!cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-!cn.mrs}
+  category-dev@cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev@cn.mrs}
+  github-copilot: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github-copilot.mrs}
+  cursor: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cursor.mrs}
+  github: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs}
+  huggingface: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/huggingface.mrs}
+  atlassian: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/atlassian.mrs}
+  sourceforge: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/sourceforge.mrs}
+  category-dev: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-dev.mrs}
+  category-ai-!cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs}
+  category-games@cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs}
+  category-games-!cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-!cn.mrs}
+  netflix: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs}
+  disney@cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney@cn.mrs}
+  disney: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs}
+  hbo: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs}
+  primevideo@cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo@cn.mrs}
+  primevideo: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo.mrs}
+  tiktok: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs}
+  bahamut: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bahamut.mrs}
+  spotify: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs}
+  twitch: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs}
+  reddit: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/reddit.mrs}
+  pinterest: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/pinterest.mrs}
+  snap: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/snap.mrs}
+  category-social-media-!cn: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-social-media-!cn.mrs}
+  category-communication: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-communication.mrs}
+  microsoft: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs}
+  apple: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs}
+  oc-cn-domain: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs}
 hosts:
   # 解决谷歌商店无法下载更新
   'services.googleapis.cn': 'services.googleapis.com'
@@ -280,27 +94,29 @@ dns:
     - 'ntp.*.com'
     - '+.msftconnecttest.com'
     - '+.msftncsi.com'
+    - 'connectivitycheck.gstatic.com'
+    - 'connectivitycheck.android.com'
+    - 'captive.apple.com'
     - '+.tsinghua.edu.cn'
     - '+.qq.com'
     - '+.huggingface.co'
     - '+.hf.co'
     # 跳过 Fake IP，让下方 DNS 策略对广告域名返回 NXDOMAIN。
     - 'rule-set:anti-ad'
-  default-nameserver:
+  default-nameserver: &system-dns
     - system
-  nameserver:
+  nameserver: &doh
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
   direct-nameserver-follow-policy: true
-  proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
-  direct-nameserver:
-    - system
+  proxy-server-nameserver: *doh
+  direct-nameserver: *system-dns
   nameserver-policy:
     rule-set:anti-ad: rcode://name_error
-    +.tsinghua.edu.cn:
-      - system
+    +.tsinghua.edu.cn: *system-dns
+    connectivitycheck.gstatic.com: *system-dns
+    connectivitycheck.android.com: *system-dns
+    captive.apple.com: *system-dns
 proxy-groups:
   # 业务策略组
   - name: 人工智能
@@ -315,93 +131,84 @@ proxy-groups:
       - 节点选择
   - name: 软件开发
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg
-    type: select
-    default-selected: 🇸🇬 新加坡
-    proxies: &business-proxies
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
+    <<: &business
+      type: select
+      default-selected: 🇸🇬 新加坡
+      proxies:
+        - 🇭🇰 香港
+        - 🇨🇳 台湾
+        - 🇯🇵 日本
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 节点选择
   - name: 通信社交
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg
-    type: select
+    <<: *business
     default-selected: 🇭🇰 香港
-    proxies: *business-proxies
   - name: 流媒体
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/YouTube.svg
-    type: select
+    <<: *business
     default-selected: 🇭🇰 香港
-    proxies: *business-proxies
   - name: 学术资源
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/elsevier.svg
-    type: select
-    default-selected: DIRECT
-    proxies: &business-proxies-with-direct
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 节点选择
-      - DIRECT
+    <<: &business-direct
+      type: select
+      default-selected: DIRECT
+      proxies:
+        - 🇭🇰 香港
+        - 🇨🇳 台湾
+        - 🇯🇵 日本
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 节点选择
+        - DIRECT
   - name: 科研工具
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/wikipedia.svg
-    type: select
-    default-selected: 🇸🇬 新加坡
-    proxies: *business-proxies
+    <<: *business
   - name: 游戏平台
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Steam.svg
-    type: select
+    <<: *business-direct
     default-selected: 🇭🇰 香港
-    proxies: *business-proxies-with-direct
   - name: Google
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg
-    type: select
+    <<: *business
     default-selected: 🇯🇵 日本
-    proxies: *business-proxies
   - name: Apple
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Apple.svg
-    type: select
-    default-selected: DIRECT
-    proxies: *business-proxies-with-direct
+    <<: *business-direct
   - name: Microsoft
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Microsoft.svg
-    type: select
-    default-selected: DIRECT
-    proxies: *business-proxies-with-direct
+    <<: *business-direct
   - name: 其他
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg
-    type: select
-    default-selected: DIRECT
-    proxies: *business-proxies-with-direct
+    <<: *business-direct
 
   - name: 节点选择
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg
     type: select
     proxies:
       - 故障转移
-    include-all: true
-    exclude-type: direct
-    exclude-filter: &exclude '(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)'
+    <<: &node-filter
+      include-all: true
+      exclude-type: direct
+      exclude-filter: '(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)'
 
   # 地区自动组（共用自动组选项）
   - name: 🇭🇰 香港
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg
     <<: &auto
+      <<:
+        - *node-filter
+        - &health-check
+          url: https://cp.cloudflare.com/generate_204
+          expected-status: 204
+          timeout: 8000
+          max-failed-times: 3
+          lazy: true
       type: url-test
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: 204
       interval: 1800
-      timeout: 8000
       tolerance: 100
-      max-failed-times: 3
       empty-fallback: REJECT
-      lazy: true
-      include-all: true
-      exclude-type: direct
-      exclude-filter: *exclude
     filter: (?i)(香港|🇭🇰|\bHK\b|Hong ?Kong|HKT)
 
   - name: 🇨🇳 台湾
@@ -432,12 +239,8 @@ proxy-groups:
       - 🇯🇵 日本
       - 🇸🇬 新加坡
       - 🇺🇸 美国
-    url: https://cp.cloudflare.com/generate_204
-    expected-status: 204
+    <<: *health-check
     interval: 600
-    timeout: 8000
-    max-failed-times: 3
-    lazy: true
     hidden: true
 
 rules:
@@ -445,6 +248,9 @@ rules:
   - DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT
   - DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
   - DOMAIN-SUFFIX,msftncsi.com,DIRECT
+  - DOMAIN,connectivitycheck.gstatic.com,DIRECT
+  - DOMAIN,connectivitycheck.android.com,DIRECT
+  - DOMAIN,captive.apple.com,DIRECT
   - RULE-SET,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
   - RULE-SET,anti-ad,REJECT

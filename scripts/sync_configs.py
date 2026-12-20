@@ -71,18 +71,19 @@ def group_line(group, notes):
         re.compile(pattern)
         options.append('policy-regex-filter=' + field(pattern))
     if kind != 'select':
-        options += [
-            'url=' + field(group.get('url', 'https://www.gstatic.com/generate_204')),
-            'interval=' + str(int(group.get('interval', 300))),
-            'timeout=' + format(group.get('timeout', 5000) / 1000, 'g'),
-        ]
-        if kind == 'url-test':
-            options.append('tolerance=' + str(int(group.get('tolerance', 50))))
+        if 'url' in group:
+            options.append('url=' + field(group['url']))
+        if 'interval' in group:
+            options.append('interval=' + str(int(group['interval'])))
+        if 'timeout' in group:
+            options.append('timeout=' + format(group['timeout'] / 1000, 'g'))
+        if kind == 'url-test' and 'tolerance' in group:
+            options.append('tolerance=' + str(int(group['tolerance'])))
     elif group.get('default-selected'):
         options.append('policy-select-name=' + field(group['default-selected']))
     if group.get('hidden'):
         options.append('hidden=1')
-    omitted = {k: group[k] for k in ('lazy', 'max-failed-times', 'expected-status', 'empty-fallback', 'exclude-type') if k in group}
+    omitted = {k: group[k] for k in ('icon', 'lazy', 'max-failed-times', 'expected-status', 'empty-fallback', 'exclude-type') if k in group}
     if omitted:
         notes.append({'group': group['name'], 'not_translated': omitted})
     return field(group['name']) + ' = ' + ','.join(options)
@@ -436,6 +437,113 @@ def render_hosts(config, report):
     return host_lines, reject_rules
 
 
+def dns_servers(value):
+    """Accept plain IPs, system and public DoH URLs without Mihomo routing options."""
+    servers = []
+    for item in value if isinstance(value, list) else [value]:
+        if not isinstance(item, str) or not item or re.search(r'[\s,#;@]', item):
+            raise ValueError('Invalid DNS server or unsupported Mihomo DNS options')
+        if item != 'system' and not re.fullmatch(r'https://[a-zA-Z0-9.-]+(?::\d+)?(?:/[^?]*)?', item):
+            ip_address(item)
+        servers.append(item)
+    return servers
+
+
+def dns_domains(name):
+    if not isinstance(name, str):
+        return []
+    suffix = name.startswith('+.')
+    root = name[2:] if suffix or name.startswith('*.') else name
+    if not host_domain(root):
+        return []
+    return [root, '*.' + root] if suffix else [name]
+
+
+def render_dns(config, report, host_lines):
+    dns = config.get('dns', {})
+    skipped = report['dns_not_translated'] = []
+    if not dns or dns.get('enable') is False:
+        if dns:
+            skipped.append('dns.enable=false (client DNS defaults apply)')
+        return []
+    general = []
+    server_keys = {'nameserver': 'dns-server', 'fallback': 'fallback-dns-server',
+                   'proxy-server-nameserver': 'proxy-dns-server'}
+    for key, target in server_keys.items():
+        if dns.get(key):
+            general.append(target + ' = ' + ','.join(dns_servers(dns[key])))
+    if 'ipv6' in dns:
+        if not isinstance(dns['ipv6'], bool):
+            raise ValueError('dns.ipv6 must be boolean')
+        general.append('ipv6 = ' + str(dns['ipv6']).lower())
+    if dns.get('direct-nameserver'):
+        direct = dns_servers(dns['direct-nameserver'])
+        if direct == ['system']:
+            general.append('dns-direct-system = true')
+        else:
+            general.append('direct-dns-server = ' + ','.join(direct))
+
+    real = []
+    if (dns.get('enhanced-mode') == 'fake-ip'
+            and dns.get('fake-ip-filter-mode', 'blacklist') == 'blacklist'):
+        for item in dns.get('fake-ip-filter', []):
+            domains = dns_domains(item)
+            if not domains:
+                skipped.append(f'fake-ip-filter: {item}')
+            real.extend(domains)
+        if real:
+            general.append('always-real-ip = ' + ','.join(dict.fromkeys(real)))
+    elif dns.get('fake-ip-filter'):
+        skipped.append('fake-ip-filter (requires fake-ip blacklist mode)')
+
+    occupied = {line.split(' = ')[0].lower() for line in host_lines}
+    for name, value in dns.get('nameserver-policy', {}).items():
+        domains = dns_domains(name)
+        servers = value if isinstance(value, list) else [value]
+        server = servers[0] if len(servers) == 1 else None
+        if server != 'system':
+            try:
+                server = str(ip_address(str(server)))
+            except ValueError:
+                server = None
+        if not domains or not server:
+            skipped.append(f'nameserver-policy: {name} (requires a domain and system or one IP)')
+            continue
+        for domain in domains:
+            if domain.lower() in occupied:
+                skipped.append(f'nameserver-policy: {domain} (existing Host takes precedence)')
+                continue
+            host_lines.append(f'{domain} = server:{server}')
+            occupied.add(domain.lower())
+    handled = {*server_keys, 'enable', 'ipv6', 'direct-nameserver', 'nameserver-policy',
+               'use-hosts', 'fake-ip-filter', 'fake-ip-filter-mode'}
+    skipped.extend(sorted(set(dns) - handled))
+    return general
+
+
+def conversion_summary(config, report, general):
+    manual, approximate, unverified = [], [], []
+    if any(p.get('interval') for p in config.get('rule-providers', {}).values()):
+        manual.append('Set the configuration update interval in Shadowrocket. Per-provider schedules are not exported.')
+    if config.get('geo-auto-update'):
+        manual.append('Configure GeoLite2 updates in the app. This does not update Mihomo databases.')
+    if any(line.startswith('always-real-ip =') for line in general):
+        approximate.append('always-real-ip covers supported domain exclusions, not the Mihomo address pools.')
+    if any(rule.get('source_format') == 'mrs' for rule in report['rule_replacements']):
+        approximate.append('Text rule lists replace MRS files. Matching may differ.')
+    if any(item['type'] != 'host' for item in report['host_conversions']):
+        approximate.append('Blocked hosts use REJECT instead of a DNS sinkhole.')
+    if 'prefer-h3' in report['dns_not_translated']:
+        unverified.append('prefer-h3 has no verified equivalent. DoH URLs are unchanged.')
+    if report['skipped_hosts']:
+        unverified.append('See skipped_hosts for Host mappings without a verified equivalent.')
+    if report['group_differences']:
+        unverified.append('See group_differences for group options without a verified equivalent.')
+    if report['dns_not_translated']:
+        unverified.append('See dns_not_translated for DNS options and patterns not exported.')
+    return {'manual': manual, 'approximate': approximate, 'unverified': unverified}
+
+
 def build():
     source = (ROOT / 'Merge.yaml').read_bytes()
     config = yaml.safe_load(source.decode('utf-8-sig'))
@@ -450,7 +558,7 @@ def build():
                   'Official lists can contain DOMAIN-REGEX entries. domain_regex_count records those entries, whose support in Shadowrocket is unverified.',
                   'IP-only GEOIP mappings reference remote lists with the original no-resolve option on RULE-SET.',
                   'Local classical text providers are linked directly; local classical YAML providers are published as separate text lists.',
-                  'DNS uses an independent baseline; Mihomo DNS policies are not exported.',
+                  'DNS follows Merge.yaml where supported. always-real-ip approximates fake-ip exclusions. DNS RCODE responses are not generated.',
                   'Host sinkholes are converted to first-match reject rules; literal single-IP mappings use [Host]. Unsupported mappings are listed in skipped_hosts.',
                   'Import node subscriptions separately. Client-specific group differences are listed below.',
                   'Remote rule URLs update independently; on-device loading and routing have not been tested.',
@@ -465,6 +573,10 @@ def build():
             if policy not in policies:
                 raise ValueError(f'Explicit node {policy!r} needs a subscription mapping')
     host_lines, host_rules = render_hosts(config, report)
+    has_fixed_hosts = bool(host_lines)
+    general = render_dns(config, report, host_lines)
+    report['unmapped_top_level'] = sorted(set(config) - {'dns', 'hosts', 'proxy-groups', 'rules', 'rule-providers'})
+    report['notes'].append('Provider refresh intervals and caches are managed by Shadowrocket.')
     geo_sources = load_geo_sources(config)
     rules, checked, rule_files = render_rules(config, mapping, policies, report, root=ROOT, geo_sources=geo_sources)
     rules = list(dict.fromkeys([*host_rules, *rules]))
@@ -479,16 +591,16 @@ def build():
     report['checked_sources'] = [checked[url] for url in urls]
     base = f'{FASTLY}/{REPO}@main'
     output = ['# Generated from Merge.yaml using official MetaCubeX rule sets and local mappings.',
-              '[General]', 'bypass-system = true',
-              'dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query',
+              '[General]', *general,
               f'update-url = {base}/Shadowrocket.conf']
-    if host_lines:
+    if has_fixed_hosts:
         output.append('use-local-host-item-for-proxy = true')
     output += ['', '[Proxy Group]']
     output += [group_line(g, report['group_differences']) for g in groups]
     output += ['', '[Rule]', *rules]
     if host_lines:
         output += ['', '[Host]', *host_lines]
+    report['conversion_summary'] = conversion_summary(config, report, general)
     with tempfile.TemporaryDirectory(prefix='.sync-', dir=ROOT) as temp:
         stage = Path(temp)
         (stage / 'Merge.json').write_text(json.dumps(config, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8', newline='\n')
