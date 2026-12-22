@@ -1,5 +1,5 @@
 {
-  "source_sha256": "c5af35c98c38602acaa9bd573473375565718fd054e51a8076c9d3d3fbb9bde0",
+  "source_sha256": "e24152989c736a51db986044d8fe6c8080c6fca530b8e3b3a5463ae1491eec01",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -198,7 +198,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/google.list"
       ],
       "source_rule_count": 1090,
-      "source_sha256": "fd3137735a002293c5767dd81bf92e98864a6528788d3567afe44cc859222184",
+      "source_sha256": "7bc2cc7e267cc4efaf289cc5f342af8032ae73646c71ee37f99a9eeae90251d2",
       "rendered_as": "remote",
       "domain_regex_count": 2
     },
@@ -231,11 +231,11 @@
     {
       "category": "z-library",
       "policy": "科研工具",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list",
       "provider": "z-library",
       "source_format": "mrs",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list"
       ],
       "source_rule_count": 48,
       "source_sha256": "cd976a0f8340792f2f84e5a8b7a456251884a42e27dd72fb71ce74510b4be81d",
@@ -261,7 +261,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-cn.list"
       ],
       "source_rule_count": 96,
-      "source_sha256": "2c975bc9a4bbc766e1865611cccb392ea111b881e0694dcca3f03654b0d70fc0",
+      "source_sha256": "56dcd19e6408306cbf10df1ed114abf378a98e8d17ce671f6aa3ac717dfe644e",
       "rendered_as": "remote"
     },
     {
@@ -274,7 +274,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-!cn.list"
       ],
       "source_rule_count": 466,
-      "source_sha256": "cf4c15eb90bfa757b45f0334437cbfcf3bf2af8e6d1493ca3b01cdf15e689444",
+      "source_sha256": "b89604077bd19186e0145afa0f23f25a30250b2e4193afb57116dbfbd0f9e702",
       "rendered_as": "remote"
     },
     {
@@ -287,7 +287,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev@cn.list"
       ],
       "source_rule_count": 25,
-      "source_sha256": "250b7f1f6d9f9e8c1cd81c40840023559dc00a35e03d81b08ca4842546b7e298",
+      "source_sha256": "0ab4b2ee6044cdaee0a2ed712505c499df1d5456fe8eb1a3e68a5a923810cae4",
       "rendered_as": "remote"
     },
     {
@@ -326,7 +326,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github.list"
       ],
       "source_rule_count": 66,
-      "source_sha256": "2a19cc9b1611a620fff70ab59102b41e222d914c5d16ddb1cb92d72d10c1dc05",
+      "source_sha256": "0d4f47cf7050bc4eab31e36915903afd6d35fa6e368f98106ccf15ec2bb257f1",
       "rendered_as": "remote"
     },
     {
@@ -378,7 +378,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev.list"
       ],
       "source_rule_count": 739,
-      "source_sha256": "53eb0c5d21dcafd048fe5d494e4b4890ec4a2cd93bf70b78bb28237fbd408e30",
+      "source_sha256": "43032cb052f3aa5169215904f3da7dd48c37fabe855c022bb6ec296952477383",
       "rendered_as": "remote",
       "domain_regex_count": 1
     },
@@ -406,7 +406,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games@cn.list"
       ],
       "source_rule_count": 40,
-      "source_sha256": "220cd97f1b773655332f31070395ff2b377dda6785d83618f0abe62dd2827e79",
+      "source_sha256": "8cd5594d9c8d539d27f87361bd211fa68b68bd47a06ca1e013934b7bc1324a4c",
       "rendered_as": "remote",
       "domain_regex_count": 3
     },
@@ -420,7 +420,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games-!cn.list"
       ],
       "source_rule_count": 909,
-      "source_sha256": "97219542a1a4eac76a520bdff33d8f42547bb0b5dde59dc973ff240f5daeb774",
+      "source_sha256": "eb0ec5205ac792e96b7b8d3d3d686157f34202df10ee4c0d96e458410357694e",
       "rendered_as": "remote",
       "domain_regex_count": 3
     },
@@ -454,11 +454,11 @@
     {
       "category": "disney",
       "policy": "流媒体",
-      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list",
+      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list",
       "provider": "disney",
       "source_format": "mrs",
       "urls": [
-        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list"
+        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list"
       ],
       "source_rule_count": 225,
       "source_sha256": "5cabaa1d65bbbe62dad7d435e66490d0421892359b2cd6587ebb6a2b8c2271da",
@@ -533,15 +533,15 @@
     {
       "category": "spotify",
       "policy": "流媒体",
-      "source_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/spotify.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/spotify.list",
       "provider": "spotify",
       "source_format": "mrs",
       "urls": [
-        "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/geosite-spotify.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/spotify.list"
       ],
       "source_rule_count": 28,
       "source_sha256": "75fdf65b60e757064eb8d86026ca863b7341af62f58454493f858138a91ce150",
-      "rendered_as": "mirror"
+      "rendered_as": "remote"
     },
     {
       "category": "twitch",
@@ -605,7 +605,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-social-media-!cn.list"
       ],
       "source_rule_count": 627,
-      "source_sha256": "d6b284156be62a4abec24097f68da52884aac4bbf4fc95074f4b8c6666fe54b6",
+      "source_sha256": "3940fc4d585a70b29ca0cf8ff6d05da93c5cf367a9b5c8d5ccf02ecdd27b8a90",
       "rendered_as": "remote"
     },
     {
@@ -618,7 +618,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-communication.list"
       ],
       "source_rule_count": 160,
-      "source_sha256": "0bf38db130f5fa9b53b6d96dacc511b5dc3fa848dcf9d4496f74dc0ad6a3f8c6",
+      "source_sha256": "5342518b9e13fb9133cfdb2d6152049b414185f9677c3aeae7e9d1002252ceb3",
       "rendered_as": "remote"
     },
     {
@@ -631,7 +631,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/microsoft.list"
       ],
       "source_rule_count": 763,
-      "source_sha256": "f46fba5d4206862123c6b2ed334c5837b4491544664a16dbea20ef55a8830a00",
+      "source_sha256": "a1399c0744fb2b567ef9caa9c65026faf527a9f215c0998bc1d19209f52fc2b7",
       "rendered_as": "remote"
     },
     {
@@ -644,7 +644,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
       ],
       "source_rule_count": 1675,
-      "source_sha256": "cb34f73fd3e0cc2febe3c9cb03dad52e454a1260c2fc2ac782da45933c845d2e",
+      "source_sha256": "130ae0cab47ce030dd702fef4960b7589724a45b5d144d05a2620ef15a3018e4",
       "rendered_as": "remote"
     },
     {
@@ -729,9 +729,9 @@
   ],
   "checked_sources": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list",
-      "checked_rule_count": 48,
-      "checked_sha256": "cd976a0f8340792f2f84e5a8b7a456251884a42e27dd72fb71ce74510b4be81d"
+      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list",
+      "checked_rule_count": 225,
+      "checked_sha256": "5cabaa1d65bbbe62dad7d435e66490d0421892359b2cd6587ebb6a2b8c2271da"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
@@ -771,7 +771,7 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
       "checked_rule_count": 1675,
-      "checked_sha256": "cb34f73fd3e0cc2febe3c9cb03dad52e454a1260c2fc2ac782da45933c845d2e"
+      "checked_sha256": "130ae0cab47ce030dd702fef4960b7589724a45b5d144d05a2620ef15a3018e4"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/atlassian.list",
@@ -791,42 +791,42 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-communication.list",
       "checked_rule_count": 160,
-      "checked_sha256": "0bf38db130f5fa9b53b6d96dacc511b5dc3fa848dcf9d4496f74dc0ad6a3f8c6"
+      "checked_sha256": "5342518b9e13fb9133cfdb2d6152049b414185f9677c3aeae7e9d1002252ceb3"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev.list",
       "checked_rule_count": 739,
-      "checked_sha256": "53eb0c5d21dcafd048fe5d494e4b4890ec4a2cd93bf70b78bb28237fbd408e30"
+      "checked_sha256": "43032cb052f3aa5169215904f3da7dd48c37fabe855c022bb6ec296952477383"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-dev@cn.list",
       "checked_rule_count": 25,
-      "checked_sha256": "250b7f1f6d9f9e8c1cd81c40840023559dc00a35e03d81b08ca4842546b7e298"
+      "checked_sha256": "0ab4b2ee6044cdaee0a2ed712505c499df1d5456fe8eb1a3e68a5a923810cae4"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games-!cn.list",
       "checked_rule_count": 909,
-      "checked_sha256": "97219542a1a4eac76a520bdff33d8f42547bb0b5dde59dc973ff240f5daeb774"
+      "checked_sha256": "eb0ec5205ac792e96b7b8d3d3d686157f34202df10ee4c0d96e458410357694e"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-games@cn.list",
       "checked_rule_count": 40,
-      "checked_sha256": "220cd97f1b773655332f31070395ff2b377dda6785d83618f0abe62dd2827e79"
+      "checked_sha256": "8cd5594d9c8d539d27f87361bd211fa68b68bd47a06ca1e013934b7bc1324a4c"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-!cn.list",
       "checked_rule_count": 466,
-      "checked_sha256": "cf4c15eb90bfa757b45f0334437cbfcf3bf2af8e6d1493ca3b01cdf15e689444"
+      "checked_sha256": "b89604077bd19186e0145afa0f23f25a30250b2e4193afb57116dbfbd0f9e702"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-scholar-cn.list",
       "checked_rule_count": 96,
-      "checked_sha256": "2c975bc9a4bbc766e1865611cccb392ea111b881e0694dcca3f03654b0d70fc0"
+      "checked_sha256": "56dcd19e6408306cbf10df1ed114abf378a98e8d17ce671f6aa3ac717dfe644e"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-social-media-!cn.list",
       "checked_rule_count": 627,
-      "checked_sha256": "d6b284156be62a4abec24097f68da52884aac4bbf4fc95074f4b8c6666fe54b6"
+      "checked_sha256": "3940fc4d585a70b29ca0cf8ff6d05da93c5cf367a9b5c8d5ccf02ecdd27b8a90"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cn.list",
@@ -837,11 +837,6 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/cursor.list",
       "checked_rule_count": 5,
       "checked_sha256": "163435ec43226a0b8a9322048cd132fc65ae20dc4de7a0bcb3b43d87f32e393c"
-    },
-    {
-      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney.list",
-      "checked_rule_count": 225,
-      "checked_sha256": "5cabaa1d65bbbe62dad7d435e66490d0421892359b2cd6587ebb6a2b8c2271da"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney@cn.list",
@@ -856,12 +851,12 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github.list",
       "checked_rule_count": 66,
-      "checked_sha256": "2a19cc9b1611a620fff70ab59102b41e222d914c5d16ddb1cb92d72d10c1dc05"
+      "checked_sha256": "0d4f47cf7050bc4eab31e36915903afd6d35fa6e368f98106ccf15ec2bb257f1"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/google.list",
       "checked_rule_count": 1090,
-      "checked_sha256": "fd3137735a002293c5767dd81bf92e98864a6528788d3567afe44cc859222184"
+      "checked_sha256": "7bc2cc7e267cc4efaf289cc5f342af8032ae73646c71ee37f99a9eeae90251d2"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
@@ -876,7 +871,7 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/microsoft.list",
       "checked_rule_count": 763,
-      "checked_sha256": "f46fba5d4206862123c6b2ed334c5837b4491544664a16dbea20ef55a8830a00"
+      "checked_sha256": "a1399c0744fb2b567ef9caa9c65026faf527a9f215c0998bc1d19209f52fc2b7"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/netflix.list",
@@ -924,6 +919,11 @@
       "checked_sha256": "fb1c0275b0ecc341125687c3d3dea73d006f847ccb463fdc1a9d3167496171f2"
     },
     {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/spotify.list",
+      "checked_rule_count": 28,
+      "checked_sha256": "75fdf65b60e757064eb8d86026ca863b7341af62f58454493f858138a91ce150"
+    },
+    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/tiktok.list",
       "checked_rule_count": 40,
       "checked_sha256": "ee758feb97468bfeb83cd0fceca9983f815021042972757850bffd2e2523f740"
@@ -944,14 +944,14 @@
       "checked_sha256": "0646cbe8857e7b529eb2dbe8f722ca3affbb1021c41e5a476c2427e611fd1ae9"
     },
     {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/z-library.list",
+      "checked_rule_count": 48,
+      "checked_sha256": "cd976a0f8340792f2f84e5a8b7a456251884a42e27dd72fb71ce74510b4be81d"
+    },
+    {
       "url": "https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt",
       "checked_rule_count": 103605,
       "checked_sha256": "98feb944b27998412dff6bbdcbc54709c525d4c699ced920df9b9b29497317f9"
-    },
-    {
-      "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/geosite-spotify.list",
-      "checked_rule_count": 28,
-      "checked_sha256": "75fdf65b60e757064eb8d86026ca863b7341af62f58454493f858138a91ce150"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/local-AcademicTools.list",
