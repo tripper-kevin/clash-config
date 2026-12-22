@@ -203,7 +203,7 @@ proxy-groups:
         - &health-check
           url: https://cp.cloudflare.com/generate_204
           expected-status: 204
-          timeout: 8000
+          timeout: 5000
           max-failed-times: 3
           lazy: true
       type: url-test
