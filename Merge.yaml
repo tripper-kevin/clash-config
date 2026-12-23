@@ -199,38 +199,38 @@ proxy-groups:
   # 地区自动组（共用自动组选项）
   - name: 🇭🇰 香港
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg
-    <<: &auto
-      <<:
-        - *node-filter
-        - &health-check
-          url: https://cp.cloudflare.com/generate_204
-          expected-status: 204
-          timeout: 5000
-          max-failed-times: 3
-          lazy: true
-      type: url-test
-      interval: 1800
-      tolerance: 100
-      empty-fallback: REJECT
+    <<:
+      - *node-filter
+      - &health-check
+        url: https://cp.cloudflare.com/generate_204
+        expected-status: 204
+        timeout: 5000
+        max-failed-times: 5
+        lazy: true
+      - &auto
+        type: url-test
+        interval: 1800
+        tolerance: 100
+        empty-fallback: REJECT
     filter: (?i)(香港|🇭🇰|\bHK\b|Hong ?Kong|HKT)
 
   - name: 🇨🇳 台湾
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg
-    <<: *auto
+    <<: [*node-filter, *health-check, *auto]
     filter: (?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\bTW\b|Taiwan|Taipei|Kaohsiung)
   - name: 🇯🇵 日本
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg
-    <<: *auto
+    <<: [*node-filter, *health-check, *auto]
     filter: (?i)(日本|🇯🇵|\bJP\b|Japan|Tokyo|Osaka|Saitama|Nagoya)
 
   - name: 🇸🇬 新加坡
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg
-    <<: *auto
+    <<: [*node-filter, *health-check, *auto]
     filter: (?i)(新加坡|狮城|獅城|🇸🇬|\bSG\b|Singapore)
 
   - name: 🇺🇸 美国
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg
-    <<: *auto
+    <<: [*node-filter, *health-check, *auto]
     filter: (?i)(美国|美國|🇺🇸|\bUS\b|\bUSA\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)
 
   # 故障转移
