@@ -1,5 +1,5 @@
 {
-  "source_sha256": "35c87816fd31b4dcd76b15544ccbae06eb811ccbb6a93b0e2bc38853a97d0d8a",
+  "source_sha256": "47207b84010bb8a5cb49b19475763b2efed64f24ad588c84ebd94a48445500c7",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -80,7 +80,7 @@
       "not_translated": {
         "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/HongKong.svg",
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
@@ -91,7 +91,7 @@
       "not_translated": {
         "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg",
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
@@ -102,7 +102,7 @@
       "not_translated": {
         "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg",
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
@@ -113,7 +113,7 @@
       "not_translated": {
         "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg",
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
@@ -124,7 +124,7 @@
       "not_translated": {
         "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg",
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
@@ -134,7 +134,7 @@
       "group": "故障转移",
       "not_translated": {
         "lazy": true,
-        "max-failed-times": 3,
+        "max-failed-times": 5,
         "expected-status": 204
       }
     }
@@ -392,7 +392,7 @@
         "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-ai-!cn.list"
       ],
       "source_rule_count": 251,
-      "source_sha256": "762f744094fd6835356944d50052b5fbc39052539e6aa2c9a002daaf20f1a650",
+      "source_sha256": "0de75281f66540afb6fb811e37d42fd345529902fb1c6faa172b9bd91557a0ab",
       "rendered_as": "remote",
       "domain_regex_count": 1
     },
@@ -781,7 +781,7 @@
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-ai-!cn.list",
       "checked_rule_count": 251,
-      "checked_sha256": "762f744094fd6835356944d50052b5fbc39052539e6aa2c9a002daaf20f1a650"
+      "checked_sha256": "0de75281f66540afb6fb811e37d42fd345529902fb1c6faa172b9bd91557a0ab"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/category-communication.list",
