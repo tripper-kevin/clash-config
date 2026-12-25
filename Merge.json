@@ -308,6 +308,7 @@
     "enable": true,
     "listen": "127.0.0.1:53",
     "enhanced-mode": "fake-ip",
+    "cache-algorithm": "arc",
     "fake-ip-range": "198.18.0.1/16",
     "fake-ip-range6": "2001:2::0/64",
     "fake-ip-filter-mode": "blacklist",
@@ -362,6 +363,9 @@
     ],
     "nameserver-policy": {
       "rule-set:anti-ad": "rcode://name_error",
+      "*": [
+        "system"
+      ],
       "+.lan": [
         "system"
       ],
@@ -388,6 +392,10 @@
       ],
       "+.starseek.site": [
         "system"
+      ],
+      "rule-set:oc-cn-domain": [
+        "https://dns.alidns.com/dns-query",
+        "https://doh.pub/dns-query"
       ]
     }
   },

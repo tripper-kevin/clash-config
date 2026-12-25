@@ -1,5 +1,5 @@
 {
-  "source_sha256": "b437fe65f3b220e93406334243a4f3dfa4d0ba4dad05036b4b752006792e4253",
+  "source_sha256": "a664ad6fe441b4012f93fef2fb3634abcc8d45be1fc27e9344d673255c41fc0e",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -1018,6 +1018,9 @@
     "fake-ip-filter: ntp.*.com",
     "fake-ip-filter: rule-set:anti-ad",
     "nameserver-policy: rule-set:anti-ad (requires a domain and system or one IP)",
+    "nameserver-policy: * (requires a domain and system or one IP)",
+    "nameserver-policy: rule-set:oc-cn-domain (requires a domain and system or one IP)",
+    "cache-algorithm",
     "default-nameserver",
     "direct-nameserver-follow-policy",
     "enhanced-mode",
