@@ -218,7 +218,9 @@ class ConversionTests(unittest.TestCase):
             *ip_rule_sets,
             'FINAL,其他',
         ])
-        self.assertFalse(any(row.startswith('IP-CIDR,') for row in rows))
+        self.assertEqual([row for row in rows if row.startswith('IP-CIDR,')], [
+            'IP-CIDR,1.1.1.1/32,软件开发,no-resolve',
+        ])
 
     def test_domain_mrs_uses_category_from_url_and_fetches_once(self):
         config = {'rule-providers': {}, 'rules': ['RULE-SET,oc-cn-domain,DIRECT',

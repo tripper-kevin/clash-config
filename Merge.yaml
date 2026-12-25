@@ -82,7 +82,7 @@ dns:
   fake-ip-range6: 2001:2::0/64
   fake-ip-filter-mode: blacklist
   prefer-h3: false
-  respect-rules: false
+  respect-rules: true
   use-hosts: true
   use-system-hosts: true
   ipv6: true
@@ -108,6 +108,15 @@ dns:
   nameserver: &doh
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
   direct-nameserver-follow-policy: true
   proxy-server-nameserver: *doh
   direct-nameserver: *system-dns
@@ -322,6 +331,7 @@ rules:
   - RULE-SET,oc-cn-domain,DIRECT
 
   # 11 IP规则
+  - IP-CIDR,1.1.1.1/32,软件开发,no-resolve
   - GEOIP,telegram,通信社交,no-resolve
   - GEOIP,facebook,通信社交,no-resolve
   - GEOIP,twitter,通信社交,no-resolve
