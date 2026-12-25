@@ -369,6 +369,9 @@
       ],
       "captive.apple.com": [
         "system"
+      ],
+      "+.starseek.site": [
+        "system"
       ]
     }
   },
