@@ -257,7 +257,7 @@ rules:
   - DOMAIN,captive.apple.com,DIRECT
   - RULE-SET,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
-  - DOMAIN-SUFFIX,starseek.site,DIRECT'
+  - DOMAIN-SUFFIX,starseek.site,DIRECT
   - RULE-SET,anti-ad,REJECT
 
   # 02 特殊分流
