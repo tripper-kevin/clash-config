@@ -1,5 +1,5 @@
 {
-  "source_sha256": "89ec1952ebf589d547dcebf1e1c47b46edd99fe61e2a7868528210795521657d",
+  "source_sha256": "943ca19da55c134332b24616c0df128b0bd36792042263f6fb5778fb70c222fe",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -637,11 +637,11 @@
     {
       "category": "apple",
       "policy": "Apple",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
       "provider": "apple",
       "source_format": "mrs",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
       ],
       "source_rule_count": 1668,
       "source_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f",
@@ -730,11 +730,6 @@
   ],
   "checked_sources": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
-      "checked_rule_count": 1668,
-      "checked_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f"
-    },
-    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5404,
       "checked_sha256": "578379b5822225da01fbb312eeee9dda9bfa4775a026c413bd6204aaa7c2781c"
@@ -768,6 +763,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/twitter.list",
       "checked_rule_count": 20,
       "checked_sha256": "8fd85f819716e03359488e22cc0e0f8cec705c78670d5dc8b17ff375b6cb69d3"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
+      "checked_rule_count": 1668,
+      "checked_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/atlassian.list",

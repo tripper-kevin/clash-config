@@ -350,6 +350,12 @@
     ],
     "nameserver-policy": {
       "rule-set:anti-ad": "rcode://name_error",
+      "+.lan": [
+        "system"
+      ],
+      "+.arpa": [
+        "system"
+      ],
       "+.tsinghua.edu.cn": [
         "system"
       ],
