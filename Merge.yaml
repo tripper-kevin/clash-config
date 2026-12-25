@@ -196,6 +196,7 @@ proxy-groups:
   - name: 其他
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg
     <<: *business-direct
+    default-selected: 🇭🇰 香港
 
   - name: 节点选择
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg
@@ -337,7 +338,7 @@ rules:
   - GEOIP,twitter,通信社交,no-resolve
   - GEOIP,netflix,流媒体,no-resolve
   - GEOIP,google,Google,no-resolve
-  - GEOIP,CN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
 
   # 12 最终兜底
   - MATCH,其他

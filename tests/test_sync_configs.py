@@ -212,10 +212,11 @@ class ConversionTests(unittest.TestCase):
         ip_rule_sets = [
             f"RULE-SET,{sources['GEOIP', name][0]},{policy},no-resolve"
             for name, policy in [('facebook', '通信社交'), ('twitter', '通信社交'),
-                                 ('netflix', '流媒体'), ('google', 'Google'), ('cn', 'DIRECT')]
+                                 ('netflix', '流媒体'), ('google', 'Google')]
         ]
         self.assertEqual(rows[-6:], [
             *ip_rule_sets,
+            f"RULE-SET,{sources['GEOIP', 'cn'][0]},DIRECT",
             'FINAL,其他',
         ])
         self.assertEqual([row for row in rows if row.startswith('IP-CIDR,')], [
