@@ -537,7 +537,7 @@
     },
     {
       "type": "select",
-      "default-selected": "DIRECT",
+      "default-selected": "🇭🇰 香港",
       "proxies": [
         "🇭🇰 香港",
         "🇨🇳 台湾",
@@ -724,7 +724,7 @@
     "GEOIP,twitter,通信社交,no-resolve",
     "GEOIP,netflix,流媒体,no-resolve",
     "GEOIP,google,Google,no-resolve",
-    "GEOIP,CN,DIRECT,no-resolve",
+    "GEOIP,CN,DIRECT",
     "MATCH,其他"
   ],
   "profile": {
