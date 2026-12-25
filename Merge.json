@@ -331,8 +331,6 @@
       "+.tsinghua.edu.cn",
       "+.starseek.site",
       "+.qq.com",
-      "+.huggingface.co",
-      "+.hf.co",
       "rule-set:anti-ad"
     ],
     "default-nameserver": [

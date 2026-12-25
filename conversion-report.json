@@ -1,5 +1,5 @@
 {
-  "source_sha256": "89993d98449d66e29d3132a4caf3bf4ea18762ef0aa5170a6e3332ffe782e749",
+  "source_sha256": "89ec1952ebf589d547dcebf1e1c47b46edd99fe61e2a7868528210795521657d",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -637,15 +637,15 @@
     {
       "category": "apple",
       "policy": "Apple",
-      "source_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/apple.list",
+      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
       "provider": "apple",
       "source_format": "mrs",
       "urls": [
-        "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/geosite-apple.list"
+        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list"
       ],
       "source_rule_count": 1668,
       "source_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f",
-      "rendered_as": "mirror"
+      "rendered_as": "remote"
     },
     {
       "category": "cn",
@@ -729,6 +729,11 @@
     }
   ],
   "checked_sources": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/apple.list",
+      "checked_rule_count": 1668,
+      "checked_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f"
+    },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5404,
@@ -948,11 +953,6 @@
       "url": "https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt",
       "checked_rule_count": 104581,
       "checked_sha256": "fd3daf0b73296b0ca42af90993b5eea452cdb80a3912daa000b72fd04ea58e2b"
-    },
-    {
-      "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/geosite-apple.list",
-      "checked_rule_count": 1668,
-      "checked_sha256": "19fff730dcb7b95aabb78a38062c9e6959c5a1b8a5f12ea9c2f5f1d1b21ebe2f"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/local-AcademicTools.list",
