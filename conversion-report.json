@@ -1,5 +1,5 @@
 {
-  "source_sha256": "943ca19da55c134332b24616c0df128b0bd36792042263f6fb5778fb70c222fe",
+  "source_sha256": "f6d8bba63e825b34ef8a0c3af06466838a1289a4bfff4534499961f1e8731e25",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -1023,6 +1023,7 @@
     "enhanced-mode",
     "fake-ip-range",
     "fake-ip-range6",
+    "fallback-filter",
     "listen",
     "prefer-h3",
     "respect-rules",
