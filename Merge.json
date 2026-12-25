@@ -394,8 +394,7 @@
         "system"
       ],
       "rule-set:oc-cn-domain": [
-        "https://dns.alidns.com/dns-query",
-        "https://doh.pub/dns-query"
+        "system"
       ]
     }
   },
