@@ -133,7 +133,7 @@ dns:
     connectivitycheck.android.com: *system-dns
     captive.apple.com: *system-dns
     +.starseek.site: *system-dns
-    rule-set:oc-cn-domain: *doh
+    rule-set:oc-cn-domain: *system-dns
 proxy-groups:
   # 业务策略组
   - name: 人工智能
