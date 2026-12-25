@@ -78,6 +78,7 @@ dns:
   enable: true
   listen: 127.0.0.1:53
   enhanced-mode: fake-ip
+  cache-algorithm: arc
   fake-ip-range: 198.18.0.1/16
   fake-ip-range6: 2001:2::0/64
   fake-ip-filter-mode: blacklist
@@ -122,6 +123,7 @@ dns:
   direct-nameserver: *system-dns
   nameserver-policy:
     rule-set:anti-ad: rcode://name_error
+    '*': *system-dns
     +.lan: *system-dns
     +.arpa: *system-dns
     +.tsinghua.edu.cn: *system-dns
@@ -131,6 +133,7 @@ dns:
     connectivitycheck.android.com: *system-dns
     captive.apple.com: *system-dns
     +.starseek.site: *system-dns
+    rule-set:oc-cn-domain: *doh
 proxy-groups:
   # 业务策略组
   - name: 人工智能
