@@ -216,7 +216,7 @@ class ConversionTests(unittest.TestCase):
         ]
         self.assertEqual(rows[-6:], [
             *ip_rule_sets,
-            f"RULE-SET,{sources['GEOIP', 'cn'][0]},DIRECT",
+            f"RULE-SET,{sources['GEOIP', 'cn'][0]},DIRECT,no-resolve",
             'FINAL,其他',
         ])
         self.assertEqual([row for row in rows if row.startswith('IP-CIDR,')], [
