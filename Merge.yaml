@@ -138,7 +138,7 @@ proxy-groups:
   - name: 默认代理
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg
     type: select
-    default-selected: 🇭🇰 香港
+    default-selected: 自动选择
     proxies:
       - 🇭🇰 香港
       - 🇯🇵 日本
