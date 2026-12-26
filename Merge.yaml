@@ -233,33 +233,33 @@ proxy-groups:
         interval: 1800
         tolerance: 100
         empty-fallback: REJECT
-    filter: (?i)(香港|🇭🇰|\bHK\b|Hong ?Kong|HKT)
+    filter: '(?i)(香港|🇭🇰|(^|[^A-Za-z])HKG?([^A-Za-z]|$)|Hong\s*Kong|HKT)'
 
   - name: 🇨🇳 台湾
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/China.svg
     <<: [*node-filter, *health-check, *auto]
-    filter: (?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\bTW\b|Taiwan|Taipei|Kaohsiung)
+    filter: '(?i)(台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|(^|[^A-Za-z])TWN?([^A-Za-z]|$)|Taiwan|Taipei|Kaohsiung)'
   - name: 🇯🇵 日本
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Japan.svg
     <<: [*node-filter, *health-check, *auto]
-    filter: (?i)(日本|🇯🇵|\bJP\b|Japan|Tokyo|Osaka|Saitama|Nagoya)
+    filter: '(?i)(日本|东京|東京|大阪|京都|🇯🇵|(^|[^A-Za-z])JPN?([^A-Za-z]|$)|Japan|Tokyo|Osaka|Saitama|Nagoya)'
 
   - name: 🇸🇬 新加坡
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Singapore.svg
     <<: [*node-filter, *health-check, *auto]
-    filter: (?i)(新加坡|狮城|獅城|🇸🇬|\bSG\b|Singapore)
+    filter: '(?i)(新加坡|狮城|獅城|🇸🇬|(^|[^A-Za-z])SGP?([^A-Za-z]|$)|Singapore)'
 
   - name: 🇺🇸 美国
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/America.svg
     <<: [*node-filter, *health-check, *auto]
-    filter: (?i)(美国|美國|🇺🇸|\bUS\b|\bUSA\b|United ?States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)
+    filter: '(?i)(美国|美國|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|America|🇺🇸|(^|[^A-Za-z])USA?([^A-Za-z]|$)|United\s*States|Los ?Angeles|San ?Jose|Seattle|Dallas|New ?York|Chicago|Ashburn)'
 
   # 自动选择（香港、台湾、日本、新加坡）
   - name: 自动选择
     hidden: true
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Auto.svg
     <<: [*node-filter, *health-check, *auto]
-    filter: '(?i)(香港|🇭🇰|\bHK\b|Hong ?Kong|HKT|台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\bTW\b|Taiwan|Taipei|Kaohsiung|日本|🇯🇵|\bJP\b|Japan|Tokyo|Osaka|Saitama|Nagoya|新加坡|狮城|獅城|🇸🇬|\bSG\b|Singapore)'
+    filter: '(?i)(香港|🇭🇰|(^|[^A-Za-z])HKG?([^A-Za-z]|$)|Hong\s*Kong|HKT|台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|(^|[^A-Za-z])TWN?([^A-Za-z]|$)|Taiwan|Taipei|Kaohsiung|日本|东京|東京|大阪|京都|🇯🇵|(^|[^A-Za-z])JPN?([^A-Za-z]|$)|Japan|Tokyo|Osaka|Saitama|Nagoya|新加坡|狮城|獅城|🇸🇬|(^|[^A-Za-z])SGP?([^A-Za-z]|$)|Singapore)'
 
 rules:
   # 01 基础网络与广告拦截
