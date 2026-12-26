@@ -287,6 +287,13 @@
       "format": "mrs",
       "interval": 86400,
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
+    },
+    "gfw": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs"
     }
   },
   "hosts": {
@@ -569,7 +576,7 @@
     },
     {
       "type": "select",
-      "default-selected": "🇭🇰 香港",
+      "default-selected": "DIRECT",
       "proxies": [
         "🇭🇰 香港",
         "🇨🇳 台湾",
@@ -770,6 +777,7 @@
     "RULE-SET,microsoft,Microsoft",
     "RULE-SET,apple,Apple",
     "RULE-SET,oc-cn-domain,DIRECT",
+    "RULE-SET,gfw,默认代理",
     "IP-CIDR,1.1.1.1/32,软件开发,no-resolve",
     "GEOIP,telegram,通信社交,no-resolve",
     "GEOIP,facebook,通信社交,no-resolve",

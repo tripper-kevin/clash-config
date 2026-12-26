@@ -1,5 +1,5 @@
 {
-  "source_sha256": "ca714a6746d1f3967510ee714e14ffa95f1962d101dcf62ca428f0609b6dc73f",
+  "source_sha256": "8725a1d33c08a338c329049a6da191c0ea4d0af5d8024b4e4eeb519984ce3a0a",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -679,6 +679,19 @@
       "domain_regex_count": 3
     },
     {
+      "category": "gfw",
+      "policy": "默认代理",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/gfw.list",
+      "provider": "gfw",
+      "source_format": "mrs",
+      "urls": [
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/gfw.list"
+      ],
+      "source_rule_count": 4475,
+      "source_sha256": "48e4d2cfd443a1922309ae6e43b266051a1895e3add1c1f121419ab4bb7aa676",
+      "rendered_as": "remote"
+    },
+    {
       "category": "geoip:telegram",
       "policy": "通信社交",
       "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/telegram.list",
@@ -860,6 +873,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/disney@cn.list",
       "checked_rule_count": 1,
       "checked_sha256": "2108e0273747948d00ecb7d2a709c66e9f079e2ab54b9394cd87ba5bd833f354"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/gfw.list",
+      "checked_rule_count": 4475,
+      "checked_sha256": "48e4d2cfd443a1922309ae6e43b266051a1895e3add1c1f121419ab4bb7aa676"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/github-copilot.list",
