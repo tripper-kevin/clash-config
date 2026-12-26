@@ -1,7 +1,13 @@
 {
-  "source_sha256": "bd59c994d84ff505d9c16ee6f110cf46a4868a658f623fca3b8eb67e34603498",
+  "source_sha256": "be4dc9dc29c09f944b4e12397041c08d1469ced329a238eb5073d213480555a8",
   "skipped_rules": [],
   "group_differences": [
+    {
+      "group": "默认代理",
+      "not_translated": {
+        "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg"
+      }
+    },
     {
       "group": "人工智能",
       "not_translated": {
@@ -69,9 +75,9 @@
       }
     },
     {
-      "group": "节点选择",
+      "group": "手动选择",
       "not_translated": {
-        "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg",
+        "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Static.svg",
         "exclude-type": "direct"
       }
     },

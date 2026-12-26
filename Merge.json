@@ -400,6 +400,21 @@
   },
   "proxy-groups": [
     {
+      "name": "默认代理",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg",
+      "type": "select",
+      "default-selected": "🇭🇰 香港",
+      "proxies": [
+        "🇭🇰 香港",
+        "🇯🇵 日本",
+        "🇨🇳 台湾",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "手动选择",
+        "自动选择"
+      ]
+    },
+    {
       "name": "人工智能",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/OpenAI.svg",
       "type": "select",
@@ -409,7 +424,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ]
     },
     {
@@ -421,7 +437,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ],
       "name": "软件开发",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg"
@@ -435,7 +452,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ],
       "name": "通信社交",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg"
@@ -449,7 +467,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ],
       "name": "流媒体",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/YouTube.svg"
@@ -463,7 +482,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择",
+        "手动选择",
+        "自动选择",
         "DIRECT"
       ],
       "name": "学术资源",
@@ -478,7 +498,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ],
       "name": "科研工具",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/wikipedia.svg"
@@ -492,7 +513,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择",
+        "手动选择",
+        "自动选择",
         "DIRECT"
       ],
       "name": "游戏平台",
@@ -507,7 +529,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择"
+        "手动选择",
+        "自动选择"
       ],
       "name": "Google",
       "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Google.svg"
@@ -521,7 +544,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择",
+        "手动选择",
+        "自动选择",
         "DIRECT"
       ],
       "name": "Apple",
@@ -536,7 +560,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择",
+        "手动选择",
+        "自动选择",
         "DIRECT"
       ],
       "name": "Microsoft",
@@ -551,7 +576,8 @@
         "🇯🇵 日本",
         "🇸🇬 新加坡",
         "🇺🇸 美国",
-        "节点选择",
+        "手动选择",
+        "自动选择",
         "DIRECT"
       ],
       "name": "其他",
@@ -561,8 +587,8 @@
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": "(?i)(流量|剩余|到期|过期|套餐|订阅|官网|公告|客服|群组|网址|更新|重置|重启|维护|工单|邮箱|请勿|定位|返利|返佣|佣金|续费|免费|体验|付费|月结|追剧|办公与学习)",
-      "name": "节点选择",
-      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg",
+      "name": "手动选择",
+      "icon": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Static.svg",
       "type": "select",
       "default-selected": "自动选择",
       "proxies": [
