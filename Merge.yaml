@@ -64,6 +64,7 @@ rule-providers:
   microsoft: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs}
   apple: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs}
   oc-cn-domain: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs}
+  gfw: {<<: *domain-mrs, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs}
 hosts:
   # 解决谷歌商店无法下载更新
   'services.googleapis.cn': 'services.googleapis.com'
@@ -207,7 +208,6 @@ proxy-groups:
   - name: 其他
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Stack.svg
     <<: *business-direct
-    default-selected: 🇭🇰 香港
 
   - name: 手动选择
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Static.svg
@@ -347,8 +347,9 @@ rules:
   - RULE-SET,microsoft,Microsoft
   - RULE-SET,apple,Apple
 
-  # 10 国内通用
+  # 10 国内直连与 GFW 分流
   - RULE-SET,oc-cn-domain,DIRECT
+  - RULE-SET,gfw,默认代理
 
   # 11 IP规则
   - IP-CIDR,1.1.1.1/32,软件开发,no-resolve
