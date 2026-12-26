@@ -1,5 +1,5 @@
 {
-  "source_sha256": "0b3dec50dab7c8265c3145791061a0469c42d841dc5b0bcddc3a5d7319a9ac24",
+  "source_sha256": "6427a322684693ea6d23628c420e65fc793fc17c126140ceb02ce6b2c9354460",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -145,14 +145,6 @@
         "expected-status": 204,
         "empty-fallback": "REJECT",
         "exclude-type": "direct"
-      }
-    },
-    {
-      "group": "故障转移",
-      "not_translated": {
-        "lazy": true,
-        "max-failed-times": 5,
-        "expected-status": 204
       }
     }
   ],
