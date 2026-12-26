@@ -212,10 +212,6 @@ proxy-groups:
   - name: 手动选择
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Static.svg
     type: select
-    default-selected: 自动选择
-    proxies:
-      - 自动选择
-      - 故障转移
     <<: &node-filter
       include-all: true
       exclude-type: direct
@@ -264,19 +260,6 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Auto.svg
     <<: [*node-filter, *health-check, *auto]
     filter: '(?i)(香港|🇭🇰|\bHK\b|Hong ?Kong|HKT|台湾|台灣|臺灣|台北|臺北|高雄|🇹🇼|\bTW\b|Taiwan|Taipei|Kaohsiung|日本|🇯🇵|\bJP\b|Japan|Tokyo|Osaka|Saitama|Nagoya|新加坡|狮城|獅城|🇸🇬|\bSG\b|Singapore)'
-
-  # 故障转移
-  - name: 故障转移
-    type: fallback
-    proxies:
-      - 🇭🇰 香港
-      - 🇨🇳 台湾
-      - 🇯🇵 日本
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-    <<: *health-check
-    interval: 600
-    hidden: true
 
 rules:
   # 01 基础网络与广告拦截
