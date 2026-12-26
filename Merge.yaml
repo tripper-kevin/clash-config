@@ -137,16 +137,18 @@ dns:
 proxy-groups:
   - name: 默认代理
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg
-    type: select
+    <<: &business
+      type: select
+      default-selected: 🇸🇬 新加坡
+      proxies:
+        - 🇭🇰 香港
+        - 🇨🇳 台湾
+        - 🇯🇵 日本
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 手动选择
+        - 自动选择
     default-selected: 自动选择
-    proxies:
-      - 🇭🇰 香港
-      - 🇯🇵 日本
-      - 🇨🇳 台湾
-      - 🇸🇬 新加坡
-      - 🇺🇸 美国
-      - 手动选择
-      - 自动选择
 
   # 业务策略组
   - name: 人工智能
@@ -162,17 +164,7 @@ proxy-groups:
       - 自动选择
   - name: 软件开发
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/GitHub.svg
-    <<: &business
-      type: select
-      default-selected: 🇸🇬 新加坡
-      proxies:
-        - 🇭🇰 香港
-        - 🇨🇳 台湾
-        - 🇯🇵 日本
-        - 🇸🇬 新加坡
-        - 🇺🇸 美国
-        - 手动选择
-        - 自动选择
+    <<: *business
   - name: 通信社交
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Telegram.svg
     <<: *business
