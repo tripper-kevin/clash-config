@@ -122,12 +122,65 @@ class ConversionTests(unittest.TestCase):
                'direct-nameserver': ['192.0.2.2', 'https://local.test/query'], 'prefer-h3': False}
         report = {}
         self.assertEqual(sync.render_dns({'dns': dns}, report, []), [
-            'proxy-dns-server = https://node.test/query,192.0.2.1',
+            'proxy-dns-server = https://node.test/query,192.0.2.1', 'dns-direct-system = false',
             'direct-dns-server = 192.0.2.2,https://local.test/query'])
         self.assertEqual(report['dns_not_translated'], ['prefer-h3'])
         for key in ('proxy-server-nameserver', 'direct-nameserver'):
             with self.assertRaises(ValueError):
                 sync.render_dns({'dns': {key: 'system\n[Rule]'}}, {}, [])
+
+    def test_template_dns_matches_shadowrocket_policy(self):
+        config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
+        dns = config['dns']
+        self.assertFalse({'listen', 'fallback', 'fallback-filter', 'fallback-lazy-query'} & dns.keys())
+        self.assertTrue(dns['direct-nameserver-follow-policy'])
+        self.assertEqual(dns['nameserver-policy']['rule-set:oc-cn-domain'], dns['direct-nameserver'])
+        before = json.dumps(config)
+        sources = {('GEOSITE', 'private'): ('https://test.test/private.list',
+                   'DOMAIN,router.test\nDOMAIN-SUFFIX,lan\nDOMAIN-REGEX,^[a-z]+$\n')}
+        hosts, report = [], {}
+        general = sync.render_dns(config, report, hosts, geo_sources=sources)
+        self.assertEqual(json.dumps(config), before)
+        self.assertIn('dns-server = https://1.1.1.1/dns-query#proxy,https://8.8.8.8/dns-query#proxy', general)
+        self.assertIn('fallback-dns-server = https://8.8.8.8/dns-query#proxy', general)
+        self.assertIn('dns-direct-system = false', general)
+        for key in ('direct-dns-server', 'proxy-dns-server'):
+            self.assertIn(key + ' = https://dns.alidns.com/dns-query,https://doh.pub/dns-query', general)
+        real = next(line for line in general if line.startswith('always-real-ip = '))
+        self.assertEqual(set(real.split(' = ')[1].split(',')), {
+            'router.test', 'lan', '*.lan', '*.cn', 'qq.com', '*.qq.com', 'starseek.site', '*.starseek.site'})
+        for name in ['router.test', 'lan', '*.lan', 'tsinghua.edu.cn', '*.tsinghua.edu.cn',
+                     'starseek.site', '*.starseek.site', 'captive.apple.com']:
+            self.assertIn(name + ' = server:system', hosts)
+        self.assertNotIn('* = server:system', hosts)
+        self.assertNotIn('*.cn = server:system', hosts)
+        self.assertTrue(any('DOMAIN-REGEX' in x for x in report['dns_not_translated']))
+        self.assertTrue(any('anti-ad' in x for x in report['dns_not_translated']))
+        self.assertTrue(any('oc-cn-domain' in x for x in report['dns_approximations']))
+
+    def test_private_dns_reuses_download_and_preserves_fixed_hosts(self):
+        config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
+        config['rules'] = ['RULE-SET,private,DIRECT', 'MATCH,DIRECT']
+        with patch.object(sync, 'fetch', return_value='DOMAIN-SUFFIX,lan\nDOMAIN,router.lan\n') as fetch:
+            sources = sync.load_geo_sources(config)
+            hosts = ['router.lan = 192.0.2.20']
+            sync.render_dns(config, {}, hosts, geo_sources=sources)
+            fetch.assert_called_once()
+        self.assertNotIn('router.lan = server:system', hosts)
+        self.assertIn('*.lan = server:system', hosts)
+        for bad in ({}, {('GEOSITE', 'private'): ('test', 'DOMAIN,sample;bad')}):
+            with self.assertRaises(ValueError):
+                sync.render_dns(config, {}, [], geo_sources=bad)
+
+    def test_explicit_backup_and_unrelated_doh_are_preserved(self):
+        dns = {'nameserver': ['https://resolver.test/dns-query'], 'respect-rules': True,
+               'fallback': ['https://backup.test/query']}
+        self.assertEqual(sync.render_dns({'dns': dns}, {}, []), [
+            'dns-server = https://resolver.test/dns-query', 'fallback-dns-server = https://backup.test/query'])
+        dns['nameserver'] = sorted(sync.FOREIGN_DOH)
+        lines = sync.render_dns({'dns': dns}, {}, [])
+        self.assertEqual([s for s in lines if s.startswith('fallback-')], [
+            'fallback-dns-server = https://backup.test/query'])
 
     def test_dns_omissions_and_conflicts(self):
         self.assertEqual(sync.render_dns({}, {}, []), [])
@@ -221,6 +274,7 @@ class ConversionTests(unittest.TestCase):
         ])
         self.assertEqual([row for row in rows if row.startswith('IP-CIDR,')], [
             'IP-CIDR,1.1.1.1/32,软件开发,no-resolve',
+            'IP-CIDR,8.8.8.8/32,Google,no-resolve',
         ])
 
     def test_domain_mrs_uses_category_from_url_and_fetches_once(self):

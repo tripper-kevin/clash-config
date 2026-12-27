@@ -14,8 +14,8 @@ def generate_script(config):
     payload = json.dumps(json.dumps(config, ensure_ascii=False, allow_nan=False), ensure_ascii=True)
     return '''// Generated from Merge.yaml. Edit the YAML source, not this file.
 // FlClash / clients supporting JavaScript main(config) profile overrides.
-// Objects merge recursively; arrays and scalar values from the YAML replace
-// subscription values. Subscription proxies/providers survive if not overridden.
+// An enabled DNS block replaces subscription DNS in full. Other objects merge
+// recursively. Arrays and scalars replace subscription values.
 function main(config) {
   "use strict";
   function isObject(value) {
@@ -47,7 +47,12 @@ function main(config) {
   function clone(value) {
     return merge(undefined, value);
   }
-  return merge(config, patch);
+  const result = merge(config, patch);
+  if (isObject(patch.dns) && patch.dns.enable === true) {
+    // Do not inherit the subscription's listener, fallback or DNS policies.
+    result.dns = clone(patch.dns);
+  }
+  return result;
 }
 '''
 

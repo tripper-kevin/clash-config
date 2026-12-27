@@ -137,9 +137,17 @@ def resolve_geo_rule(config, parts):
     raise ValueError(f'Unmapped rule provider: {name} (expected a MetaCubeX domain MRS)')
 
 
+def uses_private_dns(dns):
+    return ('rule-set:private' in dns.get('fake-ip-filter', []) or
+            'rule-set:private' in dns.get('nameserver-policy', {}))
+
+
 def load_geo_sources(config):
-    categories = sorted({key for rule in config['rules']
-                         if (key := resolve_geo_rule(config, [p.strip() for p in rule.split(',')]))})
+    categories = {key for rule in config['rules']
+                  if (key := resolve_geo_rule(config, [p.strip() for p in rule.split(',')]))}
+    if uses_private_dns(config.get('dns') or {}):
+        if resolve_geo_rule(config, ['RULE-SET', 'private']) == ('GEOSITE', 'private'):
+            categories.add(('GEOSITE', 'private'))
 
     def load(key):
         try:
@@ -148,7 +156,7 @@ def load_geo_sources(config):
             raise ValueError(f'Could not load official {key[0]} {key[1]}: {error}') from error
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        return {key: source for key, source in pool.map(load, categories) if source is not None}
+        return {key: source for key, source in pool.map(load, sorted(categories)) if source is not None}
 
 
 def is_domain_rule(row):
@@ -459,7 +467,36 @@ def dns_domains(name):
     return [root, '*.' + root] if suffix else [name]
 
 
-def render_dns(config, report, host_lines):
+# Only the two foreign resolvers in this template use Shadowrocket DNS-over-PROXY.
+# Do not forward arbitrary Mihomo URL fragments or apply this to node lookups.
+FOREIGN_DOH = {'https://1.1.1.1/dns-query', 'https://8.8.8.8/dns-query'}
+
+
+def private_dns_domains(config, geo_sources, skipped):
+    if resolve_geo_rule(config, ['RULE-SET', 'private']) != ('GEOSITE', 'private'):
+        return []
+    source = geo_sources.get(('GEOSITE', 'private'))
+    if not source:
+        raise ValueError('Missing private DNS list for Shadowrocket')
+    url, body = source
+    check_geosite('private', url, body)
+    domains = []
+    for row in entries(body):
+        kind, _, name = row.partition(',')
+        if kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
+            skipped.append(f'private DNS: {row}')
+            continue
+        if not host_domain(name):
+            raise ValueError(f'Invalid private DNS domain: {name!r}')
+        domains.append(name)
+        if kind == 'DOMAIN-SUFFIX':
+            domains.append('*.' + name)
+    if not domains:
+        raise ValueError('No usable private DNS domains')
+    return list(dict.fromkeys(domains))
+
+
+def render_dns(config, report, host_lines, *, geo_sources=None):
     dns = config.get('dns', {})
     skipped = report['dns_not_translated'] = []
     if not dns or dns.get('enable') is False:
@@ -467,11 +504,25 @@ def render_dns(config, report, host_lines):
             skipped.append('dns.enable=false (client DNS defaults apply)')
         return []
     general = []
+    notes = report.setdefault('dns_approximations', [])
+    private = []
+    if uses_private_dns(dns):
+        private = private_dns_domains(config, geo_sources or {}, skipped)
+        if private:
+            notes.append(f'Expanded {len(private)} private DNS patterns from the classical list.')
     server_keys = {'nameserver': 'dns-server', 'fallback': 'fallback-dns-server',
                    'proxy-server-nameserver': 'proxy-dns-server'}
     for key, target in server_keys.items():
         if dns.get(key):
-            general.append(target + ' = ' + ','.join(dns_servers(dns[key])))
+            servers = dns_servers(dns[key])
+            if key == 'nameserver' and dns.get('respect-rules') is True and set(servers) == FOREIGN_DOH:
+                servers = [server + '#proxy' for server in servers]
+                notes.append('Foreign DoH uses the default Shadowrocket proxy, not per-IP Mihomo groups.')
+                if not dns.get('fallback'):
+                    # Omitting the backup can let Shadowrocket retry via system DNS.
+                    general.append('fallback-dns-server = ' + servers[-1])
+                    notes.append('Shadowrocket retries the last foreign DoH via #proxy as its explicit backup.')
+            general.append(target + ' = ' + ','.join(servers))
     if 'ipv6' in dns:
         if not isinstance(dns['ipv6'], bool):
             raise ValueError('dns.ipv6 must be boolean')
@@ -481,13 +532,21 @@ def render_dns(config, report, host_lines):
         if direct == ['system']:
             general.append('dns-direct-system = true')
         else:
+            general.append('dns-direct-system = false')
             general.append('direct-dns-server = ' + ','.join(direct))
 
     real = []
     if (dns.get('enhanced-mode') == 'fake-ip'
             and dns.get('fake-ip-filter-mode', 'blacklist') == 'blacklist'):
         for item in dns.get('fake-ip-filter', []):
-            domains = dns_domains(item)
+            if item == 'rule-set:private':
+                domains = private
+            elif (item == 'rule-set:oc-cn-domain' and
+                  resolve_geo_rule(config, ['RULE-SET', 'oc-cn-domain']) == ('GEOSITE', 'cn')):
+                domains = ['*.cn', 'qq.com', '*.qq.com']
+                notes.append('always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com.')
+            else:
+                domains = dns_domains(item)
             if not domains:
                 skipped.append(f'fake-ip-filter: {item}')
             real.extend(domains)
@@ -498,7 +557,11 @@ def render_dns(config, report, host_lines):
 
     occupied = {line.split(' = ')[0].lower() for line in host_lines}
     for name, value in dns.get('nameserver-policy', {}).items():
-        domains = dns_domains(name)
+        domains = private if name == 'rule-set:private' else dns_domains(name)
+        if (name == 'rule-set:oc-cn-domain' and value == dns.get('direct-nameserver')
+                and 'RULE-SET,oc-cn-domain,DIRECT' in config.get('rules', [])):
+            notes.append('CN domains rely on DIRECT domain routing and direct-dns-server instead of a DNS policy.')
+            continue
         servers = value if isinstance(value, list) else [value]
         server = servers[0] if len(servers) == 1 else None
         if server != 'system':
@@ -522,7 +585,7 @@ def render_dns(config, report, host_lines):
 
 
 def conversion_summary(config, report, general):
-    manual, approximate, unverified = [], [], []
+    manual, approximate, unverified = [], list(report.get('dns_approximations', [])), []
     if any(p.get('interval') for p in config.get('rule-providers', {}).values()):
         manual.append('Set the configuration update interval in Shadowrocket. Per-provider schedules are not exported.')
     if config.get('geo-auto-update'):
@@ -533,6 +596,8 @@ def conversion_summary(config, report, general):
         approximate.append('Text rule lists replace MRS files. Matching may differ.')
     if any(item['type'] != 'host' for item in report['host_conversions']):
         approximate.append('Blocked hosts use REJECT instead of a DNS sinkhole.')
+    if any(line.startswith('fallback-dns-server = ') and '#proxy' in line for line in general):
+        unverified.append('Confirm fallback DNS-over-PROXY behavior on the target version of Shadowrocket.')
     if 'prefer-h3' in report['dns_not_translated']:
         unverified.append('prefer-h3 has no verified equivalent. DoH URLs are unchanged.')
     if report['skipped_hosts']:
@@ -574,10 +639,10 @@ def build():
                 raise ValueError(f'Explicit node {policy!r} needs a subscription mapping')
     host_lines, host_rules = render_hosts(config, report)
     has_fixed_hosts = bool(host_lines)
-    general = render_dns(config, report, host_lines)
+    geo_sources = load_geo_sources(config)
+    general = render_dns(config, report, host_lines, geo_sources=geo_sources)
     report['unmapped_top_level'] = sorted(set(config) - {'dns', 'hosts', 'proxy-groups', 'rules', 'rule-providers'})
     report['notes'].append('Provider refresh intervals and caches are managed by Shadowrocket.')
-    geo_sources = load_geo_sources(config)
     rules, checked, rule_files = render_rules(config, mapping, policies, report, root=ROOT, geo_sources=geo_sources)
     rules = list(dict.fromkeys([*host_rules, *rules]))
     urls = sorted({r.split(',')[1] for r in rules if r.startswith('RULE-SET,')})

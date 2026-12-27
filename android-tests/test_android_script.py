@@ -50,6 +50,17 @@ class AndroidScriptTests(unittest.TestCase):
         self.assertEqual(result['dns'], {'nameserver': ['new'], 'cache-algorithm': 'arc', 'ipv6': False})
         self.assertEqual(result['profile'], {'other': True, 'store-selected': True})
 
+    def test_enabled_dns_replaces_subscription_dns_without_mutating_it(self):
+        patch = yaml.safe_load((ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
+        old = {'listen': '0.0.0.0:5454', 'fallback': ['system'], 'fallback-filter': {'geoip': True},
+               'fallback-lazy-query': True, 'nameserver-policy': {'unwanted.test': 'system'}}
+        base = {'dns': old, 'proxies': [{'name': 'sample'}]}
+        result = apply(patch, base)
+        self.assertEqual(result['result']['dns'], patch['dns'])
+        self.assertEqual(result['result']['proxies'], base['proxies'])
+        self.assertEqual(result['twice'], result['result'])
+        self.assertTrue(result['unchanged'])
+
     def test_provider_only_subscription_and_special_strings(self):
         text = "引号\" \\ ${doNotExecute()} \u2028 \u2029"
         patch = {'dns': {'nameserver': [text]}}

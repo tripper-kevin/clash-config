@@ -74,10 +74,10 @@ hosts:
   '+.mcdn.bilivideo.cn': ['0.0.0.0']
   '+.edge.mountaintoys.cn': ['0.0.0.0']
   '+.h2.smtcdns.net': ['0.0.0.0']
-#DNS规则，适配清华校园网
+# DNS 配置
 dns:
   enable: true
-  listen: 127.0.0.1:53
+  ipv6: true
   enhanced-mode: fake-ip
   cache-algorithm: arc
   fake-ip-range: 198.18.0.1/16
@@ -87,60 +87,55 @@ dns:
   respect-rules: true
   use-hosts: true
   use-system-hosts: true
-  ipv6: true
+
+  # 真实 IP 例外
   fake-ip-filter:
-    - '*'
-    - '+.lan'
-    - '+.local'
-    - '+.localhost'
-    - '+.arpa'
-    - 'time.*.com'
-    - 'ntp.*.com'
-    - '+.msftconnecttest.com'
-    - '+.msftncsi.com'
-    - 'connectivitycheck.gstatic.com'
-    - 'connectivitycheck.android.com'
-    - 'captive.apple.com'
-    - '+.tsinghua.edu.cn'
-    - '+.starseek.site'
-    - '+.qq.com'
-    # 跳过 Fake IP，让下方 DNS 策略对广告域名返回 NXDOMAIN。
+    - 'rule-set:private'
+    - 'rule-set:oc-cn-domain'
     - 'rule-set:anti-ad'
-  default-nameserver: &system-dns
+    - '+.starseek.site'
+
+  # 默认 DNS
+  default-nameserver: &defaultDNS
     - system
-  nameserver: &doh
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 国内 DoH
+  proxy-server-nameserver: &domesticDoH
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
-  fallback:
+  direct-nameserver: *domesticDoH
+  direct-nameserver-follow-policy: true
+
+  # 国外 DoH
+  nameserver: &foreignDoH
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
-  fallback-lazy-query: true
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
-      - 0.0.0.0/32
-  direct-nameserver-follow-policy: true
-  proxy-server-nameserver: *doh
-  direct-nameserver: *system-dns
+
+  # DNS 解析策略
   nameserver-policy:
+    # 广告拦截
     rule-set:anti-ad: rcode://name_error
-    '*': *system-dns
-    +.lan: *system-dns
-    +.local: *system-dns
-    +.localhost: *system-dns
-    time.*.com: *system-dns
-    ntp.*.com: *system-dns
-    +.arpa: *system-dns
-    +.tsinghua.edu.cn: *system-dns
-    +.msftconnecttest.com: *system-dns
-    +.msftncsi.com: *system-dns
-    connectivitycheck.gstatic.com: *system-dns
-    connectivitycheck.android.com: *system-dns
-    captive.apple.com: *system-dns
-    +.starseek.site: *system-dns
-    rule-set:oc-cn-domain: *system-dns
+
+    # 本地网络
+    '*': system
+    rule-set:private: system
+
+    # 网络认证
+    +.msftconnecttest.com: system
+    +.msftncsi.com: system
+    connectivitycheck.gstatic.com: system
+    connectivitycheck.android.com: system
+    captive.apple.com: system
+
+    # 校园网与自有域名
+    +.tsinghua.edu.cn: system
+    +.starseek.site: system
+
+    # 国内域名
+    rule-set:oc-cn-domain: *domesticDoH
+
 proxy-groups:
   - name: 默认代理
     icon: https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/icons/Proxy.svg
@@ -343,6 +338,7 @@ rules:
 
   # 11 IP规则
   - IP-CIDR,1.1.1.1/32,软件开发,no-resolve
+  - IP-CIDR,8.8.8.8/32,Google,no-resolve
   - GEOIP,telegram,通信社交,no-resolve
   - GEOIP,facebook,通信社交,no-resolve
   - GEOIP,twitter,通信社交,no-resolve

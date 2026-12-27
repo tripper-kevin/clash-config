@@ -69,7 +69,13 @@ anti-AD 使用项目官方提供的小火箭兼容文本列表。对于本仓库
 ### 平台处理
 
 Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台省略的规则类型。
-Shadowrocket 从 `Merge.yaml` 读取主 DNS、备用 DNS、节点 DNS（`proxy-dns-server`）和 IPv6 开关。直连 DNS 仅含 `system` 时启用 `dns-direct-system`，指定地址时写入 `direct-dns-server`。DoH 地址不自动追加 `#no-h3`。域名策略指定系统 DNS 或单个 IP 时写入 `[Host]`，例如 `+.tsinghua.edu.cn` 展开为主域和 `*.tsinghua.edu.cn`。Fake IP 黑名单中的普通域名和前缀通配符转为 `always-real-ip`。
+
+### DNS 与客户端差异
+
+- Mihomo 用系统、阿里和腾讯 DNS 引导解析。国内域名、直连和节点使用国内 DoH。普通查询使用海外 DoH，依靠路由规则选择出口。DNS 监听地址由客户端配置，路由器使用 DNS 转发时要确认监听端口。
+- Android 在模板显式启用 DNS 时整段替换订阅中的 DNS，避免继承旧监听地址、回退服务器和解析策略。其余对象仍递归合并。
+- Shadowrocket 用 `direct-dns-server` 和 `proxy-dns-server` 分别处理直连与节点。当前模板下，两个海外 DoH 地址都使用 `#proxy` 经默认节点查询。小火箭单独将最后一个海外 DoH 设为备用，以免空值回退到系统 DNS。备用请求的代理行为需在设备上验证。
+- `private` 的普通域名和后缀由同一份 classical 列表展开到 `always-real-ip` 和 `[Host]`。单标签正则和独立的 `*` 跳过，避免匹配全部域名。国内直连依赖路由与直连 DNS，真实 IP 例外只近似保留 `*.cn`、`qq.com`、`*.qq.com`。校园网、网络认证和自有域名保留系统解析。
 
 转换报告的 `conversion_summary` 按客户端手动设置、近似转换和未验证项分类。`dns_not_translated`、`unmapped_top_level` 和 `group_differences` 分别列出未映射的 DNS、顶层和策略组选项。广告规则仍通过 `REJECT` 拦截，无法保证 DNS 返回 NXDOMAIN。订阅更新地址由仓库路径生成，规则集缓存和更新周期由客户端管理。
 
