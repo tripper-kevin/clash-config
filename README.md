@@ -72,9 +72,9 @@ Windows 的 `PROCESS-NAME` 不写入 iPhone 配置，这是当前唯一按平台
 
 ### DNS 与客户端差异
 
-- Mihomo 用系统、阿里和腾讯 DNS 引导解析。国内域名、直连和节点使用国内 DoH。普通查询使用海外 DoH，依靠路由规则选择出口。DNS 监听地址由客户端配置，路由器使用 DNS 转发时要确认监听端口。
+- Mihomo 用阿里和腾讯的明文 DNS 引导解析。直连出口遵循 `nameserver-policy`，未命中策略时也使用这两台明文 DNS。国内域名集和代理节点使用国内 DoH，校园网、网络认证等指定域名保留系统解析。未命中策略的普通查询使用海外 DoH，依靠路由规则选择出口。DNS 监听地址由客户端配置，路由器使用 DNS 转发时要确认监听端口。
 - Android 在模板显式启用 DNS 时整段替换订阅中的 DNS，避免继承旧监听地址、回退服务器和解析策略。其余对象仍递归合并。
-- Shadowrocket 用 `direct-dns-server` 和 `proxy-dns-server` 分别处理直连与节点。当前模板下，两个海外 DoH 地址都使用 `#proxy` 经默认节点查询。小火箭单独将最后一个海外 DoH 设为备用，以免空值回退到系统 DNS。备用请求的代理行为需在设备上验证。
+- Shadowrocket 用 `direct-dns-server` 指定国内明文 DNS，用 `proxy-dns-server` 指定国内 DoH。转换脚本无法按整个 `oc-cn-domain` 域名集指定 DoH，因此该集合内的直连域名也可能走明文 DNS。当前模板下，两个海外 DoH 地址都使用 `#proxy` 经默认节点查询。小火箭单独将最后一个海外 DoH 设为备用，以免空值回退到系统 DNS。备用请求的代理行为需在设备上验证。
 - `private` 的普通域名和后缀由同一份 classical 列表展开到 `always-real-ip` 和 `[Host]`。单标签正则和独立的 `*` 跳过，避免匹配全部域名。国内直连依赖路由与直连 DNS，真实 IP 例外只近似保留 `*.cn`、`qq.com`、`*.qq.com`。校园网、网络认证和自有域名保留系统解析。
 
 转换报告的 `conversion_summary` 按客户端手动设置、近似转换和未验证项分类。`dns_not_translated`、`unmapped_top_level` 和 `group_differences` 分别列出未映射的 DNS、顶层和策略组选项。广告规则仍通过 `REJECT` 拦截，无法保证 DNS 返回 NXDOMAIN。订阅更新地址由仓库路径生成，规则集缓存和更新周期由客户端管理。
