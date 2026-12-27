@@ -327,6 +327,11 @@
       "rule-set:private",
       "rule-set:oc-cn-domain",
       "rule-set:anti-ad",
+      "+.msftconnecttest.com",
+      "+.msftncsi.com",
+      "connectivitycheck.gstatic.com",
+      "connectivitycheck.android.com",
+      "captive.apple.com",
       "+.starseek.site"
     ],
     "default-nameserver": [
