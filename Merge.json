@@ -15,12 +15,12 @@
     "enable": false
   },
   "rule-providers": {
-    "AWAvenue-Ads": {
+    "anti-ad": {
       "type": "http",
       "behavior": "domain",
       "format": "mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
+      "url": "https://anti-ad.net/mihomo.mrs"
     },
     "academic-tools": {
       "type": "http",
@@ -326,7 +326,7 @@
     "fake-ip-filter": [
       "rule-set:private",
       "rule-set:oc-cn-domain",
-      "rule-set:AWAvenue-Ads",
+      "rule-set:anti-ad",
       "+.starseek.site"
     ],
     "default-nameserver": [
@@ -347,7 +347,11 @@
       "https://8.8.8.8/dns-query"
     ],
     "nameserver-policy": {
-      "rule-set:AWAvenue-Ads": "rcode://name_error",
+      "+.bdurl.net": [
+        "223.5.5.5",
+        "119.29.29.29"
+      ],
+      "rule-set:anti-ad": "rcode://name_error",
       "*": "system",
       "rule-set:private": "system",
       "+.msftconnecttest.com": "system",
@@ -670,7 +674,8 @@
     "RULE-SET,private,DIRECT",
     "GEOIP,private,DIRECT,no-resolve",
     "DOMAIN-SUFFIX,starseek.site,DIRECT",
-    "RULE-SET,AWAvenue-Ads,REJECT",
+    "DOMAIN-SUFFIX,bdurl.net,DIRECT",
+    "RULE-SET,anti-ad,REJECT",
     "RULE-SET,youtube,流媒体",
     "RULE-SET,google,Google",
     "DOMAIN-SUFFIX,sheerid.com,Google",

@@ -1,5 +1,5 @@
 {
-  "source_sha256": "17c89898656a2ec29d33658227157c867083f00321898d20822e2f9ca2aee175",
+  "source_sha256": "f791a16474345ee8d330c0af9d1099aac97aa5fa6481ecdf0316ee9e369b244b",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -175,12 +175,12 @@
       "rendered_as": "remote"
     },
     {
-      "category": "rule-set:AWAvenue-Ads",
+      "category": "rule-set:anti-ad",
       "policy": "REJECT",
       "source_format": "mrs",
-      "source_url": "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs",
+      "source_url": "https://anti-ad.net/mihomo.mrs",
       "urls": [
-        "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list"
+        "https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt"
       ],
       "note": "Shadowrocket uses the upstream text list; the MRS is not read or bundled."
     },
@@ -977,9 +977,9 @@
       "checked_sha256": "9580cb0d40ef01ccc0d7cba3948abc25044a19e09f24803be3e9e2dd7996d923"
     },
     {
-      "url": "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list",
-      "checked_rule_count": 1013,
-      "checked_sha256": "f80542ccbbdfa126a2cce1a373d78a55c3560fc70819841e00ba90e7e6d1bf86"
+      "url": "https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt",
+      "checked_rule_count": 105430,
+      "checked_sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/tripper-kevin/clash-config@main/shadowrocket-rules/local-AcademicTools.list",
@@ -1042,8 +1042,9 @@
   ],
   "dns_not_translated": [
     "private DNS: DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
-    "fake-ip-filter: rule-set:AWAvenue-Ads",
-    "nameserver-policy: rule-set:AWAvenue-Ads (requires a domain and system or one IP)",
+    "fake-ip-filter: rule-set:anti-ad",
+    "nameserver-policy: +.bdurl.net (requires a domain and system or one IP)",
+    "nameserver-policy: rule-set:anti-ad (requires a domain and system or one IP)",
     "nameserver-policy: * (requires a domain and system or one IP)",
     "nameserver-policy: rule-set:oc-cn-domain (requires a domain and system or one IP)",
     "cache-algorithm",
