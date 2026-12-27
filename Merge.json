@@ -347,7 +347,7 @@
       "https://8.8.8.8/dns-query"
     ],
     "nameserver-policy": {
-      "+.bdurl.net": [
+      "dig.bdurl.net": [
         "223.5.5.5",
         "119.29.29.29"
       ],
@@ -674,7 +674,7 @@
     "RULE-SET,private,DIRECT",
     "GEOIP,private,DIRECT,no-resolve",
     "DOMAIN-SUFFIX,starseek.site,DIRECT",
-    "DOMAIN-SUFFIX,bdurl.net,DIRECT",
+    "DOMAIN,dig.bdurl.net,DIRECT",
     "RULE-SET,anti-ad,REJECT",
     "RULE-SET,youtube,流媒体",
     "RULE-SET,google,Google",
