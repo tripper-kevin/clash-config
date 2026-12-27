@@ -325,6 +325,7 @@
     "use-system-hosts": true,
     "ipv6": true,
     "fake-ip-filter": [
+      "*",
       "+.lan",
       "+.local",
       "+.localhost",
@@ -352,6 +353,7 @@
       "https://1.1.1.1/dns-query",
       "https://8.8.8.8/dns-query"
     ],
+    "fallback-lazy-query": true,
     "fallback-filter": {
       "geoip": true,
       "geoip-code": "CN",
@@ -374,6 +376,18 @@
         "system"
       ],
       "+.lan": [
+        "system"
+      ],
+      "+.local": [
+        "system"
+      ],
+      "+.localhost": [
+        "system"
+      ],
+      "time.*.com": [
+        "system"
+      ],
+      "ntp.*.com": [
         "system"
       ],
       "+.arpa": [
