@@ -1,5 +1,5 @@
 {
-  "source_sha256": "fd4223233376d4d5f2c30d182147b2f3ef42d77f35d6b1a527a439d49a953436",
+  "source_sha256": "c19626bf30ea7105212637b3a3e1b9f7acf71084043a79498e9c7792ee35cbe9",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -214,11 +214,11 @@
     {
       "category": "wikimedia",
       "policy": "科研工具",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list",
       "provider": "wikimedia",
       "source_format": "mrs",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list"
       ],
       "source_rule_count": 18,
       "source_sha256": "78872a98163c901e0385b36a90583c47d8261bad52ef4ca231f1dfb3e05506cb",
@@ -477,11 +477,11 @@
     {
       "category": "hbo",
       "policy": "流媒体",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
       "provider": "hbo",
       "source_format": "mrs",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list"
       ],
       "source_rule_count": 65,
       "source_sha256": "a4744d12be95c3c4c09806ee70bd0aa33ffa274195c4b8cb92f1bc8d2d0fd823",
@@ -490,11 +490,11 @@
     {
       "category": "primevideo@cn",
       "policy": "DIRECT",
-      "source_url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
+      "source_url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
       "provider": "primevideo@cn",
       "source_format": "mrs",
       "urls": [
-        "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list"
+        "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list"
       ],
       "source_rule_count": 2,
       "source_sha256": "b59acf6954ef675b90423069976e2999ed389609e0b2d3c8a65f27fb34e745f8",
@@ -752,21 +752,6 @@
   ],
   "checked_sources": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
-      "checked_rule_count": 65,
-      "checked_sha256": "a4744d12be95c3c4c09806ee70bd0aa33ffa274195c4b8cb92f1bc8d2d0fd823"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
-      "checked_rule_count": 2,
-      "checked_sha256": "b59acf6954ef675b90423069976e2999ed389609e0b2d3c8a65f27fb34e745f8"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list",
-      "checked_rule_count": 18,
-      "checked_sha256": "78872a98163c901e0385b36a90583c47d8261bad52ef4ca231f1dfb3e05506cb"
-    },
-    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list",
       "checked_rule_count": 5404,
       "checked_sha256": "578379b5822225da01fbb312eeee9dda9bfa4775a026c413bd6204aaa7c2781c"
@@ -902,6 +887,11 @@
       "checked_sha256": "f9f0b8c65bcb0042775b92f453e380f72f107f1b40c26e9530503012b92cc32a"
     },
     {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/hbo.list",
+      "checked_rule_count": 65,
+      "checked_sha256": "a4744d12be95c3c4c09806ee70bd0aa33ffa274195c4b8cb92f1bc8d2d0fd823"
+    },
+    {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/huggingface.list",
       "checked_rule_count": 3,
       "checked_sha256": "9329736e7337a7b831221378d0b81386362bd6b55db4e650dc57ddcfc3af4492"
@@ -925,6 +915,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo.list",
       "checked_rule_count": 24,
       "checked_sha256": "b9311ecb8c0c2aa4c20198bec51d4d260f97f4a322a16d2a1c2306e7b2205407"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/primevideo@cn.list",
+      "checked_rule_count": 2,
+      "checked_sha256": "b59acf6954ef675b90423069976e2999ed389609e0b2d3c8a65f27fb34e745f8"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/private.list",
@@ -965,6 +960,11 @@
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/twitch.list",
       "checked_rule_count": 35,
       "checked_sha256": "65825cdfcc94f85448ecc7367055a4c2ee6a784a6eba93a7a93b575d8aa2685e"
+    },
+    {
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/wikimedia.list",
+      "checked_rule_count": 18,
+      "checked_sha256": "78872a98163c901e0385b36a90583c47d8261bad52ef4ca231f1dfb3e05506cb"
     },
     {
       "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/youtube.list",
@@ -1041,27 +1041,26 @@
     }
   ],
   "dns_not_translated": [
-    "fake-ip-filter: *",
-    "fake-ip-filter: time.*.com",
-    "fake-ip-filter: ntp.*.com",
+    "private DNS: DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
     "fake-ip-filter: rule-set:anti-ad",
     "nameserver-policy: rule-set:anti-ad (requires a domain and system or one IP)",
     "nameserver-policy: * (requires a domain and system or one IP)",
-    "nameserver-policy: time.*.com (requires a domain and system or one IP)",
-    "nameserver-policy: ntp.*.com (requires a domain and system or one IP)",
-    "nameserver-policy: rule-set:oc-cn-domain (requires a domain and system or one IP)",
     "cache-algorithm",
     "default-nameserver",
     "direct-nameserver-follow-policy",
     "enhanced-mode",
     "fake-ip-range",
     "fake-ip-range6",
-    "fallback-filter",
-    "fallback-lazy-query",
-    "listen",
     "prefer-h3",
     "respect-rules",
     "use-system-hosts"
+  ],
+  "dns_approximations": [
+    "Expanded 250 private DNS patterns from the classical list.",
+    "Foreign DoH uses the default Shadowrocket proxy, not per-IP Mihomo groups.",
+    "Shadowrocket retries the last foreign DoH via #proxy as its explicit backup.",
+    "always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com.",
+    "CN domains rely on DIRECT domain routing and direct-dns-server instead of a DNS policy."
   ],
   "unmapped_top_level": [
     "geo-auto-update",
@@ -1080,11 +1079,17 @@
       "Configure GeoLite2 updates in the app. This does not update Mihomo databases."
     ],
     "approximate": [
+      "Expanded 250 private DNS patterns from the classical list.",
+      "Foreign DoH uses the default Shadowrocket proxy, not per-IP Mihomo groups.",
+      "Shadowrocket retries the last foreign DoH via #proxy as its explicit backup.",
+      "always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com.",
+      "CN domains rely on DIRECT domain routing and direct-dns-server instead of a DNS policy.",
       "always-real-ip covers supported domain exclusions, not the Mihomo address pools.",
       "Text rule lists replace MRS files. Matching may differ.",
       "Blocked hosts use REJECT instead of a DNS sinkhole."
     ],
     "unverified": [
+      "Confirm fallback DNS-over-PROXY behavior on the target version of Shadowrocket.",
       "prefer-h3 has no verified equivalent. DoH URLs are unchanged.",
       "See skipped_hosts for Host mappings without a verified equivalent.",
       "See group_differences for group options without a verified equivalent.",

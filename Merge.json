@@ -313,7 +313,7 @@
   },
   "dns": {
     "enable": true,
-    "listen": "127.0.0.1:53",
+    "ipv6": true,
     "enhanced-mode": "fake-ip",
     "cache-algorithm": "arc",
     "fake-ip-range": "198.18.0.1/16",
@@ -323,99 +323,44 @@
     "respect-rules": true,
     "use-hosts": true,
     "use-system-hosts": true,
-    "ipv6": true,
     "fake-ip-filter": [
-      "*",
-      "+.lan",
-      "+.local",
-      "+.localhost",
-      "+.arpa",
-      "time.*.com",
-      "ntp.*.com",
-      "+.msftconnecttest.com",
-      "+.msftncsi.com",
-      "connectivitycheck.gstatic.com",
-      "connectivitycheck.android.com",
-      "captive.apple.com",
-      "+.tsinghua.edu.cn",
-      "+.starseek.site",
-      "+.qq.com",
-      "rule-set:anti-ad"
+      "rule-set:private",
+      "rule-set:oc-cn-domain",
+      "rule-set:anti-ad",
+      "+.starseek.site"
     ],
     "default-nameserver": [
-      "system"
+      "system",
+      "223.5.5.5",
+      "119.29.29.29"
     ],
-    "nameserver": [
-      "https://dns.alidns.com/dns-query",
-      "https://doh.pub/dns-query"
-    ],
-    "fallback": [
-      "https://1.1.1.1/dns-query",
-      "https://8.8.8.8/dns-query"
-    ],
-    "fallback-lazy-query": true,
-    "fallback-filter": {
-      "geoip": true,
-      "geoip-code": "CN",
-      "ipcidr": [
-        "240.0.0.0/4",
-        "0.0.0.0/32"
-      ]
-    },
-    "direct-nameserver-follow-policy": true,
     "proxy-server-nameserver": [
       "https://dns.alidns.com/dns-query",
       "https://doh.pub/dns-query"
     ],
     "direct-nameserver": [
-      "system"
+      "https://dns.alidns.com/dns-query",
+      "https://doh.pub/dns-query"
+    ],
+    "direct-nameserver-follow-policy": true,
+    "nameserver": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
     ],
     "nameserver-policy": {
       "rule-set:anti-ad": "rcode://name_error",
-      "*": [
-        "system"
-      ],
-      "+.lan": [
-        "system"
-      ],
-      "+.local": [
-        "system"
-      ],
-      "+.localhost": [
-        "system"
-      ],
-      "time.*.com": [
-        "system"
-      ],
-      "ntp.*.com": [
-        "system"
-      ],
-      "+.arpa": [
-        "system"
-      ],
-      "+.tsinghua.edu.cn": [
-        "system"
-      ],
-      "+.msftconnecttest.com": [
-        "system"
-      ],
-      "+.msftncsi.com": [
-        "system"
-      ],
-      "connectivitycheck.gstatic.com": [
-        "system"
-      ],
-      "connectivitycheck.android.com": [
-        "system"
-      ],
-      "captive.apple.com": [
-        "system"
-      ],
-      "+.starseek.site": [
-        "system"
-      ],
+      "*": "system",
+      "rule-set:private": "system",
+      "+.msftconnecttest.com": "system",
+      "+.msftncsi.com": "system",
+      "connectivitycheck.gstatic.com": "system",
+      "connectivitycheck.android.com": "system",
+      "captive.apple.com": "system",
+      "+.tsinghua.edu.cn": "system",
+      "+.starseek.site": "system",
       "rule-set:oc-cn-domain": [
-        "system"
+        "https://dns.alidns.com/dns-query",
+        "https://doh.pub/dns-query"
       ]
     }
   },
@@ -771,6 +716,7 @@
     "RULE-SET,oc-cn-domain,DIRECT",
     "RULE-SET,gfw,默认代理",
     "IP-CIDR,1.1.1.1/32,软件开发,no-resolve",
+    "IP-CIDR,8.8.8.8/32,Google,no-resolve",
     "GEOIP,telegram,通信社交,no-resolve",
     "GEOIP,facebook,通信社交,no-resolve",
     "GEOIP,twitter,通信社交,no-resolve",
