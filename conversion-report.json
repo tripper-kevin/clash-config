@@ -1,5 +1,5 @@
 {
-  "source_sha256": "c19626bf30ea7105212637b3a3e1b9f7acf71084043a79498e9c7792ee35cbe9",
+  "source_sha256": "5b3713c6659d17d78c22180ff7fc93d873d7407e4ff2354e91909bc1d4703e48",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -1045,6 +1045,7 @@
     "fake-ip-filter: rule-set:anti-ad",
     "nameserver-policy: rule-set:anti-ad (requires a domain and system or one IP)",
     "nameserver-policy: * (requires a domain and system or one IP)",
+    "nameserver-policy: rule-set:oc-cn-domain (requires a domain and system or one IP)",
     "cache-algorithm",
     "default-nameserver",
     "direct-nameserver-follow-policy",
@@ -1059,8 +1060,7 @@
     "Expanded 250 private DNS patterns from the classical list.",
     "Foreign DoH uses the default Shadowrocket proxy, not per-IP Mihomo groups.",
     "Shadowrocket retries the last foreign DoH via #proxy as its explicit backup.",
-    "always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com.",
-    "CN domains rely on DIRECT domain routing and direct-dns-server instead of a DNS policy."
+    "always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com."
   ],
   "unmapped_top_level": [
     "geo-auto-update",
@@ -1083,7 +1083,6 @@
       "Foreign DoH uses the default Shadowrocket proxy, not per-IP Mihomo groups.",
       "Shadowrocket retries the last foreign DoH via #proxy as its explicit backup.",
       "always-real-ip approximates oc-cn-domain with *.cn, qq.com and *.qq.com.",
-      "CN domains rely on DIRECT domain routing and direct-dns-server instead of a DNS policy.",
       "always-real-ip covers supported domain exclusions, not the Mihomo address pools.",
       "Text rule lists replace MRS files. Matching may differ.",
       "Blocked hosts use REJECT instead of a DNS sinkhole."
