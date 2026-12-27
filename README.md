@@ -64,7 +64,7 @@ GitHub 更新配置后，手机需更新远程配置。生成时检查规则来�
 
 普通类别键对应 GEOSITE 名称，带 `geoip:` 前缀的键对应 GEOIP 名称，国家代码用小写。映射只在官方没有同名列表时生效。
 
-`bdurl.net` 及其子域名在 anti-AD 之前放行并直连。Mihomo 使用国内 DNS 解析这些域名。小火箭沿用直连 DNS，广告拦截使用 anti-AD 官方文本列表。对于本仓库 `rules/` 下的自建 `classical` provider，`format: text` 的 `.list` 或 `.txt` 文件可直接引用。YAML 则自动转换到 `shadowrocket-rules/`，主配置引用生成文件的 Fastly 链接。
+广告白名单仅放行 `dig.bdurl.net` 并直连，Mihomo 使用国内 DNS 解析该域名。小火箭沿用直连 DNS，广告拦截使用 anti-AD 官方文本列表。对于本仓库 `rules/` 下的自建 `classical` provider，`format: text` 的 `.list` 或 `.txt` 文件可直接引用。YAML 则自动转换到 `shadowrocket-rules/`，主配置引用生成文件的 Fastly 链接。
 
 ### 平台处理
 

@@ -214,16 +214,18 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn('tolerance=', line)
         self.assertNotIn('url=', line)
 
-    def test_bdurl_allowlist_precedes_anti_ad(self):
+    def test_exact_dig_bdurl_allowlist_precedes_anti_ad(self):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
         dns = config['dns']
         policy = dns['nameserver-policy']
-        self.assertLess(list(policy).index('+.bdurl.net'), list(policy).index('rule-set:anti-ad'))
-        self.assertEqual(policy['+.bdurl.net'], dns['default-nameserver'])
+        self.assertEqual([key for key in policy if 'bdurl.net' in key], ['dig.bdurl.net'])
+        self.assertLess(list(policy).index('dig.bdurl.net'), list(policy).index('rule-set:anti-ad'))
+        self.assertEqual(policy['dig.bdurl.net'], dns['default-nameserver'])
         self.assertEqual(policy['rule-set:anti-ad'], 'rcode://name_error')
         self.assertIn('rule-set:anti-ad', dns['fake-ip-filter'])
         rules = config['rules']
-        self.assertLess(rules.index('DOMAIN-SUFFIX,bdurl.net,DIRECT'), rules.index('RULE-SET,anti-ad,REJECT'))
+        self.assertEqual([r for r in rules if 'bdurl.net' in r], ['DOMAIN,dig.bdurl.net,DIRECT'])
+        self.assertLess(rules.index('DOMAIN,dig.bdurl.net,DIRECT'), rules.index('RULE-SET,anti-ad,REJECT'))
 
     def test_full_configuration_preserves_policy_and_order(self):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
@@ -275,7 +277,7 @@ class ConversionTests(unittest.TestCase):
         self.assertLess(position('category-ai-!cn', '人工智能'), position('microsoft', 'Microsoft'))
         reject = f'RULE-SET,{sync.ANTI_AD_SHADOWROCKET_URL},REJECT'
         self.assertEqual(rows.count(reject), 1)
-        self.assertLess(rows.index('DOMAIN-SUFFIX,bdurl.net,DIRECT'), rows.index(reject))
+        self.assertLess(rows.index('DOMAIN,dig.bdurl.net,DIRECT'), rows.index(reject))
         self.assertIn(f'RULE-SET,{sources["GEOSITE", "cn"][0]},DIRECT', rows)
         self.assertTrue(all(row.startswith(f'RULE-SET,{sync.FASTLY}/')
                             for row in rows if row.startswith('RULE-SET,')))

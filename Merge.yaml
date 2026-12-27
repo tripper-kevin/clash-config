@@ -115,7 +115,7 @@ dns:
   # DNS 解析策略
   nameserver-policy:
     # 广告白名单优先于 anti-AD
-    '+.bdurl.net': *domesticDNS
+    'dig.bdurl.net': *domesticDNS
     rule-set:anti-ad: rcode://name_error
 
     # 本地网络
@@ -273,7 +273,7 @@ rules:
   - RULE-SET,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
   - DOMAIN-SUFFIX,starseek.site,DIRECT
-  - DOMAIN-SUFFIX,bdurl.net,DIRECT
+  - DOMAIN,dig.bdurl.net,DIRECT
   - RULE-SET,anti-ad,REJECT
 
   # 02 特殊分流
