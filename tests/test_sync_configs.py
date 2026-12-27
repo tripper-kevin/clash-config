@@ -135,8 +135,8 @@ class ConversionTests(unittest.TestCase):
         self.assertFalse({'listen', 'fallback', 'fallback-filter', 'fallback-lazy-query'} & dns.keys())
         self.assertTrue(dns['direct-nameserver-follow-policy'])
         self.assertEqual(dns['default-nameserver'], ['223.5.5.5', '119.29.29.29'])
-        self.assertEqual(dns['direct-nameserver'], dns['default-nameserver'])
-        self.assertEqual(dns['nameserver-policy']['rule-set:oc-cn-domain'], dns['proxy-server-nameserver'])
+        self.assertEqual(dns['nameserver-policy']['rule-set:oc-cn-domain'], dns['default-nameserver'])
+        self.assertEqual(dns['direct-nameserver'], dns['proxy-server-nameserver'])
         before = json.dumps(config)
         sources = {('GEOSITE', 'private'): ('https://test.test/private.list',
                    'DOMAIN,router.test\nDOMAIN-SUFFIX,lan\nDOMAIN-REGEX,^[a-z]+$\n')}
@@ -146,8 +146,8 @@ class ConversionTests(unittest.TestCase):
         self.assertIn('dns-server = https://1.1.1.1/dns-query#proxy,https://8.8.8.8/dns-query#proxy', general)
         self.assertIn('fallback-dns-server = https://8.8.8.8/dns-query#proxy', general)
         self.assertIn('dns-direct-system = false', general)
-        self.assertIn('direct-dns-server = 223.5.5.5,119.29.29.29', general)
-        self.assertIn('proxy-dns-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query', general)
+        for key in ('direct-dns-server', 'proxy-dns-server'):
+            self.assertIn(key + ' = https://dns.alidns.com/dns-query,https://doh.pub/dns-query', general)
         self.assertTrue(any(x.startswith('nameserver-policy: rule-set:oc-cn-domain ')
                             for x in report['dns_not_translated']))
         real = next(line for line in general if line.startswith('always-real-ip = '))
