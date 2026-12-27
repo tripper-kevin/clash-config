@@ -152,7 +152,11 @@ class ConversionTests(unittest.TestCase):
                             for x in report['dns_not_translated']))
         real = next(line for line in general if line.startswith('always-real-ip = '))
         self.assertEqual(set(real.split(' = ')[1].split(',')), {
-            'router.test', 'lan', '*.lan', '*.cn', 'qq.com', '*.qq.com', 'starseek.site', '*.starseek.site'})
+            'router.test', 'lan', '*.lan', '*.cn', 'qq.com', '*.qq.com',
+            'msftconnecttest.com', '*.msftconnecttest.com',
+            'msftncsi.com', '*.msftncsi.com',
+            'connectivitycheck.gstatic.com', 'connectivitycheck.android.com',
+            'captive.apple.com', 'starseek.site', '*.starseek.site'})
         for name in ['router.test', 'lan', '*.lan', 'tsinghua.edu.cn', '*.tsinghua.edu.cn',
                      'starseek.site', '*.starseek.site', 'captive.apple.com']:
             self.assertIn(name + ' = server:system', hosts)
