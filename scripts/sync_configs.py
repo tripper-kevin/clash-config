@@ -20,9 +20,6 @@ DEFAULT_REPO = 'tripper-kevin/clash-config'
 REPO = os.environ.get('GITHUB_REPOSITORY', DEFAULT_REPO)
 SUPPORTED = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD'}
 METACUBEX_REPO = 'MetaCubeX/meta-rules-dat'
-AWAVENUE_BASE = f'{FASTLY}/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule'
-AWAVENUE_MRS_URL = f'{AWAVENUE_BASE}-Clash.mrs'
-AWAVENUE_SHADOWROCKET_URL = f'{AWAVENUE_BASE}-Surge-RULE-SET.list'
 ANTI_AD_CLASH_URL = 'https://anti-ad.net/clash.yaml'
 ANTI_AD_MRS_URLS = (
     'https://anti-ad.net/mihomo.mrs',
@@ -123,7 +120,7 @@ def resolve_geo_rule(config, parts):
     kind, name = parts[:2]
     if kind in {'GEOSITE', 'GEOIP'}:
         return geo_category(kind, name)
-    if kind != 'RULE-SET' or name in {'AWAvenue-Ads', 'anti-ad'}:
+    if kind != 'RULE-SET' or name == 'anti-ad':
         return None
     provider = config.get('rule-providers', {}).get(name)
     if not isinstance(provider, dict) or provider.get('format') != 'mrs':
@@ -329,21 +326,15 @@ def render_rules(config, mapping, policies, report, *, root=ROOT, geo_sources=No
             provider = config.get('rule-providers', {}).get(name)
             if not isinstance(provider, dict):
                 raise ValueError(f'Undefined rule provider: {name}')
-            if name in {'AWAvenue-Ads', 'anti-ad'}:
-                if name == 'AWAvenue-Ads':
-                    if (provider.get('type'), provider.get('behavior'), provider.get('format'),
-                            provider.get('url')) != ('http', 'domain', 'mrs', AWAVENUE_MRS_URL):
-                        raise ValueError(f'Unmapped rule provider: {name}')
-                    source_format, text_url = 'mrs', AWAVENUE_SHADOWROCKET_URL
-                else:
-                    source_format, text_url = anti_ad_format(provider), ANTI_AD_SHADOWROCKET_URL
-                emit(f'RULE-SET,{text_url},{policy}')
+            if name == 'anti-ad':
+                source_format = anti_ad_format(provider)
+                emit(f'RULE-SET,{ANTI_AD_SHADOWROCKET_URL},{policy}')
                 if source_format == 'mrs':
                     report['rule_replacements'].append({
-                        'category': 'rule-set:' + name, 'policy': policy, 'source_format': source_format,
+                        'category': 'rule-set:anti-ad', 'policy': policy, 'source_format': source_format,
                         **({'source_url': provider['url']} if provider['type'] == 'http'
                            else {'source_path': provider['path']}),
-                        'urls': [text_url],
+                        'urls': [ANTI_AD_SHADOWROCKET_URL],
                         'note': 'Shadowrocket uses the upstream text list; the MRS is not read or bundled.',
                     })
             else:

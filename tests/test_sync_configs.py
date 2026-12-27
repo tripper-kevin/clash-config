@@ -159,7 +159,7 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn('* = server:system', hosts)
         self.assertNotIn('*.cn = server:system', hosts)
         self.assertTrue(any('DOMAIN-REGEX' in x for x in report['dns_not_translated']))
-        self.assertTrue(any('AWAvenue-Ads' in x for x in report['dns_not_translated']))
+        self.assertTrue(any('anti-ad' in x for x in report['dns_not_translated']))
         self.assertTrue(any('oc-cn-domain' in x for x in report['dns_approximations']))
 
     def test_private_dns_reuses_download_and_preserves_fixed_hosts(self):
@@ -214,18 +214,16 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn('tolerance=', line)
         self.assertNotIn('url=', line)
 
-    def test_awavenue_provider_and_dns(self):
+    def test_bdurl_allowlist_precedes_anti_ad(self):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
-        provider = config['rule-providers']['AWAvenue-Ads']
-        self.assertNotIn('path', provider)
-        self.assertNotIn('anti-ad', config['rule-providers'])
-        self.assertIn('rule-set:AWAvenue-Ads', config['dns']['fake-ip-filter'])
-        self.assertEqual(config['dns']['nameserver-policy']['rule-set:AWAvenue-Ads'], 'rcode://name_error')
-        self.assertEqual(config['rules'].count('RULE-SET,AWAvenue-Ads,REJECT'), 1)
-        provider['url'] = 'https://example.org/unrelated.mrs'
-        config['rules'] = ['RULE-SET,AWAvenue-Ads,REJECT', 'MATCH,DIRECT']
-        with self.assertRaisesRegex(ValueError, 'Unmapped rule provider: AWAvenue-Ads'):
-            sync.render_rules(config, {}, {'DIRECT', 'REJECT'}, self.report(), geo_sources={})
+        dns = config['dns']
+        policy = dns['nameserver-policy']
+        self.assertLess(list(policy).index('+.bdurl.net'), list(policy).index('rule-set:anti-ad'))
+        self.assertEqual(policy['+.bdurl.net'], dns['default-nameserver'])
+        self.assertEqual(policy['rule-set:anti-ad'], 'rcode://name_error')
+        self.assertIn('rule-set:anti-ad', dns['fake-ip-filter'])
+        rules = config['rules']
+        self.assertLess(rules.index('DOMAIN-SUFFIX,bdurl.net,DIRECT'), rules.index('RULE-SET,anti-ad,REJECT'))
 
     def test_full_configuration_preserves_policy_and_order(self):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
@@ -235,7 +233,7 @@ class ConversionTests(unittest.TestCase):
         sources = {}
         for rule in config['rules']:
             kind, name, *_ = rule.split(',')
-            if kind == 'RULE-SET' and name not in {'AWAvenue-Ads', 'academic-tools'}:
+            if kind == 'RULE-SET' and name not in {'anti-ad', 'academic-tools'}:
                 kind, name = 'GEOSITE', 'cn' if name == 'oc-cn-domain' else name
             if kind in {'GEOSITE', 'GEOIP'}:
                 _, category = sync.geo_category(kind, name)
@@ -275,7 +273,9 @@ class ConversionTests(unittest.TestCase):
         self.assertLess(position('github-copilot', '软件开发'), position('github', '软件开发'))
         self.assertLess(position('category-games@cn', 'DIRECT'), position('category-games-!cn', '游戏平台'))
         self.assertLess(position('category-ai-!cn', '人工智能'), position('microsoft', 'Microsoft'))
-        self.assertEqual(text.count(f'RULE-SET,{sync.AWAVENUE_SHADOWROCKET_URL},REJECT'), 1)
+        reject = f'RULE-SET,{sync.ANTI_AD_SHADOWROCKET_URL},REJECT'
+        self.assertEqual(rows.count(reject), 1)
+        self.assertLess(rows.index('DOMAIN-SUFFIX,bdurl.net,DIRECT'), rows.index(reject))
         self.assertIn(f'RULE-SET,{sources["GEOSITE", "cn"][0]},DIRECT', rows)
         self.assertTrue(all(row.startswith(f'RULE-SET,{sync.FASTLY}/')
                             for row in rows if row.startswith('RULE-SET,')))

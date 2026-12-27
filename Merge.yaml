@@ -13,13 +13,13 @@ sniffer:
   enable: false
 # 规则集每 24 小时更新
 rule-providers:
-  AWAvenue-Ads:
+  anti-ad:
     <<: &domain-mrs
       type: http
       behavior: domain
       format: mrs
       interval: 86400
-    url: https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs
+    url: https://anti-ad.net/mihomo.mrs
   academic-tools:
     type: http
     behavior: classical
@@ -92,7 +92,7 @@ dns:
   fake-ip-filter:
     - 'rule-set:private'
     - 'rule-set:oc-cn-domain'
-    - 'rule-set:AWAvenue-Ads'
+    - 'rule-set:anti-ad'
     - '+.starseek.site'
 
   # 国内明文 DNS
@@ -114,8 +114,9 @@ dns:
 
   # DNS 解析策略
   nameserver-policy:
-    # 广告拦截
-    rule-set:AWAvenue-Ads: rcode://name_error
+    # 广告白名单优先于 anti-AD
+    '+.bdurl.net': *domesticDNS
+    rule-set:anti-ad: rcode://name_error
 
     # 本地网络
     '*': system
@@ -272,7 +273,8 @@ rules:
   - RULE-SET,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
   - DOMAIN-SUFFIX,starseek.site,DIRECT
-  - RULE-SET,AWAvenue-Ads,REJECT
+  - DOMAIN-SUFFIX,bdurl.net,DIRECT
+  - RULE-SET,anti-ad,REJECT
 
   # 02 特殊分流
   - RULE-SET,youtube,流媒体
