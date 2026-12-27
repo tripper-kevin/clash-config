@@ -114,12 +114,7 @@ dns:
 
   # DNS 解析策略
   nameserver-policy:
-    # 广告白名单优先于 anti-AD
-    'dig.bdurl.net': *domesticDNS
-    rule-set:anti-ad: rcode://name_error
-
     # 本地网络
-    '*': system
     rule-set:private: system
 
     # 网络认证
@@ -132,6 +127,10 @@ dns:
     # 校园网与自有域名
     +.tsinghua.edu.cn: system
     +.starseek.site: system
+
+    # 广告白名单优先于 anti-AD
+    'dig.bdurl.net': *domesticDNS
+    rule-set:anti-ad: rcode://name_error
 
     # 国内域名
     rule-set:oc-cn-domain: *domesticDNS
