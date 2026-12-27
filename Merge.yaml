@@ -89,6 +89,7 @@ dns:
   use-system-hosts: true
   ipv6: true
   fake-ip-filter:
+    - '*'
     - '+.lan'
     - '+.local'
     - '+.localhost'
@@ -113,6 +114,7 @@ dns:
   fallback:
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
+  fallback-lazy-query: true
   fallback-filter:
     geoip: true
     geoip-code: CN
@@ -126,6 +128,10 @@ dns:
     rule-set:anti-ad: rcode://name_error
     '*': *system-dns
     +.lan: *system-dns
+    +.local: *system-dns
+    +.localhost: *system-dns
+    time.*.com: *system-dns
+    ntp.*.com: *system-dns
     +.arpa: *system-dns
     +.tsinghua.edu.cn: *system-dns
     +.msftconnecttest.com: *system-dns
