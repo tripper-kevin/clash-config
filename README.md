@@ -64,7 +64,7 @@ GitHub 更新配置后，手机需更新远程配置。生成时检查规则来�
 
 普通类别键对应 GEOSITE 名称，带 `geoip:` 前缀的键对应 GEOIP 名称，国家代码用小写。映射只在官方没有同名列表时生效。
 
-anti-AD 使用项目官方提供的小火箭兼容文本列表。对于本仓库 `rules/` 下的自建 `classical` provider，`format: text` 的 `.list` 或 `.txt` 文件可直接引用。YAML 则自动转换到 `shadowrocket-rules/`，主配置引用生成文件的 Fastly 链接。
+秋风广告规则（AWAvenue-Ads）在 Mihomo 中使用域名 MRS，命中后跳过 Fake-IP，DNS 返回 NXDOMAIN，分流规则保留 REJECT。小火箭使用秋风官方 Surge RULE-SET 文本列表。对于本仓库 `rules/` 下的自建 `classical` provider，`format: text` 的 `.list` 或 `.txt` 文件可直接引用。YAML 则自动转换到 `shadowrocket-rules/`，主配置引用生成文件的 Fastly 链接。
 
 ### 平台处理
 
@@ -100,4 +100,4 @@ python scripts/sync_configs.py
 
 - [blackmatrix7/ios_rule_script 的 Shadowrocket 分类](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket)
 - [MetaCubeX 的 GeoSite 和 GeoIP 列表](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo)
-- [anti-AD 的 Surge 文本规则](https://fastly.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-surge.txt)
+- [秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)
