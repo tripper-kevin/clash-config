@@ -1,5 +1,5 @@
 {
-  "source_sha256": "33de9d832444506987f3c5113827bb5c3d60ce17884023f26696f2ecdb602982",
+  "source_sha256": "d1de4f8b08fee8bbe4153d93a9ca94b02d39e57527210ee9c1a93342c4390a8f",
   "skipped_rules": [],
   "group_differences": [
     {
@@ -1042,9 +1042,6 @@
   ],
   "dns_not_translated": [
     "private DNS: DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
-    "fake-ip-filter: rule-set:anti-ad",
-    "nameserver-policy: dig.bdurl.net (requires a domain and system or one IP)",
-    "nameserver-policy: rule-set:anti-ad (requires a domain and system or one IP)",
     "nameserver-policy: rule-set:oc-cn-domain (requires a domain and system or one IP)",
     "cache-algorithm",
     "default-nameserver",
