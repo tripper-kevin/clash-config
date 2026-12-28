@@ -163,7 +163,7 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn('* = server:system', hosts)
         self.assertNotIn('*.cn = server:system', hosts)
         self.assertTrue(any('DOMAIN-REGEX' in x for x in report['dns_not_translated']))
-        self.assertTrue(any('anti-ad' in x for x in report['dns_not_translated']))
+        self.assertFalse(any('anti-ad' in x for x in report['dns_not_translated']))
         self.assertTrue(any('oc-cn-domain' in x for x in report['dns_approximations']))
 
     def test_private_dns_reuses_download_and_preserves_fixed_hosts(self):
@@ -222,11 +222,9 @@ class ConversionTests(unittest.TestCase):
         config = yaml.safe_load((sync.ROOT / 'Merge.yaml').read_text(encoding='utf-8'))
         dns = config['dns']
         policy = dns['nameserver-policy']
-        self.assertEqual([key for key in policy if 'bdurl.net' in key], ['dig.bdurl.net'])
-        self.assertLess(list(policy).index('dig.bdurl.net'), list(policy).index('rule-set:anti-ad'))
-        self.assertEqual(policy['dig.bdurl.net'], dns['default-nameserver'])
-        self.assertEqual(policy['rule-set:anti-ad'], 'rcode://name_error')
-        self.assertIn('rule-set:anti-ad', dns['fake-ip-filter'])
+        self.assertNotIn('rule-set:anti-ad', policy)
+        self.assertNotIn('dig.bdurl.net', policy)
+        self.assertNotIn('rule-set:anti-ad', dns['fake-ip-filter'])
         rules = config['rules']
         self.assertEqual([r for r in rules if 'bdurl.net' in r], ['DOMAIN,dig.bdurl.net,DIRECT'])
         self.assertLess(rules.index('DOMAIN,dig.bdurl.net,DIRECT'), rules.index('RULE-SET,anti-ad,REJECT'))
