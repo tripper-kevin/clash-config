@@ -92,6 +92,7 @@ dns:
   fake-ip-filter:
     - 'rule-set:private'
     - 'rule-set:oc-cn-domain'
+    - 'rule-set:anti-ad'
     - '+.msftconnecttest.com'
     - '+.msftncsi.com'
     - 'connectivitycheck.gstatic.com'
@@ -131,6 +132,10 @@ dns:
     # 校园网与自有域名
     +.tsinghua.edu.cn: system
     +.starseek.site: system
+
+    # 广告白名单优先于 anti-AD
+    'dig.bdurl.net': *domesticDNS
+    rule-set:anti-ad: rcode://name_error
 
     # 国内域名
     rule-set:oc-cn-domain: *domesticDNS
